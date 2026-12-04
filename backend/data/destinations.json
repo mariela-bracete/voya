@@ -1,0 +1,1648 @@
+[
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "country": "Portugal",
+    "region": "Europe",
+    "budget": "Value",
+    "image": "/lisbon-tram.png",
+    "alt": "A yellow Lisbon tram climbing an Alfama street lined with blue azulejo tiled buildings",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "Nightlife"
+    ],
+    "bestFor": "Tiled neighborhoods, Atlantic viewpoints, and unhurried meals",
+    "description": "Sun-washed hills, azulejo facades, and neighborhood tascas make Lisbon easy to explore at a relaxed, affordable pace.",
+    "match": "A strong fit for culture, food, and romantic city walks.",
+    "estimatedCosts": {
+      "accommodation": 720,
+      "transport": 120,
+      "food": 360,
+      "other": 140
+    },
+    "starterDays": [
+      [
+        "lisbon-alfama",
+        "lisbon-belem"
+      ],
+      [
+        "lisbon-sintra"
+      ],
+      [
+        "lisbon-tram",
+        "lisbon-fado"
+      ]
+    ],
+    "areas": [
+      "Alfama",
+      "Príncipe Real",
+      "Belém",
+      "Graça"
+    ]
+  },
+  {
+    "id": "paris",
+    "name": "Paris",
+    "country": "France",
+    "region": "Europe",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=85",
+    "alt": "The Eiffel Tower rising above Parisian rooftops at sunset",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "History"
+    ],
+    "bestFor": "Major art, intimate streets, and long table lunches",
+    "description": "Paris rewards a neighborhood rhythm: landmark museums in the morning, market streets at lunch, and the Seine after dark.",
+    "match": "Best for travelers prioritizing art, food, and romance.",
+    "estimatedCosts": {
+      "accommodation": 1180,
+      "transport": 150,
+      "food": 520,
+      "other": 210
+    },
+    "starterDays": [
+      [
+        "paris-louvre",
+        "paris-marais"
+      ],
+      [
+        "paris-market",
+        "paris-orsay"
+      ],
+      [
+        "paris-canal",
+        "paris-seine"
+      ]
+    ],
+    "areas": [
+      "Le Marais",
+      "Saint-Germain",
+      "Canal Saint-Martin",
+      "Montmartre"
+    ]
+  },
+  {
+    "id": "rome",
+    "name": "Rome",
+    "country": "Italy",
+    "region": "Europe",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=85",
+    "alt": "The Roman Forum and Colosseum beneath a clear blue sky",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "History"
+    ],
+    "bestFor": "Ancient history, piazza evenings, and classic Roman cooking",
+    "description": "Ancient ruins sit beside lively markets and residential lanes, creating a city where history and daily life remain inseparable.",
+    "match": "A natural match for history-rich culture and regional food.",
+    "estimatedCosts": {
+      "accommodation": 840,
+      "transport": 110,
+      "food": 420,
+      "other": 180
+    },
+    "starterDays": [
+      [
+        "rome-forum",
+        "rome-monti"
+      ],
+      [
+        "rome-vatican",
+        "rome-pasta"
+      ],
+      [
+        "rome-appian",
+        "rome-piazzas"
+      ]
+    ],
+    "areas": [
+      "Monti",
+      "Trastevere",
+      "Testaccio",
+      "Centro Storico"
+    ]
+  },
+  {
+    "id": "barcelona",
+    "name": "Barcelona",
+    "country": "Spain",
+    "region": "Europe",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Barcelona skyline with Sagrada Família and the Mediterranean beyond",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure",
+      "Romance",
+      "Nightlife"
+    ],
+    "bestFor": "Modernist design, Mediterranean meals, and urban beaches",
+    "description": "Barcelona balances bold architecture with market culture, seafront energy, and compact neighborhoods made for wandering.",
+    "match": "Fits travelers combining architecture, food, and active city days.",
+    "estimatedCosts": {
+      "accommodation": 820,
+      "transport": 120,
+      "food": 410,
+      "other": 160
+    },
+    "starterDays": [
+      [
+        "barcelona-sagrada",
+        "barcelona-born"
+      ],
+      [
+        "barcelona-market",
+        "barcelona-montjuic"
+      ],
+      [
+        "barcelona-bike",
+        "barcelona-tapas"
+      ]
+    ],
+    "areas": [
+      "El Born",
+      "Gràcia",
+      "Poble-sec",
+      "Poblenou"
+    ]
+  },
+  {
+    "id": "istanbul",
+    "name": "Istanbul",
+    "country": "Turkey",
+    "region": "Europe",
+    "budget": "Value",
+    "image": "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Istanbul's domes and minarets overlooking the Bosphorus",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "History"
+    ],
+    "bestFor": "Layered history, ferry crossings, and generous street food",
+    "description": "Straddling two continents, Istanbul layers Byzantine monuments, Ottoman markets, ferry culture, and inventive modern dining.",
+    "match": "Strong for culture and food with excellent value.",
+    "estimatedCosts": {
+      "accommodation": 560,
+      "transport": 90,
+      "food": 270,
+      "other": 130
+    },
+    "starterDays": [
+      [
+        "istanbul-sultanahmet",
+        "istanbul-cistern"
+      ],
+      [
+        "istanbul-markets",
+        "istanbul-bosphorus"
+      ],
+      [
+        "istanbul-hamam",
+        "istanbul-meyhane"
+      ]
+    ],
+    "areas": [
+      "Sultanahmet",
+      "Karaköy",
+      "Kadıköy",
+      "Beyoğlu"
+    ]
+  },
+  {
+    "id": "reykjavik",
+    "name": "Reykjavík",
+    "country": "Iceland",
+    "region": "Europe",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Colorful Reykjavík rooftops backed by snowy Icelandic mountains",
+    "interests": [
+      "Nature",
+      "Adventure",
+      "Wellness"
+    ],
+    "bestFor": "Geothermal bathing, elemental landscapes, and road trips",
+    "description": "A compact creative capital becomes the gateway to lava fields, waterfalls, black-sand coast, and geothermal water.",
+    "match": "Ideal when nature, adventure, and restorative time lead.",
+    "estimatedCosts": {
+      "accommodation": 1060,
+      "transport": 540,
+      "food": 510,
+      "other": 220
+    },
+    "starterDays": [
+      [
+        "reykjavik-center",
+        "reykjavik-lagoon"
+      ],
+      [
+        "reykjavik-circle",
+        "reykjavik-food"
+      ],
+      [
+        "reykjavik-coast",
+        "reykjavik-lights"
+      ]
+    ],
+    "areas": [
+      "Old Harbour",
+      "Grandi",
+      "Laugavegur",
+      "Vesturbær"
+    ]
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "country": "Japan",
+    "region": "Asia",
+    "budget": "Moderate",
+    "image": "/voya-hero.png",
+    "alt": "A quiet traditional Kyoto lane leading toward a vermilion temple in spring",
+    "interests": [
+      "Culture",
+      "Food",
+      "Nature",
+      "Wellness",
+      "Romance",
+      "History"
+    ],
+    "bestFor": "Temple gardens, seasonal cuisine, and reflective walks",
+    "description": "Kyoto rewards a slower rhythm, moving between temple gardens, intimate food traditions, and quiet lanes at the city's edges.",
+    "match": "Especially relevant to selected culture, food, and nature interests.",
+    "estimatedCosts": {
+      "accommodation": 980,
+      "transport": 210,
+      "food": 450,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "kyoto-fushimi",
+        "kyoto-tea"
+      ],
+      [
+        "kyoto-arashiyama",
+        "kyoto-market"
+      ],
+      [
+        "kyoto-philosopher",
+        "kyoto-kinkaku"
+      ]
+    ],
+    "areas": [
+      "Gion",
+      "Arashiyama",
+      "Higashiyama",
+      "Nishijin"
+    ]
+  },
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "country": "Japan",
+    "region": "Asia",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Tokyo's neon-lit Shibuya streets seen from above at night",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure",
+      "Nightlife"
+    ],
+    "bestFor": "Design, precision dining, and high-energy neighborhoods",
+    "description": "Tokyo shifts from contemplative shrines to dense design districts and tiny specialist restaurants within a few train stops.",
+    "match": "A strong choice for food-focused culture and energetic exploration.",
+    "estimatedCosts": {
+      "accommodation": 1040,
+      "transport": 190,
+      "food": 500,
+      "other": 190
+    },
+    "starterDays": [
+      [
+        "tokyo-tsukiji",
+        "tokyo-asakusa",
+        "tokyo-teamlab"
+      ],
+      [
+        "tokyo-daikanyama",
+        "tokyo-izakaya"
+      ],
+      [
+        "tokyo-kamakura"
+      ]
+    ],
+    "areas": [
+      "Asakusa",
+      "Daikanyama",
+      "Kiyosumi-Shirakawa",
+      "Shinjuku"
+    ]
+  },
+  {
+    "id": "seoul",
+    "name": "Seoul",
+    "country": "South Korea",
+    "region": "Asia",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Seoul skyline and Namsan Tower beyond traditional palace roofs",
+    "interests": [
+      "Culture",
+      "Food",
+      "Wellness",
+      "Adventure",
+      "History",
+      "Nightlife"
+    ],
+    "bestFor": "Contemporary culture, mountain trails, and late-night dining",
+    "description": "Seoul layers royal compounds, design-forward districts, mountain paths, and a food culture that stays lively well after dark.",
+    "match": "Balances culture and food with accessible urban adventure.",
+    "estimatedCosts": {
+      "accommodation": 700,
+      "transport": 95,
+      "food": 340,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "seoul-palace",
+        "seoul-market"
+      ],
+      [
+        "seoul-bukhansan",
+        "seoul-jjimjilbang"
+      ],
+      [
+        "seoul-hongdae",
+        "seoul-dongdaemun"
+      ]
+    ],
+    "areas": [
+      "Bukchon",
+      "Seongsu",
+      "Hongdae",
+      "Ikseon-dong"
+    ]
+  },
+  {
+    "id": "bali",
+    "name": "Bali",
+    "country": "Indonesia",
+    "region": "Asia",
+    "budget": "Value",
+    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Layered green rice terraces in Bali beneath palm trees",
+    "interests": [
+      "Nature",
+      "Wellness",
+      "Adventure",
+      "Romance"
+    ],
+    "bestFor": "Restorative stays, rice landscapes, and warm-water adventure",
+    "description": "Bali combines forested highlands, village rituals, volcanic terrain, and coastal days with an unusually deep wellness culture.",
+    "match": "Best aligned with nature, wellness, and soft adventure.",
+    "estimatedCosts": {
+      "accommodation": 480,
+      "transport": 180,
+      "food": 220,
+      "other": 130
+    },
+    "starterDays": [
+      [
+        "bali-terraces",
+        "bali-temples"
+      ],
+      [
+        "bali-cooking",
+        "bali-yoga"
+      ],
+      [
+        "bali-batur",
+        "bali-spa"
+      ]
+    ],
+    "areas": [
+      "Ubud",
+      "Sidemen",
+      "Sanur",
+      "Uluwatu"
+    ]
+  },
+  {
+    "id": "bangkok",
+    "name": "Bangkok",
+    "country": "Thailand",
+    "region": "Asia",
+    "budget": "Value",
+    "image": "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Bangkok's ornate temple roofs and modern skyline at golden hour",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure",
+      "Nightlife"
+    ],
+    "bestFor": "Street food, river life, and ornate historic sites",
+    "description": "Bangkok moves between river temples, inventive dining, dense markets, and quiet canal communities with exhilarating speed.",
+    "match": "Excellent value for food-led cultural exploration.",
+    "estimatedCosts": {
+      "accommodation": 420,
+      "transport": 85,
+      "food": 230,
+      "other": 120
+    },
+    "starterDays": [
+      [
+        "bangkok-palace",
+        "bangkok-canals",
+        "bangkok-chinatown"
+      ],
+      [
+        "bangkok-market",
+        "bangkok-cooking"
+      ],
+      [
+        "bangkok-art"
+      ]
+    ],
+    "areas": [
+      "Rattanakosin",
+      "Charoenkrung",
+      "Ari",
+      "Thonburi"
+    ]
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "country": "Singapore",
+    "region": "Asia",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Singapore's Marina Bay skyline and waterfront gardens at dusk",
+    "interests": [
+      "Food",
+      "Culture",
+      "Nature",
+      "Wellness"
+    ],
+    "bestFor": "Hawker culture, ambitious architecture, and tropical gardens",
+    "description": "Singapore pairs precise urban design with layered migrant food cultures, lush reserves, and bold contemporary architecture.",
+    "match": "A polished fit for food, design, and accessible nature.",
+    "estimatedCosts": {
+      "accommodation": 1020,
+      "transport": 85,
+      "food": 410,
+      "other": 160
+    },
+    "starterDays": [
+      [
+        "singapore-hawker",
+        "singapore-gardens"
+      ],
+      [
+        "singapore-katong",
+        "singapore-museum"
+      ],
+      [
+        "singapore-reserve",
+        "singapore-cruise"
+      ]
+    ],
+    "areas": [
+      "Tiong Bahru",
+      "Katong",
+      "Kampong Glam",
+      "Little India"
+    ]
+  },
+  {
+    "id": "new-york",
+    "name": "New York",
+    "country": "United States",
+    "region": "Americas",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Lower Manhattan skyline seen across the East River",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure",
+      "Nightlife"
+    ],
+    "bestFor": "Major museums, neighborhood dining, and nonstop city energy",
+    "description": "New York rewards focused neighborhood days, combining globally significant culture with small, specific local discoveries.",
+    "match": "Ideal for culture-packed trips and ambitious food itineraries.",
+    "estimatedCosts": {
+      "accommodation": 1260,
+      "transport": 110,
+      "food": 580,
+      "other": 240
+    },
+    "starterDays": [
+      [
+        "nyc-highline",
+        "nyc-whitney"
+      ],
+      [
+        "nyc-tenement",
+        "nyc-brooklyn"
+      ],
+      [
+        "nyc-met",
+        "nyc-jazz"
+      ]
+    ],
+    "areas": [
+      "Lower East Side",
+      "Chelsea",
+      "Greenwich Village",
+      "DUMBO"
+    ]
+  },
+  {
+    "id": "mexico-city",
+    "name": "Mexico City",
+    "country": "Mexico",
+    "region": "Americas",
+    "budget": "Value",
+    "image": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Mexico City's Palacio de Bellas Artes and surrounding historic center",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure",
+      "History"
+    ],
+    "bestFor": "Monumental art, deep food traditions, and vibrant neighborhoods",
+    "description": "Mexico City brings pre-Hispanic history, modernist design, and one of the world's great street-food cultures into a vast urban landscape.",
+    "match": "A high-value match for art, history, and food discovery.",
+    "estimatedCosts": {
+      "accommodation": 520,
+      "transport": 90,
+      "food": 280,
+      "other": 130
+    },
+    "starterDays": [
+      [
+        "cdmx-centro",
+        "cdmx-tacos"
+      ],
+      [
+        "cdmx-anthro",
+        "cdmx-casa"
+      ],
+      [
+        "cdmx-xochimilco",
+        "cdmx-roma"
+      ]
+    ],
+    "areas": [
+      "Roma Norte",
+      "Coyoacán",
+      "Centro Histórico",
+      "Condesa"
+    ]
+  },
+  {
+    "id": "vancouver",
+    "name": "Vancouver",
+    "country": "Canada",
+    "region": "Americas",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Vancouver skyline framed by harbor water and forested mountains",
+    "interests": [
+      "Nature",
+      "Food",
+      "Adventure",
+      "Wellness"
+    ],
+    "bestFor": "Mountain access, coastal cycling, and multicultural food",
+    "description": "Vancouver's glassy urban core opens directly onto seawall, temperate forest, and mountain trails, with exceptional Asian dining.",
+    "match": "Designed for travelers who want nature without leaving the city.",
+    "estimatedCosts": {
+      "accommodation": 1080,
+      "transport": 170,
+      "food": 460,
+      "other": 170
+    },
+    "starterDays": [
+      [
+        "vancouver-seawall",
+        "vancouver-granville"
+      ],
+      [
+        "vancouver-grouse",
+        "vancouver-richmond"
+      ],
+      [
+        "vancouver-museum",
+        "vancouver-kayak"
+      ]
+    ],
+    "areas": [
+      "West End",
+      "Granville Island",
+      "Kitsilano",
+      "Mount Pleasant"
+    ]
+  },
+  {
+    "id": "rio-de-janeiro",
+    "name": "Rio de Janeiro",
+    "country": "Brazil",
+    "region": "Americas",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Rio de Janeiro's coastline and Sugarloaf Mountain viewed from above",
+    "interests": [
+      "Nature",
+      "Adventure",
+      "Culture",
+      "Food",
+      "Nightlife"
+    ],
+    "bestFor": "Dramatic landscapes, music, and beach-to-mountain days",
+    "description": "Rio's beaches, granite peaks, forest, and music culture create days that feel both urban and deeply shaped by nature.",
+    "match": "A vivid match for outdoor adventure and expressive culture.",
+    "estimatedCosts": {
+      "accommodation": 680,
+      "transport": 160,
+      "food": 320,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "rio-corcovado",
+        "rio-santa-teresa",
+        "rio-sugarloaf"
+      ],
+      [
+        "rio-tijuca",
+        "rio-food"
+      ],
+      [
+        "rio-beach"
+      ]
+    ],
+    "areas": [
+      "Ipanema",
+      "Santa Teresa",
+      "Botafogo",
+      "Urca"
+    ]
+  },
+  {
+    "id": "la-fortuna",
+    "name": "La Fortuna",
+    "country": "Costa Rica",
+    "region": "Americas",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1518259102261-b40117eabbc9?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Arenal Volcano rising above lush rainforest near La Fortuna",
+    "interests": [
+      "Nature",
+      "Adventure",
+      "Wellness"
+    ],
+    "bestFor": "Rainforest wildlife, volcanic landscapes, and thermal water",
+    "description": "Set beneath Arenal Volcano, La Fortuna is a practical base for rainforest walks, river adventures, wildlife, and geothermal soaking.",
+    "match": "A direct match for nature, active days, and restorative evenings.",
+    "estimatedCosts": {
+      "accommodation": 660,
+      "transport": 250,
+      "food": 280,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "fortuna-volcano",
+        "fortuna-springs"
+      ],
+      [
+        "fortuna-bridges",
+        "fortuna-cooking"
+      ],
+      [
+        "fortuna-rafting",
+        "fortuna-sloth"
+      ]
+    ],
+    "areas": [
+      "La Fortuna town",
+      "Arenal",
+      "El Castillo",
+      "Chachagua"
+    ]
+  },
+  {
+    "id": "marrakech",
+    "name": "Marrakech",
+    "country": "Morocco",
+    "region": "Africa",
+    "budget": "Value",
+    "image": "https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Warm rose-colored architecture and palms in Marrakech",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "Wellness",
+      "History"
+    ],
+    "bestFor": "Artisan craft, courtyard calm, and fragrant cooking",
+    "description": "Marrakech alternates between the medina's sensory intensity and the quiet geometry of riads, gardens, and traditional hammams.",
+    "match": "High cultural depth with food and wellness at good value.",
+    "estimatedCosts": {
+      "accommodation": 540,
+      "transport": 110,
+      "food": 260,
+      "other": 140
+    },
+    "starterDays": [
+      [
+        "marrakech-souk",
+        "marrakech-bahia"
+      ],
+      [
+        "marrakech-food",
+        "marrakech-garden"
+      ],
+      [
+        "marrakech-atlas",
+        "marrakech-hammam"
+      ]
+    ],
+    "areas": [
+      "Medina",
+      "Mellah",
+      "Gueliz",
+      "Hivernage"
+    ]
+  },
+  {
+    "id": "cape-town",
+    "name": "Cape Town",
+    "country": "South Africa",
+    "region": "Africa",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Cape Town and its coastline beneath Table Mountain",
+    "interests": [
+      "Nature",
+      "Food",
+      "Adventure",
+      "Culture",
+      "Nightlife"
+    ],
+    "bestFor": "Mountain-to-ocean adventure and an inventive food scene",
+    "description": "Cape Town's mountain, coast, creative neighborhoods, and nearby wine country make it unusually varied for a short city stay.",
+    "match": "Strong for active travelers who also plan around food.",
+    "estimatedCosts": {
+      "accommodation": 700,
+      "transport": 260,
+      "food": 350,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "cape-table",
+        "cape-bokaap"
+      ],
+      [
+        "cape-peninsula",
+        "cape-woodstock"
+      ],
+      [
+        "cape-winelands",
+        "cape-sunset"
+      ]
+    ],
+    "areas": [
+      "Bo-Kaap",
+      "Woodstock",
+      "Sea Point",
+      "Constantia"
+    ]
+  },
+  {
+    "id": "cairo",
+    "name": "Cairo",
+    "country": "Egypt",
+    "region": "Africa",
+    "budget": "Value",
+    "image": "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=85",
+    "alt": "The pyramids of Giza rising from the desert outside Cairo",
+    "interests": [
+      "Culture",
+      "Adventure",
+      "Food",
+      "History"
+    ],
+    "bestFor": "Ancient monuments, Islamic architecture, and layered urban history",
+    "description": "Cairo places pharaonic monuments, medieval streets, Nile life, and contemporary culture in one immense, energetic city.",
+    "match": "Best for history-first travelers comfortable with a lively pace.",
+    "estimatedCosts": {
+      "accommodation": 470,
+      "transport": 150,
+      "food": 220,
+      "other": 140
+    },
+    "starterDays": [
+      [
+        "cairo-giza",
+        "cairo-museum"
+      ],
+      [
+        "cairo-islamic",
+        "cairo-food"
+      ],
+      [
+        "cairo-coptic",
+        "cairo-felucca"
+      ]
+    ],
+    "areas": [
+      "Downtown Cairo",
+      "Islamic Cairo",
+      "Zamalek",
+      "Coptic Cairo"
+    ]
+  },
+  {
+    "id": "dubai",
+    "name": "Dubai",
+    "country": "United Arab Emirates",
+    "region": "Middle East",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Dubai's illuminated skyline and Burj Khalifa reflected at dusk",
+    "interests": [
+      "Adventure",
+      "Food",
+      "Culture",
+      "Wellness",
+      "Nightlife"
+    ],
+    "bestFor": "Bold contemporary design, desert experiences, and global dining",
+    "description": "Dubai pairs record-setting architecture and ambitious dining with creekside heritage districts and immediate access to desert landscapes.",
+    "match": "Works for travelers seeking comfort, design, and polished adventure.",
+    "estimatedCosts": {
+      "accommodation": 1160,
+      "transport": 230,
+      "food": 540,
+      "other": 260
+    },
+    "starterDays": [
+      [
+        "dubai-creek",
+        "dubai-frame",
+        "dubai-food"
+      ],
+      [
+        "dubai-desert"
+      ],
+      [
+        "dubai-kayak",
+        "dubai-hammam"
+      ]
+    ],
+    "areas": [
+      "Al Fahidi",
+      "Deira",
+      "Jumeirah",
+      "Dubai Design District"
+    ]
+  },
+  {
+    "id": "muscat",
+    "name": "Muscat",
+    "country": "Oman",
+    "region": "Middle East",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Golden desert dunes and rugged mountains in Oman",
+    "interests": [
+      "Culture",
+      "Nature",
+      "Adventure",
+      "Food",
+      "History"
+    ],
+    "bestFor": "Coastal mountains, understated architecture, and Omani hospitality",
+    "description": "Muscat's low-rise white city sits between rugged mountains and the Gulf, offering a quieter, landscape-led approach to the region.",
+    "match": "A thoughtful fit for culture, nature, and uncrowded adventure.",
+    "estimatedCosts": {
+      "accommodation": 760,
+      "transport": 280,
+      "food": 310,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "muscat-mosque",
+        "muscat-mutrah"
+      ],
+      [
+        "muscat-coast",
+        "muscat-food"
+      ],
+      [
+        "muscat-wadi",
+        "muscat-opera"
+      ]
+    ],
+    "areas": [
+      "Mutrah",
+      "Old Muscat",
+      "Qurum",
+      "Al Mouj"
+    ]
+  },
+  {
+    "id": "sydney",
+    "name": "Sydney",
+    "country": "Australia",
+    "region": "Oceania",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Sydney Opera House and Harbour Bridge in bright coastal light",
+    "interests": [
+      "Nature",
+      "Culture",
+      "Food",
+      "Adventure",
+      "Nightlife"
+    ],
+    "bestFor": "Harbor architecture, coastal walks, and outdoor dining",
+    "description": "Sydney's defining experiences follow water: an iconic harbor, cliff-edged coastal paths, ocean pools, and produce-driven dining.",
+    "match": "A natural fit for travelers balancing culture and active coastal time.",
+    "estimatedCosts": {
+      "accommodation": 1120,
+      "transport": 160,
+      "food": 500,
+      "other": 210
+    },
+    "starterDays": [
+      [
+        "sydney-opera",
+        "sydney-harbor"
+      ],
+      [
+        "sydney-markets",
+        "sydney-gallery"
+      ],
+      [
+        "sydney-coogee",
+        "sydney-sail"
+      ]
+    ],
+    "areas": [
+      "The Rocks",
+      "Surry Hills",
+      "Manly",
+      "Bondi"
+    ]
+  },
+  {
+    "id": "queenstown",
+    "name": "Queenstown",
+    "country": "New Zealand",
+    "region": "Oceania",
+    "budget": "Premium",
+    "image": "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Queenstown beside Lake Wakatipu with New Zealand's Southern Alps beyond",
+    "interests": [
+      "Nature",
+      "Adventure",
+      "Wellness",
+      "Romance"
+    ],
+    "bestFor": "Alpine scenery, high-energy activities, and restorative lake views",
+    "description": "Queenstown places alpine trails, deep-blue Lake Wakatipu, and serious adventure within minutes of a compact dining town.",
+    "match": "Purpose-built for nature and adventure with room to recover.",
+    "estimatedCosts": {
+      "accommodation": 1040,
+      "transport": 260,
+      "food": 450,
+      "other": 220
+    },
+    "starterDays": [
+      [
+        "queenstown-benlomond",
+        "queenstown-onsen"
+      ],
+      [
+        "queenstown-milford"
+      ],
+      [
+        "queenstown-wine",
+        "queenstown-cruise"
+      ]
+    ],
+    "areas": [
+      "Queenstown Bay",
+      "Frankton",
+      "Arrowtown",
+      "Gibbston"
+    ]
+  },
+  {
+    "id": "hanoi",
+    "name": "Hanoi",
+    "country": "Vietnam",
+    "region": "Asia",
+    "budget": "Value",
+    "image": "/hanoi-old-quarter.jpg",
+    "alt": "A quiet early-morning lane in Hanoi's Old Quarter with ochre shophouses and bicycles",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "History"
+    ],
+    "bestFor": "Historic streets, layered food traditions, and reflective lakeside walks",
+    "description": "Hanoi moves at two tempos: scooters and market calls animate its close-knit historic lanes, while shaded lakes, temple courtyards, and old villas invite a slower reading of the city.",
+    "match": "A textured choice for food-led culture and atmospheric city walks.",
+    "areas": [
+      "Old Quarter",
+      "French Quarter",
+      "Trúc Bạch",
+      "West Lake"
+    ],
+    "estimatedCosts": {
+      "accommodation": 430,
+      "transport": 70,
+      "food": 230,
+      "other": 110
+    },
+    "starterDays": [
+      [
+        "hanoi-old-quarter",
+        "hanoi-street-food"
+      ],
+      [
+        "hanoi-literature",
+        "hanoi-cooking"
+      ],
+      [
+        "hanoi-west-lake",
+        "hanoi-water-puppets"
+      ]
+    ]
+  },
+  {
+    "id": "cusco",
+    "name": "Cusco",
+    "country": "Peru",
+    "region": "Americas",
+    "budget": "Moderate",
+    "image": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=85",
+    "alt": "Stone terraces and high Andean mountains in the Cusco region of Peru",
+    "interests": [
+      "Culture",
+      "Adventure",
+      "Food",
+      "History"
+    ],
+    "bestFor": "Andean heritage, monumental stonework, and historic hillside neighborhoods",
+    "description": "Cusco layers Inca foundations, Spanish-era courtyards, highland markets, and steep residential lanes into a city best explored patiently while adjusting to the altitude.",
+    "match": "Best for travelers drawn to living Andean culture and history-rich walks.",
+    "areas": [
+      "San Blas",
+      "Plaza de Armas",
+      "San Pedro",
+      "Sacsayhuamán"
+    ],
+    "estimatedCosts": {
+      "accommodation": 540,
+      "transport": 160,
+      "food": 270,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "cusco-center",
+        "cusco-san-blas"
+      ],
+      [
+        "cusco-sacsayhuaman",
+        "cusco-market"
+      ],
+      [
+        "cusco-valley",
+        "cusco-cooking"
+      ]
+    ]
+  },
+  {
+    "id": "nairobi",
+    "name": "Nairobi",
+    "country": "Kenya",
+    "region": "Africa",
+    "budget": "Moderate",
+    "image": "/nairobi-park.jpg",
+    "alt": "A buffalo crossing Nairobi National Park with the city's skyline visible beyond the savannah",
+    "imageCredit": "Timothy A. Gonsalves · CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg",
+    "interests": [
+      "Nature",
+      "Culture",
+      "Food"
+    ],
+    "bestFor": "Urban wildlife, contemporary East African culture, and creative neighborhoods",
+    "description": "Nairobi pairs a fast-moving capital with forest, wildlife conservation, ambitious restaurants, and a creative scene shaped by artists from across East Africa.",
+    "match": "A distinctive balance of nature access and contemporary city culture.",
+    "areas": [
+      "Westlands",
+      "Karen",
+      "Kilimani",
+      "Nairobi National Park"
+    ],
+    "estimatedCosts": {
+      "accommodation": 650,
+      "transport": 210,
+      "food": 300,
+      "other": 170
+    },
+    "starterDays": [
+      [
+        "nairobi-park",
+        "nairobi-museum"
+      ],
+      [
+        "nairobi-karura",
+        "nairobi-food"
+      ],
+      [
+        "nairobi-kibera-art",
+        "nairobi-giraffe"
+      ]
+    ]
+  },
+  {
+    "id": "zanzibar",
+    "name": "Zanzibar",
+    "country": "Tanzania",
+    "region": "Africa",
+    "budget": "Moderate",
+    "image": "/zanzibar-stone-town.jpg",
+    "alt": "Stone Town's coral-stone waterfront and a traditional dhow on calm Indian Ocean water",
+    "interests": [
+      "Culture",
+      "Food",
+      "Wellness",
+      "Romance"
+    ],
+    "bestFor": "Swahili history, spice traditions, and unhurried Indian Ocean days",
+    "description": "Zanzibar combines Stone Town's carved doors and trading history with spice farms, reef-fringed water, and coastal villages where Swahili culture remains central.",
+    "match": "Well suited to travelers combining cultural depth with restorative coast time.",
+    "areas": [
+      "Stone Town",
+      "Jambiani",
+      "Nungwi",
+      "Mchangani"
+    ],
+    "estimatedCosts": {
+      "accommodation": 720,
+      "transport": 190,
+      "food": 290,
+      "other": 170
+    },
+    "starterDays": [
+      [
+        "zanzibar-stone-town",
+        "zanzibar-forodhani"
+      ],
+      [
+        "zanzibar-spice",
+        "zanzibar-jozani"
+      ],
+      [
+        "zanzibar-reef",
+        "zanzibar-coast"
+      ]
+    ]
+  },
+  {
+    "id": "dakar",
+    "name": "Dakar",
+    "country": "Senegal",
+    "region": "Africa",
+    "budget": "Value",
+    "image": "/dakar-mermoz.jpg",
+    "alt": "A fishing boat and rocky Atlantic shoreline at Mermoz Bay in Dakar",
+    "imageCredit": "Gromane · CC0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Baie_de_Mermoz_a_Dakar,_Senegal.jpg",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure"
+    ],
+    "bestFor": "Contemporary art, Atlantic neighborhoods, and expressive Senegalese food",
+    "description": "Dakar projects outward toward the Atlantic: music, fashion, galleries, fishing communities, and generous rice dishes animate a peninsula with a confident cultural voice.",
+    "match": "A strong choice for contemporary culture, music, and coastal energy.",
+    "areas": [
+      "Plateau",
+      "Medina",
+      "Ngor",
+      "Ouakam"
+    ],
+    "estimatedCosts": {
+      "accommodation": 520,
+      "transport": 120,
+      "food": 250,
+      "other": 130
+    },
+    "starterDays": [
+      [
+        "dakar-art",
+        "dakar-medina"
+      ],
+      [
+        "dakar-goree",
+        "dakar-food"
+      ],
+      [
+        "dakar-ngor",
+        "dakar-monument"
+      ]
+    ]
+  },
+  {
+    "id": "amman",
+    "name": "Amman",
+    "country": "Jordan",
+    "region": "Middle East",
+    "budget": "Moderate",
+    "image": "/amman-hills.jpg",
+    "alt": "Warm limestone buildings stepping across the hills of Amman, Jordan",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure",
+      "History"
+    ],
+    "bestFor": "Limestone hills, Roman layers, and convivial Levantine food",
+    "description": "Amman's pale hills hold Roman ruins, modern galleries, stairway neighborhoods, and kitchens where shared plates make the city's hospitality immediately legible.",
+    "match": "Ideal for history-minded travelers who plan their days around food.",
+    "areas": [
+      "Jabal Amman",
+      "Jabal al-Weibdeh",
+      "Downtown",
+      "Rainbow Street"
+    ],
+    "estimatedCosts": {
+      "accommodation": 610,
+      "transport": 170,
+      "food": 300,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "amman-citadel",
+        "amman-downtown"
+      ],
+      [
+        "amman-weibdeh",
+        "amman-cooking"
+      ],
+      [
+        "amman-jerash",
+        "amman-sunset"
+      ]
+    ]
+  },
+  {
+    "id": "doha",
+    "name": "Doha",
+    "country": "Qatar",
+    "region": "Middle East",
+    "budget": "Premium",
+    "image": "/doha-skyline.jpg",
+    "alt": "Doha's modern waterfront skyline viewed across the dhow harbor",
+    "imageCredit": "Zairon · CC BY 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Doha_Dhow_Harbour_Skyline_View_09.jpg",
+    "interests": [
+      "Culture",
+      "Food",
+      "Adventure"
+    ],
+    "bestFor": "Museum architecture, Gulf waterfronts, and contemporary design",
+    "description": "Doha frames ambitious museums and a changing skyline against the Gulf, while restored market lanes and desert edges reveal older rhythms of trade and gathering.",
+    "match": "Best for architecture-focused culture with polished desert access.",
+    "areas": [
+      "Msheireb",
+      "Souq Waqif",
+      "Corniche",
+      "Katara"
+    ],
+    "estimatedCosts": {
+      "accommodation": 1050,
+      "transport": 180,
+      "food": 480,
+      "other": 220
+    },
+    "starterDays": [
+      [
+        "doha-mia",
+        "doha-souq"
+      ],
+      [
+        "doha-national",
+        "doha-food"
+      ],
+      [
+        "doha-desert",
+        "doha-katara"
+      ]
+    ]
+  },
+  {
+    "id": "alula",
+    "name": "AlUla",
+    "country": "Saudi Arabia",
+    "region": "Middle East",
+    "budget": "Premium",
+    "image": "/alula-hegra.jpg",
+    "alt": "The carved Qasr al-Farid tomb standing in the sandstone landscape of Hegra in AlUla",
+    "imageCredit": "Saudi Press Agency · CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Al-Farid_Palace,_AlUla,_Saudi_Arabia_(2024).jpg",
+    "interests": [
+      "Culture",
+      "Nature",
+      "Adventure",
+      "History"
+    ],
+    "bestFor": "Sandstone landscapes, ancient caravan history, and desert-scale architecture",
+    "description": "AlUla's sandstone valleys preserve Nabataean tombs, oasis settlements, rock inscriptions, and contemporary interventions that sit carefully within a vast desert setting.",
+    "match": "A landscape-first choice for archaeology and expansive outdoor days.",
+    "areas": [
+      "Hegra",
+      "AlUla Old Town",
+      "Dadan",
+      "Ashar Valley"
+    ],
+    "estimatedCosts": {
+      "accommodation": 1240,
+      "transport": 340,
+      "food": 430,
+      "other": 260
+    },
+    "starterDays": [
+      [
+        "alula-hegra",
+        "alula-oasis"
+      ],
+      [
+        "alula-dadan",
+        "alula-old-town"
+      ],
+      [
+        "alula-hike",
+        "alula-ashar"
+      ]
+    ]
+  },
+  {
+    "id": "manama",
+    "name": "Manama",
+    "country": "Bahrain",
+    "region": "Middle East",
+    "budget": "Moderate",
+    "image": "/manama-qalat.jpg",
+    "alt": "Qal'at al-Bahrain's archaeological walls with Manama's skyline in the distance",
+    "imageCredit": "Zairon · CC BY-SA 4.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Courtyard_%26_Skyline_2.jpg",
+    "interests": [
+      "Culture",
+      "Food",
+      "Romance",
+      "Nightlife"
+    ],
+    "bestFor": "Pearling history, compact souqs, and a relaxed Gulf food scene",
+    "description": "Manama is a compact Gulf capital where pearling heritage, archaeological layers, merchant houses, and contemporary dining remain within an easy cross-island rhythm.",
+    "match": "A manageable cultural city break with strong food and maritime history.",
+    "areas": [
+      "Manama Souq",
+      "Muharraq",
+      "Adliya",
+      "Bahrain Bay"
+    ],
+    "estimatedCosts": {
+      "accommodation": 760,
+      "transport": 140,
+      "food": 340,
+      "other": 160
+    },
+    "starterDays": [
+      [
+        "manama-museum",
+        "manama-souq"
+      ],
+      [
+        "manama-pearling",
+        "manama-adliya"
+      ],
+      [
+        "manama-qalat",
+        "manama-boat"
+      ]
+    ]
+  },
+  {
+    "id": "nadi",
+    "name": "Nadi",
+    "country": "Fiji",
+    "region": "Oceania",
+    "budget": "Moderate",
+    "image": "/nadi-fiji.jpg",
+    "alt": "An elevated view across Nadi's green landscape toward the mountains of Viti Levu, Fiji",
+    "imageCredit": "Henning Blatt · CC BY-SA 3.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Nadi.jpg",
+    "interests": [
+      "Nature",
+      "Wellness",
+      "Adventure"
+    ],
+    "bestFor": "Island-hopping, tropical gardens, and a gentle introduction to Fijian culture",
+    "description": "Nadi is both a lively western Fiji town and a practical threshold to garden valleys, village traditions, reef islands, and restorative thermal landscapes.",
+    "match": "A flexible base for water, nature, and slower restorative days.",
+    "areas": [
+      "Nadi Town",
+      "Denarau",
+      "Sabeto",
+      "Wailoaloa"
+    ],
+    "estimatedCosts": {
+      "accommodation": 780,
+      "transport": 210,
+      "food": 330,
+      "other": 170
+    },
+    "starterDays": [
+      [
+        "nadi-market",
+        "nadi-garden"
+      ],
+      [
+        "nadi-islands",
+        "nadi-food"
+      ],
+      [
+        "nadi-sabeto",
+        "nadi-village"
+      ]
+    ]
+  },
+  {
+    "id": "apia",
+    "name": "Apia",
+    "country": "Samoa",
+    "region": "Oceania",
+    "budget": "Moderate",
+    "image": "/apia-samoa.jpg",
+    "alt": "Apia's waterfront framed by palms with the green mountains of Upolu beyond",
+    "imageCredit": "Michael Coghlan · CC BY-SA 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Apia_Waterfront_(30099185820).jpg",
+    "interests": [
+      "Culture",
+      "Nature",
+      "Wellness"
+    ],
+    "bestFor": "Samoan village culture, lush Upolu scenery, and freshwater swimming",
+    "description": "Apia opens onto an island shaped by village life, volcanic terrain, dense tropical gardens, and freshwater pools, with a waterfront capital at its social center.",
+    "match": "Best for travelers who value cultural context alongside tropical nature.",
+    "areas": [
+      "Apia Waterfront",
+      "Mulinu'u",
+      "Vailima",
+      "Upolu South Coast"
+    ],
+    "estimatedCosts": {
+      "accommodation": 690,
+      "transport": 230,
+      "food": 290,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "apia-market",
+        "apia-vailima"
+      ],
+      [
+        "apia-cultural",
+        "apia-papaseea"
+      ],
+      [
+        "apia-to-sua",
+        "apia-umu"
+      ]
+    ]
+  },
+  {
+    "id": "port-vila",
+    "name": "Port Vila",
+    "country": "Vanuatu",
+    "region": "Oceania",
+    "budget": "Moderate",
+    "image": "/port-vila-waterfront.jpg",
+    "alt": "Boats moored along Port Vila's sheltered waterfront in Vanuatu",
+    "imageCredit": "Phillip Capper · CC BY 2.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Port_Vila_waterfront,_Vanuatu,_2_June_2006_-_Flickr_-_PhillipC.jpg",
+    "interests": [
+      "Nature",
+      "Adventure",
+      "Culture"
+    ],
+    "bestFor": "Blue-water lagoons, Melanesian culture, and volcanic island landscapes",
+    "description": "Port Vila is a compact harbor capital with a remarkable produce market, accessible blue-water swimming, and routes into Efate's villages, rainforest, and coastal landscapes.",
+    "match": "A strong base for water-focused adventure with meaningful cultural context.",
+    "areas": [
+      "Port Vila Market",
+      "Mele",
+      "Erakor",
+      "Havannah Harbour"
+    ],
+    "estimatedCosts": {
+      "accommodation": 740,
+      "transport": 240,
+      "food": 320,
+      "other": 160
+    },
+    "starterDays": [
+      [
+        "vila-market",
+        "vila-museum"
+      ],
+      [
+        "vila-mele",
+        "vila-lagoon"
+      ],
+      [
+        "vila-efate",
+        "vila-kitchen"
+      ]
+    ]
+  },
+  {
+    "id": "nukualofa",
+    "name": "Nukuʻalofa",
+    "country": "Tonga",
+    "region": "Oceania",
+    "budget": "Moderate",
+    "image": "/nukualofa-festival.jpg",
+    "alt": "Traditional torchlight celebrations reflected on the waterfront near Nukuʻalofa, Tonga",
+    "imageCredit": "Tauʻolunga · CC BY-SA 3.0",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:T%C5%ABpakapakanava.jpg",
+    "interests": [
+      "Culture",
+      "Nature",
+      "Romance"
+    ],
+    "bestFor": "Tongan heritage, coral-island coastlines, and a quietly paced capital",
+    "description": "Nukuʻalofa offers a low-key introduction to Tonga through royal and community history, lively markets, reef-edged shores, and island day trips across calm lagoon water.",
+    "match": "Suited to travelers seeking cultural grounding and an unhurried Pacific rhythm.",
+    "areas": [
+      "Nukuʻalofa Waterfront",
+      "Talamahu Market",
+      "Houma",
+      "Pangaimotu"
+    ],
+    "estimatedCosts": {
+      "accommodation": 680,
+      "transport": 220,
+      "food": 300,
+      "other": 150
+    },
+    "starterDays": [
+      [
+        "tonga-market",
+        "tonga-history"
+      ],
+      [
+        "tonga-blowholes",
+        "tonga-umu"
+      ],
+      [
+        "tonga-island",
+        "tonga-crafts"
+      ]
+    ]
+  }
+]

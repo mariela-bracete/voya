@@ -1,0 +1,4273 @@
+[
+  {
+    "id": "lisbon-alfama",
+    "name": "Alfama storytelling walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Trace Lisbon's oldest lanes, viewpoints, and layered history with a local guide.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "lisbon",
+    "durationHours": 3
+  },
+  {
+    "id": "lisbon-belem",
+    "name": "Belém monuments by the Tagus",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "Visit the riverside tower, Jerónimos cloisters, and maritime landmarks.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "lisbon",
+    "durationHours": 3
+  },
+  {
+    "id": "lisbon-market",
+    "name": "Mercado da Ribeira tasting",
+    "category": "Food",
+    "duration": "2 hrs",
+    "cost": 76,
+    "description": "Sample Portuguese cheeses, conservas, and seasonal plates from local vendors.",
+    "suggestedSlot": "Day 2 · 12:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "lisbon",
+    "durationHours": 2
+  },
+  {
+    "id": "lisbon-sintra",
+    "name": "Sintra palaces day trip",
+    "category": "Romance",
+    "duration": "7 hrs",
+    "cost": 148,
+    "description": "Travel into forested hills for Pena Palace, gardens, and village lanes.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "lisbon",
+    "durationHours": 7
+  },
+  {
+    "id": "lisbon-tram",
+    "name": "Tram 28 and Graça viewpoints",
+    "category": "Adventure",
+    "duration": "2.5 hrs",
+    "cost": 18,
+    "description": "Ride the historic tram, then walk between two panoramic miradouros.",
+    "suggestedSlot": "Day 3 · 9:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "lisbon",
+    "durationHours": 2.5
+  },
+  {
+    "id": "lisbon-fado",
+    "name": "Intimate Alfama fado evening",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 112,
+    "description": "Hear traditional songs over a simple dinner in a small neighborhood venue.",
+    "suggestedSlot": "Day 3 · 7:30 PM",
+    "interests": [
+      "Culture",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "lisbon",
+    "durationHours": 2.5
+  },
+  {
+    "id": "paris-louvre",
+    "name": "Louvre essentials route",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 70,
+    "description": "Follow a focused path through ancient sculpture, French painting, and iconic works.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "paris",
+    "durationHours": 3
+  },
+  {
+    "id": "paris-marais",
+    "name": "Le Marais architecture walk",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 40,
+    "description": "Explore hôtels particuliers, hidden courtyards, and the old Jewish quarter.",
+    "suggestedSlot": "Day 1 · 3:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "paris",
+    "durationHours": 2.5
+  },
+  {
+    "id": "paris-market",
+    "name": "Marché d'Aligre picnic shop",
+    "category": "Food",
+    "duration": "2 hrs",
+    "cost": 58,
+    "description": "Build a picnic from a lively produce market, fromagerie, and boulangerie.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "paris",
+    "durationHours": 2
+  },
+  {
+    "id": "paris-orsay",
+    "name": "Musée d'Orsay afternoon",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 44,
+    "description": "See Impressionist masterpieces inside the converted Beaux-Arts station.",
+    "suggestedSlot": "Day 2 · 2:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "paris",
+    "durationHours": 3
+  },
+  {
+    "id": "paris-canal",
+    "name": "Canal Saint-Martin cycle",
+    "category": "Adventure",
+    "duration": "2.5 hrs",
+    "cost": 64,
+    "description": "Pedal quieter streets and waterside paths with stops at independent shops.",
+    "suggestedSlot": "Day 3 · 10:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "paris",
+    "durationHours": 2.5
+  },
+  {
+    "id": "paris-seine",
+    "name": "Seine twilight cruise",
+    "category": "Romance",
+    "duration": "1.5 hrs",
+    "cost": 62,
+    "description": "Watch illuminated monuments unfold from a small river boat.",
+    "suggestedSlot": "Day 3 · 7:00 PM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "paris",
+    "durationHours": 1.5
+  },
+  {
+    "id": "rome-forum",
+    "name": "Colosseum and Forum circuit",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 92,
+    "description": "Connect imperial landmarks with a guide who makes their civic history legible.",
+    "suggestedSlot": "Day 1 · 8:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "rome",
+    "durationHours": 4
+  },
+  {
+    "id": "rome-monti",
+    "name": "Monti artisan lanes",
+    "category": "Culture",
+    "duration": "2 hrs",
+    "cost": 22,
+    "description": "Browse workshops and small galleries in a village-like central neighborhood.",
+    "suggestedSlot": "Day 1 · 3:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "rome",
+    "durationHours": 2
+  },
+  {
+    "id": "rome-vatican",
+    "name": "Vatican Museums early entry",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 126,
+    "description": "See the Raphael Rooms and Sistine Chapel before peak crowds.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "rome",
+    "durationHours": 4
+  },
+  {
+    "id": "rome-pasta",
+    "name": "Trastevere pasta workshop",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 158,
+    "description": "Make two Roman pasta shapes and share the finished meal with wine.",
+    "suggestedSlot": "Day 2 · 5:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "rome",
+    "durationHours": 3
+  },
+  {
+    "id": "rome-appian",
+    "name": "Appian Way e-bike ride",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 104,
+    "description": "Cycle ancient paving stones past aqueducts, tombs, and countryside.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "rome",
+    "durationHours": 4
+  },
+  {
+    "id": "rome-piazzas",
+    "name": "Baroque piazzas at dusk",
+    "category": "Romance",
+    "duration": "2 hrs",
+    "cost": 0,
+    "description": "Walk from Piazza Navona to the Trevi Fountain as the city lights come on.",
+    "suggestedSlot": "Day 3 · 6:00 PM",
+    "interests": [
+      "Romance",
+      "History"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "rome",
+    "durationHours": 2
+  },
+  {
+    "id": "barcelona-sagrada",
+    "name": "Sagrada Família towers",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 78,
+    "description": "Read Gaudí's natural symbolism from the nave to a panoramic tower.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "barcelona",
+    "durationHours": 2.5
+  },
+  {
+    "id": "barcelona-born",
+    "name": "El Born craft and history walk",
+    "category": "Culture",
+    "duration": "2 hrs",
+    "cost": 36,
+    "description": "Explore medieval streets, independent studios, and Santa Maria del Mar.",
+    "suggestedSlot": "Day 1 · 3:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "barcelona",
+    "durationHours": 2
+  },
+  {
+    "id": "barcelona-market",
+    "name": "Boqueria cooking session",
+    "category": "Food",
+    "duration": "3.5 hrs",
+    "cost": 144,
+    "description": "Shop with a cook, then prepare market-led Catalan dishes nearby.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "barcelona",
+    "durationHours": 3.5
+  },
+  {
+    "id": "barcelona-montjuic",
+    "name": "Montjuïc gardens and galleries",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 54,
+    "description": "Link hillside gardens, city views, and the Miró Foundation.",
+    "suggestedSlot": "Day 2 · 3:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "barcelona",
+    "durationHours": 4
+  },
+  {
+    "id": "barcelona-bike",
+    "name": "Beachfront bicycle loop",
+    "category": "Adventure",
+    "duration": "2.5 hrs",
+    "cost": 48,
+    "description": "Ride from Barceloneta through Port Olímpic and Poblenou.",
+    "suggestedSlot": "Day 3 · 9:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "barcelona",
+    "durationHours": 2.5
+  },
+  {
+    "id": "barcelona-tapas",
+    "name": "Poble-sec tapas evening",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 106,
+    "description": "Try small plates across unfussy neighborhood bars along Carrer de Blai.",
+    "suggestedSlot": "Day 3 · 7:00 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "barcelona",
+    "durationHours": 3
+  },
+  {
+    "id": "istanbul-sultanahmet",
+    "name": "Sultanahmet monuments",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 68,
+    "description": "Compare Hagia Sophia, the Blue Mosque, and the Hippodrome's layers.",
+    "suggestedSlot": "Day 1 · 8:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "istanbul",
+    "durationHours": 4
+  },
+  {
+    "id": "istanbul-cistern",
+    "name": "Basilica Cistern visit",
+    "category": "Culture",
+    "duration": "1.5 hrs",
+    "cost": 46,
+    "description": "Descend into the atmospheric columned reservoir beneath the old city.",
+    "suggestedSlot": "Day 1 · 2:30 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "istanbul",
+    "durationHours": 1.5
+  },
+  {
+    "id": "istanbul-markets",
+    "name": "Spice Bazaar tasting trail",
+    "category": "Food",
+    "duration": "2.5 hrs",
+    "cost": 62,
+    "description": "Taste lokum, cheeses, olives, and regional spice blends with context.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "istanbul",
+    "durationHours": 2.5
+  },
+  {
+    "id": "istanbul-bosphorus",
+    "name": "Bosphorus ferry to Kadıköy",
+    "category": "Romance",
+    "duration": "3 hrs",
+    "cost": 18,
+    "description": "Cross between continents and explore the Asian shore's market streets.",
+    "suggestedSlot": "Day 2 · 3:30 PM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "istanbul",
+    "durationHours": 3
+  },
+  {
+    "id": "istanbul-hamam",
+    "name": "Historic hammam ritual",
+    "category": "Wellness",
+    "duration": "2 hrs",
+    "cost": 132,
+    "description": "Experience a traditional steam, scrub, and rest in a restored bathhouse.",
+    "suggestedSlot": "Day 3 · 11:00 AM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "istanbul",
+    "durationHours": 2
+  },
+  {
+    "id": "istanbul-meyhane",
+    "name": "Beyoğlu meze evening",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 92,
+    "description": "Share seasonal meze in a convivial neighborhood meyhane.",
+    "suggestedSlot": "Day 3 · 7:30 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "istanbul",
+    "durationHours": 3
+  },
+  {
+    "id": "reykjavik-center",
+    "name": "Old Reykjavík design walk",
+    "category": "Culture",
+    "duration": "2 hrs",
+    "cost": 28,
+    "description": "Link harbor architecture, Hallgrímskirkja, and independent design shops.",
+    "suggestedSlot": "Day 1 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "reykjavik",
+    "durationHours": 2
+  },
+  {
+    "id": "reykjavik-lagoon",
+    "name": "Sky Lagoon seven-step ritual",
+    "category": "Wellness",
+    "duration": "3 hrs",
+    "cost": 220,
+    "description": "Soak in geothermal water above the ocean and follow the full spa ritual.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "reykjavik",
+    "durationHours": 3
+  },
+  {
+    "id": "reykjavik-circle",
+    "name": "Golden Circle small-group day",
+    "category": "Nature",
+    "duration": "8 hrs",
+    "cost": 298,
+    "description": "Visit Þingvellir, Geysir, and Gullfoss with geological context.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "reykjavik",
+    "durationHours": 8
+  },
+  {
+    "id": "reykjavik-food",
+    "name": "New Nordic food walk",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 210,
+    "description": "Sample lamb soup, rye bread, seafood, and contemporary Icelandic bites.",
+    "suggestedSlot": "Day 2 · 6:30 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "reykjavik",
+    "durationHours": 3
+  },
+  {
+    "id": "reykjavik-coast",
+    "name": "South Coast waterfalls",
+    "category": "Adventure",
+    "duration": "9 hrs",
+    "cost": 330,
+    "description": "Reach Seljalandsfoss, Skógafoss, and Reynisfjara with a guide.",
+    "suggestedSlot": "Day 3 · 7:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "reykjavik",
+    "durationHours": 9
+  },
+  {
+    "id": "reykjavik-lights",
+    "name": "Northern lights minibus search",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 190,
+    "description": "Follow the clearest forecast beyond city light with warm drinks included.",
+    "suggestedSlot": "Day 3 · 9:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "reykjavik",
+    "durationHours": 4
+  },
+  {
+    "id": "kyoto-fushimi",
+    "name": "Fushimi Inari at sunrise",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 0,
+    "description": "Walk the vermilion torii paths before the morning crowds arrive.",
+    "suggestedSlot": "Day 1 · 6:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "kyoto",
+    "durationHours": 2.5
+  },
+  {
+    "id": "kyoto-tea",
+    "name": "Gion tea ceremony",
+    "category": "Food",
+    "duration": "1.5 hrs",
+    "cost": 86,
+    "description": "Learn the seasonal rituals of tea, sweets, and the tearoom.",
+    "suggestedSlot": "Day 1 · 3:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "kyoto",
+    "durationHours": 1.5
+  },
+  {
+    "id": "kyoto-arashiyama",
+    "name": "Arashiyama and temple gardens",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 32,
+    "description": "Pair the bamboo grove with the quieter landscape gardens of Tenryū-ji.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "kyoto",
+    "durationHours": 4
+  },
+  {
+    "id": "kyoto-market",
+    "name": "Nishiki Market tasting walk",
+    "category": "Food",
+    "duration": "2 hrs",
+    "cost": 74,
+    "description": "Taste pickles, tea, grilled seafood, and regional wagashi.",
+    "suggestedSlot": "Day 2 · 1:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "kyoto",
+    "durationHours": 2
+  },
+  {
+    "id": "kyoto-philosopher",
+    "name": "Philosopher's Path stroll",
+    "category": "Wellness",
+    "duration": "2 hrs",
+    "cost": 0,
+    "description": "Follow a reflective canal-side path linking small neighborhood temples.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "kyoto",
+    "durationHours": 2
+  },
+  {
+    "id": "kyoto-kinkaku",
+    "name": "Kinkaku-ji and northwest Kyoto",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 28,
+    "description": "Visit the Golden Pavilion, then continue to a quieter Zen rock garden.",
+    "suggestedSlot": "Day 3 · 1:30 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "kyoto",
+    "durationHours": 3
+  },
+  {
+    "id": "tokyo-tsukiji",
+    "name": "Outer market breakfast",
+    "category": "Food",
+    "duration": "2 hrs",
+    "cost": 82,
+    "description": "Taste tamagoyaki, tuna, and seasonal produce among specialist stalls.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "tokyo",
+    "durationHours": 2
+  },
+  {
+    "id": "tokyo-asakusa",
+    "name": "Asakusa craft and temple walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 34,
+    "description": "Explore Sensō-ji and meet makers preserving neighborhood crafts.",
+    "suggestedSlot": "Day 1 · 11:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "tokyo",
+    "durationHours": 3
+  },
+  {
+    "id": "tokyo-teamlab",
+    "name": "teamLab Borderless",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 66,
+    "description": "Move through immersive digital environments designed around light and motion.",
+    "suggestedSlot": "Day 1 · 5:00 PM",
+    "interests": [
+      "Culture",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "tokyo",
+    "durationHours": 2.5
+  },
+  {
+    "id": "tokyo-daikanyama",
+    "name": "Daikanyama design circuit",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 0,
+    "description": "Browse architecture, books, fashion, and calm backstreets.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "tokyo",
+    "durationHours": 3
+  },
+  {
+    "id": "tokyo-izakaya",
+    "name": "Shinjuku izakaya evening",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 138,
+    "description": "Try grilled skewers and small plates in compact, characterful bars.",
+    "suggestedSlot": "Day 2 · 7:00 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "tokyo",
+    "durationHours": 3
+  },
+  {
+    "id": "tokyo-kamakura",
+    "name": "Kamakura coastal day trip",
+    "category": "Nature",
+    "duration": "7 hrs",
+    "cost": 96,
+    "description": "Combine a giant Buddha, wooded temples, and an oceanfront train.",
+    "suggestedSlot": "Day 3 · 8:30 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "tokyo",
+    "durationHours": 7
+  },
+  {
+    "id": "seoul-palace",
+    "name": "Gyeongbokgung and Bukchon",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 32,
+    "description": "Connect royal history with preserved hanok lanes and workshops.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "seoul",
+    "durationHours": 4
+  },
+  {
+    "id": "seoul-market",
+    "name": "Gwangjang Market tastings",
+    "category": "Food",
+    "duration": "2 hrs",
+    "cost": 64,
+    "description": "Sample bindaetteok, handmade noodles, and mayak gimbap.",
+    "suggestedSlot": "Day 1 · 5:00 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "seoul",
+    "durationHours": 2
+  },
+  {
+    "id": "seoul-dongdaemun",
+    "name": "Dongdaemun design night",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 0,
+    "description": "See Zaha Hadid's plaza and browse late-opening fashion markets.",
+    "suggestedSlot": "Day 1 · 8:00 PM",
+    "interests": [
+      "Culture",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "seoul",
+    "durationHours": 2.5
+  },
+  {
+    "id": "seoul-bukhansan",
+    "name": "Bukhansan ridge hike",
+    "category": "Adventure",
+    "duration": "5 hrs",
+    "cost": 48,
+    "description": "Climb granite trails for expansive views over the capital.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "seoul",
+    "durationHours": 5
+  },
+  {
+    "id": "seoul-jjimjilbang",
+    "name": "Korean bathhouse reset",
+    "category": "Wellness",
+    "duration": "3 hrs",
+    "cost": 54,
+    "description": "Experience hot pools, saunas, and traditional relaxation rooms.",
+    "suggestedSlot": "Day 2 · 4:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "seoul",
+    "durationHours": 3
+  },
+  {
+    "id": "seoul-hongdae",
+    "name": "Hongdae studio and music walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 38,
+    "description": "Explore independent galleries, record shops, and live performance spaces.",
+    "suggestedSlot": "Day 3 · 3:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "seoul",
+    "durationHours": 3
+  },
+  {
+    "id": "bali-terraces",
+    "name": "Tegalalang rice terrace cycle",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 110,
+    "description": "Ride village roads and irrigation paths with a local cycling guide.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "bali",
+    "durationHours": 4
+  },
+  {
+    "id": "bali-temples",
+    "name": "Tirta Empul water temple",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 42,
+    "description": "Learn temple etiquette and the meaning of purification rituals.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bali",
+    "durationHours": 2.5
+  },
+  {
+    "id": "bali-cooking",
+    "name": "Ubud market cooking class",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 98,
+    "description": "Shop for aromatics, then prepare a set of Balinese family dishes.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bali",
+    "durationHours": 4
+  },
+  {
+    "id": "bali-yoga",
+    "name": "Forest-edge yoga and sound",
+    "category": "Wellness",
+    "duration": "2 hrs",
+    "cost": 64,
+    "description": "Join a gentle practice and sound session overlooking dense greenery.",
+    "suggestedSlot": "Day 2 · 4:30 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "bali",
+    "durationHours": 2
+  },
+  {
+    "id": "bali-batur",
+    "name": "Mount Batur sunrise climb",
+    "category": "Adventure",
+    "duration": "6 hrs",
+    "cost": 126,
+    "description": "Climb the volcano before dawn and breakfast above the caldera.",
+    "suggestedSlot": "Day 3 · 2:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "bali",
+    "durationHours": 6
+  },
+  {
+    "id": "bali-spa",
+    "name": "Balinese massage ritual",
+    "category": "Wellness",
+    "duration": "2 hrs",
+    "cost": 76,
+    "description": "Unwind with traditional massage and locally made botanical oils.",
+    "suggestedSlot": "Day 3 · 3:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "bali",
+    "durationHours": 2
+  },
+  {
+    "id": "bangkok-palace",
+    "name": "Grand Palace and Wat Pho",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 58,
+    "description": "Explore royal compounds and the monumental reclining Buddha early.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bangkok",
+    "durationHours": 4
+  },
+  {
+    "id": "bangkok-canals",
+    "name": "Thonburi long-tail boat",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 72,
+    "description": "Navigate residential canals, waterside homes, and small temples.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bangkok",
+    "durationHours": 2.5
+  },
+  {
+    "id": "bangkok-chinatown",
+    "name": "Yaowarat evening food trail",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 84,
+    "description": "Taste noodles, grilled seafood, and Chinese-Thai desserts after dark.",
+    "suggestedSlot": "Day 1 · 6:30 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bangkok",
+    "durationHours": 3
+  },
+  {
+    "id": "bangkok-market",
+    "name": "Railway and floating markets",
+    "category": "Adventure",
+    "duration": "6 hrs",
+    "cost": 118,
+    "description": "Visit two distinctive trading traditions outside the city center.",
+    "suggestedSlot": "Day 2 · 7:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "bangkok",
+    "durationHours": 6
+  },
+  {
+    "id": "bangkok-cooking",
+    "name": "Thai curry workshop",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 92,
+    "description": "Pound curry paste by hand and cook a balanced multi-dish meal.",
+    "suggestedSlot": "Day 2 · 3:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bangkok",
+    "durationHours": 4
+  },
+  {
+    "id": "bangkok-art",
+    "name": "Warehouse art district walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 24,
+    "description": "Explore Charoenkrung galleries, adaptive reuse, and riverside cafés.",
+    "suggestedSlot": "Day 3 · 11:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "bangkok",
+    "durationHours": 3
+  },
+  {
+    "id": "singapore-hawker",
+    "name": "Old Airport Road food crawl",
+    "category": "Food",
+    "duration": "2.5 hrs",
+    "cost": 64,
+    "description": "Compare beloved hawker dishes while learning how the system works.",
+    "suggestedSlot": "Day 1 · 11:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "singapore",
+    "durationHours": 2.5
+  },
+  {
+    "id": "singapore-gardens",
+    "name": "Gardens by the Bay",
+    "category": "Nature",
+    "duration": "3 hrs",
+    "cost": 76,
+    "description": "Explore climate-controlled conservatories and the Supertree canopy.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "singapore",
+    "durationHours": 3
+  },
+  {
+    "id": "singapore-katong",
+    "name": "Katong and Joo Chiat walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "See Peranakan architecture and taste neighborhood specialties.",
+    "suggestedSlot": "Day 2 · 9:30 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "singapore",
+    "durationHours": 3
+  },
+  {
+    "id": "singapore-museum",
+    "name": "National Gallery focus tour",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 38,
+    "description": "Read Southeast Asian modern history through a focused art selection.",
+    "suggestedSlot": "Day 2 · 2:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "singapore",
+    "durationHours": 2.5
+  },
+  {
+    "id": "singapore-reserve",
+    "name": "MacRitchie treetop walk",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 0,
+    "description": "Cross rainforest trails and a canopy bridge within city limits.",
+    "suggestedSlot": "Day 3 · 7:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "singapore",
+    "durationHours": 4
+  },
+  {
+    "id": "singapore-cruise",
+    "name": "Southern Islands sailing",
+    "category": "Romance",
+    "duration": "4 hrs",
+    "cost": 260,
+    "description": "Leave the skyline for calm water, small beaches, and sunset views.",
+    "suggestedSlot": "Day 3 · 3:00 PM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "singapore",
+    "durationHours": 4
+  },
+  {
+    "id": "nyc-highline",
+    "name": "High Line architecture walk",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 36,
+    "description": "Trace adaptive reuse and contemporary design along Manhattan's west side.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "new-york",
+    "durationHours": 2.5
+  },
+  {
+    "id": "nyc-whitney",
+    "name": "Whitney Museum afternoon",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 60,
+    "description": "Explore American art with Hudson River views from outdoor terraces.",
+    "suggestedSlot": "Day 1 · 1:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "new-york",
+    "durationHours": 3
+  },
+  {
+    "id": "nyc-tenement",
+    "name": "Lower East Side food history",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 128,
+    "description": "Connect immigration stories with bakeries, delis, and markets.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "new-york",
+    "durationHours": 3
+  },
+  {
+    "id": "nyc-brooklyn",
+    "name": "Brooklyn Bridge to DUMBO",
+    "category": "Adventure",
+    "duration": "2.5 hrs",
+    "cost": 0,
+    "description": "Walk the landmark span and continue through the waterfront park.",
+    "suggestedSlot": "Day 2 · 4:00 PM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "new-york",
+    "durationHours": 2.5
+  },
+  {
+    "id": "nyc-met",
+    "name": "The Met highlights",
+    "category": "Culture",
+    "duration": "3.5 hrs",
+    "cost": 60,
+    "description": "Follow a cross-cultural route through a vast collection without rushing.",
+    "suggestedSlot": "Day 3 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "new-york",
+    "durationHours": 3.5
+  },
+  {
+    "id": "nyc-jazz",
+    "name": "Greenwich Village jazz set",
+    "category": "Romance",
+    "duration": "2 hrs",
+    "cost": 110,
+    "description": "Hear an intimate evening set in a historic downtown club.",
+    "suggestedSlot": "Day 3 · 8:00 PM",
+    "interests": [
+      "Romance",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "new-york",
+    "durationHours": 2
+  },
+  {
+    "id": "cdmx-centro",
+    "name": "Historic center mural route",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 34,
+    "description": "Read public murals and civic architecture from the Zócalo outward.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "mexico-city",
+    "durationHours": 3
+  },
+  {
+    "id": "cdmx-tacos",
+    "name": "Night taco circuit",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 82,
+    "description": "Compare al pastor, suadero, and regional salsas at specialist stands.",
+    "suggestedSlot": "Day 1 · 7:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "mexico-city",
+    "durationHours": 3
+  },
+  {
+    "id": "cdmx-anthro",
+    "name": "Anthropology Museum essentials",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 42,
+    "description": "Explore carefully selected galleries spanning Mexico's major civilizations.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "mexico-city",
+    "durationHours": 4
+  },
+  {
+    "id": "cdmx-casa",
+    "name": "Casa Azul and Coyoacán",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 78,
+    "description": "Visit Frida Kahlo's home, then linger in the neighborhood's plazas.",
+    "suggestedSlot": "Day 2 · 2:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "mexico-city",
+    "durationHours": 4
+  },
+  {
+    "id": "cdmx-xochimilco",
+    "name": "Xochimilco ecological canals",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 96,
+    "description": "Take a quieter canal route focused on chinampas and food cultivation.",
+    "suggestedSlot": "Day 3 · 8:30 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "mexico-city",
+    "durationHours": 4
+  },
+  {
+    "id": "cdmx-roma",
+    "name": "Roma Norte design walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 28,
+    "description": "Browse restored architecture, contemporary galleries, and bookstores.",
+    "suggestedSlot": "Day 3 · 3:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "mexico-city",
+    "durationHours": 3
+  },
+  {
+    "id": "vancouver-seawall",
+    "name": "Stanley Park seawall cycle",
+    "category": "Adventure",
+    "duration": "3 hrs",
+    "cost": 58,
+    "description": "Ride shoreline paths with forest, mountain, and city views.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "vancouver",
+    "durationHours": 3
+  },
+  {
+    "id": "vancouver-granville",
+    "name": "Granville Island market lunch",
+    "category": "Food",
+    "duration": "2 hrs",
+    "cost": 72,
+    "description": "Build a tasting lunch from local seafood, bread, and produce vendors.",
+    "suggestedSlot": "Day 1 · 1:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "vancouver",
+    "durationHours": 2
+  },
+  {
+    "id": "vancouver-museum",
+    "name": "Museum of Anthropology",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 50,
+    "description": "Engage with Northwest Coast art and community-led interpretation.",
+    "suggestedSlot": "Day 1 · 3:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "vancouver",
+    "durationHours": 3
+  },
+  {
+    "id": "vancouver-grouse",
+    "name": "Grouse Mountain trails",
+    "category": "Adventure",
+    "duration": "5 hrs",
+    "cost": 152,
+    "description": "Take the gondola up for ridge walks and wide coastal views.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "vancouver",
+    "durationHours": 5
+  },
+  {
+    "id": "vancouver-richmond",
+    "name": "Richmond dumpling trail",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 112,
+    "description": "Visit specialist kitchens across one of North America's richest Asian food districts.",
+    "suggestedSlot": "Day 2 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "vancouver",
+    "durationHours": 3
+  },
+  {
+    "id": "vancouver-kayak",
+    "name": "False Creek sunset kayak",
+    "category": "Nature",
+    "duration": "2.5 hrs",
+    "cost": 124,
+    "description": "Paddle sheltered urban water as the skyline begins to glow.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "vancouver",
+    "durationHours": 2.5
+  },
+  {
+    "id": "rio-corcovado",
+    "name": "Corcovado early train",
+    "category": "Nature",
+    "duration": "3 hrs",
+    "cost": 104,
+    "description": "Reach Christ the Redeemer before midday haze and larger crowds.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "rio-de-janeiro",
+    "durationHours": 3
+  },
+  {
+    "id": "rio-santa-teresa",
+    "name": "Santa Teresa art walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 44,
+    "description": "Explore hillside studios, street art, and historic homes.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "rio-de-janeiro",
+    "durationHours": 3
+  },
+  {
+    "id": "rio-sugarloaf",
+    "name": "Sugarloaf sunset cable car",
+    "category": "Romance",
+    "duration": "3 hrs",
+    "cost": 94,
+    "description": "Watch the city, bay, and mountains shift into evening light.",
+    "suggestedSlot": "Day 1 · 4:30 PM",
+    "interests": [
+      "Romance",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "rio-de-janeiro",
+    "durationHours": 3
+  },
+  {
+    "id": "rio-tijuca",
+    "name": "Tijuca Forest hike",
+    "category": "Adventure",
+    "duration": "5 hrs",
+    "cost": 112,
+    "description": "Follow rainforest trails to waterfalls and elevated viewpoints.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "rio-de-janeiro",
+    "durationHours": 5
+  },
+  {
+    "id": "rio-food",
+    "name": "Botafogo boteco trail",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 92,
+    "description": "Share petiscos and learn the relaxed rituals of neighborhood bars.",
+    "suggestedSlot": "Day 2 · 7:00 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "rio-de-janeiro",
+    "durationHours": 3
+  },
+  {
+    "id": "rio-beach",
+    "name": "Ipanema beach morning",
+    "category": "Wellness",
+    "duration": "3 hrs",
+    "cost": 30,
+    "description": "Walk the promenade, rent chairs, and swim where conditions are safe.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "rio-de-janeiro",
+    "durationHours": 3
+  },
+  {
+    "id": "fortuna-volcano",
+    "name": "Arenal lava trail",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 98,
+    "description": "Hike secondary forest and old lava fields with volcano ecology context.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "la-fortuna",
+    "durationHours": 4
+  },
+  {
+    "id": "fortuna-springs",
+    "name": "Rainforest hot springs",
+    "category": "Wellness",
+    "duration": "4 hrs",
+    "cost": 176,
+    "description": "Soak in naturally heated pools surrounded by tropical vegetation.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "la-fortuna",
+    "durationHours": 4
+  },
+  {
+    "id": "fortuna-bridges",
+    "name": "Mistico hanging bridges",
+    "category": "Nature",
+    "duration": "3 hrs",
+    "cost": 124,
+    "description": "Walk canopy-level bridges with a naturalist spotting birds and monkeys.",
+    "suggestedSlot": "Day 2 · 7:30 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "la-fortuna",
+    "durationHours": 3
+  },
+  {
+    "id": "fortuna-cooking",
+    "name": "Costa Rican farm cooking",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 88,
+    "description": "Harvest ingredients and prepare a traditional casado on a family farm.",
+    "suggestedSlot": "Day 2 · 4:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "la-fortuna",
+    "durationHours": 3
+  },
+  {
+    "id": "fortuna-rafting",
+    "name": "Balsa River rafting",
+    "category": "Adventure",
+    "duration": "5 hrs",
+    "cost": 178,
+    "description": "Navigate class II–III rapids with wildlife stops and a riverside lunch.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "la-fortuna",
+    "durationHours": 5
+  },
+  {
+    "id": "fortuna-sloth",
+    "name": "Sloth and bird walk",
+    "category": "Nature",
+    "duration": "2.5 hrs",
+    "cost": 86,
+    "description": "Search regenerating forest for sloths, toucans, and frogs at a slow pace.",
+    "suggestedSlot": "Day 3 · 3:30 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "la-fortuna",
+    "durationHours": 2.5
+  },
+  {
+    "id": "marrakech-souk",
+    "name": "Artisan souk walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 64,
+    "description": "Meet makers working in leather, brass, wood, and woven textiles.",
+    "suggestedSlot": "Day 1 · 9:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "marrakech",
+    "durationHours": 3
+  },
+  {
+    "id": "marrakech-bahia",
+    "name": "Bahia Palace and mellah",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "Read intricate palace craft before walking the historic Jewish quarter.",
+    "suggestedSlot": "Day 1 · 2:30 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "marrakech",
+    "durationHours": 3
+  },
+  {
+    "id": "marrakech-food",
+    "name": "Medina cooking workshop",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 106,
+    "description": "Shop for spices, then prepare tagine, salads, and bread in a riad.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "marrakech",
+    "durationHours": 4
+  },
+  {
+    "id": "marrakech-garden",
+    "name": "Majorelle and YSL Museum",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 76,
+    "description": "Pair a vivid botanical garden with a focused fashion collection.",
+    "suggestedSlot": "Day 2 · 3:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "marrakech",
+    "durationHours": 3
+  },
+  {
+    "id": "marrakech-atlas",
+    "name": "Atlas foothills village day",
+    "category": "Nature",
+    "duration": "7 hrs",
+    "cost": 154,
+    "description": "Walk terraced valleys and share lunch in a mountain community.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "marrakech",
+    "durationHours": 7
+  },
+  {
+    "id": "marrakech-hammam",
+    "name": "Traditional hammam treatment",
+    "category": "Wellness",
+    "duration": "2 hrs",
+    "cost": 96,
+    "description": "Reset with steam, black soap, exfoliation, and massage.",
+    "suggestedSlot": "Day 3 · 6:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "marrakech",
+    "durationHours": 2
+  },
+  {
+    "id": "cape-table",
+    "name": "Table Mountain guided hike",
+    "category": "Adventure",
+    "duration": "5 hrs",
+    "cost": 124,
+    "description": "Climb a route suited to conditions and descend by cableway.",
+    "suggestedSlot": "Day 1 · 7:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "cape-town",
+    "durationHours": 5
+  },
+  {
+    "id": "cape-bokaap",
+    "name": "Bo-Kaap history and cooking",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 96,
+    "description": "Connect Cape Malay history with a hands-on family recipe session.",
+    "suggestedSlot": "Day 1 · 3:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cape-town",
+    "durationHours": 3
+  },
+  {
+    "id": "cape-peninsula",
+    "name": "Cape Peninsula road day",
+    "category": "Nature",
+    "duration": "9 hrs",
+    "cost": 240,
+    "description": "Follow Chapman's Peak to Cape Point and the penguins at Boulders.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "cape-town",
+    "durationHours": 9
+  },
+  {
+    "id": "cape-woodstock",
+    "name": "Woodstock art studios",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 46,
+    "description": "Visit contemporary galleries and maker spaces in adapted industrial buildings.",
+    "suggestedSlot": "Day 2 · 5:00 PM",
+    "interests": [
+      "Culture",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cape-town",
+    "durationHours": 3
+  },
+  {
+    "id": "cape-winelands",
+    "name": "Stellenbosch cellar day",
+    "category": "Food",
+    "duration": "7 hrs",
+    "cost": 230,
+    "description": "Compare three estates with tastings, landscape, and a seasonal lunch.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "cape-town",
+    "durationHours": 7
+  },
+  {
+    "id": "cape-sunset",
+    "name": "Atlantic sunset kayak",
+    "category": "Adventure",
+    "duration": "2 hrs",
+    "cost": 108,
+    "description": "Paddle from the waterfront with mountain and city views.",
+    "suggestedSlot": "Day 3 · 5:30 PM",
+    "interests": [
+      "Adventure",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "cape-town",
+    "durationHours": 2
+  },
+  {
+    "id": "cairo-giza",
+    "name": "Giza plateau with Egyptologist",
+    "category": "Culture",
+    "duration": "5 hrs",
+    "cost": 132,
+    "description": "Understand the pyramids, Sphinx, and funerary landscape with an expert.",
+    "suggestedSlot": "Day 1 · 7:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "cairo",
+    "durationHours": 5
+  },
+  {
+    "id": "cairo-museum",
+    "name": "Grand Egyptian Museum route",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 84,
+    "description": "Follow a focused chronology through monumental and everyday artifacts.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cairo",
+    "durationHours": 4
+  },
+  {
+    "id": "cairo-islamic",
+    "name": "Islamic Cairo architecture walk",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 58,
+    "description": "Move through gates, mosques, and restored medieval lanes.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cairo",
+    "durationHours": 4
+  },
+  {
+    "id": "cairo-food",
+    "name": "Downtown Egyptian food trail",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 68,
+    "description": "Taste koshari, taameya, fresh bread, and seasonal sweets.",
+    "suggestedSlot": "Day 2 · 5:30 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cairo",
+    "durationHours": 3
+  },
+  {
+    "id": "cairo-coptic",
+    "name": "Coptic Cairo and churches",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Explore a compact district of churches, archaeology, and community history.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cairo",
+    "durationHours": 3
+  },
+  {
+    "id": "cairo-felucca",
+    "name": "Private Nile felucca sunset",
+    "category": "Romance",
+    "duration": "2 hrs",
+    "cost": 72,
+    "description": "Sail quietly on the Nile as the city shifts into evening.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "cairo",
+    "durationHours": 2
+  },
+  {
+    "id": "dubai-creek",
+    "name": "Old Dubai and creek crossing",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Walk Al Fahidi, cross by abra, and browse spice and textile souks.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dubai",
+    "durationHours": 3
+  },
+  {
+    "id": "dubai-frame",
+    "name": "Dubai Frame and design district",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 72,
+    "description": "Contrast the city's old and new skylines before visiting local studios.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dubai",
+    "durationHours": 3
+  },
+  {
+    "id": "dubai-food",
+    "name": "Emirati food and stories",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 124,
+    "description": "Taste regional dishes while learning about migration and hospitality.",
+    "suggestedSlot": "Day 1 · 6:30 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dubai",
+    "durationHours": 3
+  },
+  {
+    "id": "dubai-desert",
+    "name": "Conservation reserve safari",
+    "category": "Adventure",
+    "duration": "7 hrs",
+    "cost": 330,
+    "description": "Track desert wildlife, cross dunes gently, and dine beneath the stars.",
+    "suggestedSlot": "Day 2 · 2:00 PM",
+    "interests": [
+      "Adventure",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "dubai",
+    "durationHours": 7
+  },
+  {
+    "id": "dubai-kayak",
+    "name": "Palm sunrise kayak",
+    "category": "Adventure",
+    "duration": "2 hrs",
+    "cost": 110,
+    "description": "Paddle calm early water with views back toward the skyline.",
+    "suggestedSlot": "Day 3 · 7:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "dubai",
+    "durationHours": 2
+  },
+  {
+    "id": "dubai-hammam",
+    "name": "Contemporary hammam ritual",
+    "category": "Wellness",
+    "duration": "2.5 hrs",
+    "cost": 260,
+    "description": "Slow down with steam, exfoliation, and a restorative massage.",
+    "suggestedSlot": "Day 3 · 4:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "dubai",
+    "durationHours": 2.5
+  },
+  {
+    "id": "muscat-mosque",
+    "name": "Sultan Qaboos Grand Mosque",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 34,
+    "description": "Study contemporary Islamic craft, scale, and peaceful garden design.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "muscat",
+    "durationHours": 2.5
+  },
+  {
+    "id": "muscat-mutrah",
+    "name": "Mutrah corniche and souq",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 28,
+    "description": "Walk the harbor and browse frankincense, silver, and woven goods.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "muscat",
+    "durationHours": 3
+  },
+  {
+    "id": "muscat-coast",
+    "name": "Bandar Khayran dhow cruise",
+    "category": "Nature",
+    "duration": "5 hrs",
+    "cost": 184,
+    "description": "Sail a rocky coast with snorkeling in sheltered turquoise coves.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "muscat",
+    "durationHours": 5
+  },
+  {
+    "id": "muscat-food",
+    "name": "Omani home dining",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 108,
+    "description": "Share shuwa, rice dishes, dates, and coffee with cultural context.",
+    "suggestedSlot": "Day 2 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "muscat",
+    "durationHours": 3
+  },
+  {
+    "id": "muscat-wadi",
+    "name": "Wadi Shab hike and swim",
+    "category": "Adventure",
+    "duration": "8 hrs",
+    "cost": 220,
+    "description": "Walk through a dramatic canyon to freshwater pools and a cave.",
+    "suggestedSlot": "Day 3 · 7:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "muscat",
+    "durationHours": 8
+  },
+  {
+    "id": "muscat-opera",
+    "name": "Royal Opera House tour",
+    "category": "Culture",
+    "duration": "2 hrs",
+    "cost": 54,
+    "description": "Explore the building's Omani details and international performance story.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "muscat",
+    "durationHours": 2
+  },
+  {
+    "id": "sydney-opera",
+    "name": "Opera House architecture tour",
+    "category": "Culture",
+    "duration": "2 hrs",
+    "cost": 92,
+    "description": "Go behind the sails to understand Utzon's design and engineering.",
+    "suggestedSlot": "Day 1 · 9:30 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "sydney",
+    "durationHours": 2
+  },
+  {
+    "id": "sydney-harbor",
+    "name": "Harbor ferry to Manly",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 32,
+    "description": "Cross the harbor, follow a foreshore path, and pause at the beach.",
+    "suggestedSlot": "Day 1 · 1:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "sydney",
+    "durationHours": 4
+  },
+  {
+    "id": "sydney-markets",
+    "name": "Carriageworks market morning",
+    "category": "Food",
+    "duration": "2.5 hrs",
+    "cost": 74,
+    "description": "Meet regional producers and assemble a seasonal breakfast.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "sydney",
+    "durationHours": 2.5
+  },
+  {
+    "id": "sydney-gallery",
+    "name": "Art Gallery of NSW campus",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 0,
+    "description": "Compare historic and contemporary collections across two buildings.",
+    "suggestedSlot": "Day 2 · 1:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "sydney",
+    "durationHours": 3
+  },
+  {
+    "id": "sydney-coogee",
+    "name": "Bondi to Coogee coastal walk",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 18,
+    "description": "Follow sandstone cliffs, coves, and ocean pools along the coast.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "sydney",
+    "durationHours": 4
+  },
+  {
+    "id": "sydney-sail",
+    "name": "Twilight harbor sail",
+    "category": "Romance",
+    "duration": "2.5 hrs",
+    "cost": 250,
+    "description": "Sail beneath the bridge as city lights appear around the harbor.",
+    "suggestedSlot": "Day 3 · 5:30 PM",
+    "interests": [
+      "Romance",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "sydney",
+    "durationHours": 2.5
+  },
+  {
+    "id": "queenstown-benlomond",
+    "name": "Ben Lomond saddle hike",
+    "category": "Adventure",
+    "duration": "6 hrs",
+    "cost": 0,
+    "description": "Climb above the gondola for broad lake and Southern Alps views.",
+    "suggestedSlot": "Day 1 · 7:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "queenstown",
+    "durationHours": 6
+  },
+  {
+    "id": "queenstown-onsen",
+    "name": "Private cedar hot pool",
+    "category": "Wellness",
+    "duration": "1.5 hrs",
+    "cost": 176,
+    "description": "Soak above the Shotover River after a demanding trail day.",
+    "suggestedSlot": "Day 1 · 5:00 PM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "queenstown",
+    "durationHours": 1.5
+  },
+  {
+    "id": "queenstown-milford",
+    "name": "Milford Sound flight and cruise",
+    "category": "Nature",
+    "duration": "6 hrs",
+    "cost": 890,
+    "description": "Cross the Southern Alps by air, then cruise beneath sheer fiord walls.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "queenstown",
+    "durationHours": 6
+  },
+  {
+    "id": "queenstown-wine",
+    "name": "Gibbston Valley cycle and wine",
+    "category": "Food",
+    "duration": "6 hrs",
+    "cost": 230,
+    "description": "Ride a riverside trail between cellar doors and a relaxed lunch.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "queenstown",
+    "durationHours": 6
+  },
+  {
+    "id": "queenstown-jet",
+    "name": "Shotover canyon jet boat",
+    "category": "Adventure",
+    "duration": "1.5 hrs",
+    "cost": 260,
+    "description": "Take a high-speed ride through narrow rock canyons with an expert pilot.",
+    "suggestedSlot": "Day 3 · 3:30 PM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "queenstown",
+    "durationHours": 1.5
+  },
+  {
+    "id": "queenstown-cruise",
+    "name": "Lake Wakatipu evening cruise",
+    "category": "Romance",
+    "duration": "2 hrs",
+    "cost": 118,
+    "description": "Watch evening light move across the Remarkables from the water.",
+    "suggestedSlot": "Day 3 · 6:00 PM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "queenstown",
+    "durationHours": 2
+  },
+  {
+    "id": "hanoi-old-quarter",
+    "name": "Old Quarter trades walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "Read the old guild streets through family shops, tube houses, and neighborhood temples.",
+    "suggestedSlot": "Day 1 · 8:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "hanoi",
+    "durationHours": 3
+  },
+  {
+    "id": "hanoi-street-food",
+    "name": "Evening street-food circuit",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 68,
+    "description": "Compare northern noodles, grilled snacks, and coffee with a local food storyteller.",
+    "suggestedSlot": "Day 1 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "hanoi",
+    "durationHours": 3
+  },
+  {
+    "id": "hanoi-literature",
+    "name": "Temple of Literature and villas",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 38,
+    "description": "Connect Vietnam's scholarly traditions with the architecture of the former colonial quarter.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "hanoi",
+    "durationHours": 3
+  },
+  {
+    "id": "hanoi-cooking",
+    "name": "Market-to-kitchen workshop",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 94,
+    "description": "Shop for herbs and rice noodles before preparing a focused northern Vietnamese meal.",
+    "suggestedSlot": "Day 2 · 3:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "hanoi",
+    "durationHours": 4
+  },
+  {
+    "id": "hanoi-west-lake",
+    "name": "West Lake bicycle loop",
+    "category": "Adventure",
+    "duration": "3 hrs",
+    "cost": 44,
+    "description": "Cycle quieter waterside lanes between pagodas, gardens, and neighborhood cafés.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "hanoi",
+    "durationHours": 3
+  },
+  {
+    "id": "hanoi-water-puppets",
+    "name": "Water puppetry and Hoàn Kiếm",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 36,
+    "description": "Walk the lake at dusk, then see a compact performance rooted in Red River traditions.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "hanoi",
+    "durationHours": 2.5
+  },
+  {
+    "id": "cusco-center",
+    "name": "Inca foundations city walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 54,
+    "description": "Trace precisely fitted stone walls beneath later churches and civic buildings.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cusco",
+    "durationHours": 3
+  },
+  {
+    "id": "cusco-san-blas",
+    "name": "San Blas studios and lanes",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 32,
+    "description": "Climb gradually through artisan workshops, small plazas, and wide city views.",
+    "suggestedSlot": "Day 1 · 3:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cusco",
+    "durationHours": 2.5
+  },
+  {
+    "id": "cusco-sacsayhuaman",
+    "name": "Sacsayhuamán archaeology walk",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 88,
+    "description": "Study monumental stonework and the landscape relationship above the city.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Adventure",
+      "History"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "cusco",
+    "durationHours": 4
+  },
+  {
+    "id": "cusco-market",
+    "name": "San Pedro market tasting",
+    "category": "Food",
+    "duration": "2.5 hrs",
+    "cost": 52,
+    "description": "Explore highland produce, breads, cheeses, and everyday lunch counters.",
+    "suggestedSlot": "Day 2 · 2:30 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cusco",
+    "durationHours": 2.5
+  },
+  {
+    "id": "cusco-valley",
+    "name": "South Valley heritage route",
+    "category": "Culture",
+    "duration": "7 hrs",
+    "cost": 146,
+    "description": "Link Tipón's water engineering, pre-Inca sites, and a quieter colonial village.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "cusco",
+    "durationHours": 7
+  },
+  {
+    "id": "cusco-cooking",
+    "name": "Andean ingredients workshop",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 96,
+    "description": "Prepare a contemporary meal around native potatoes, maize, herbs, and local grains.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "cusco",
+    "durationHours": 3
+  },
+  {
+    "id": "nairobi-park",
+    "name": "Nairobi National Park morning",
+    "category": "Nature",
+    "duration": "5 hrs",
+    "cost": 188,
+    "description": "Explore open grassland and acacia habitat with a conservation-focused guide.",
+    "suggestedSlot": "Day 1 · 6:30 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "nairobi",
+    "durationHours": 5
+  },
+  {
+    "id": "nairobi-museum",
+    "name": "National Museum and city history",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 46,
+    "description": "Connect natural history, archaeology, art, and Kenya's modern civic story.",
+    "suggestedSlot": "Day 1 · 2:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nairobi",
+    "durationHours": 3
+  },
+  {
+    "id": "nairobi-karura",
+    "name": "Karura Forest walk",
+    "category": "Nature",
+    "duration": "3 hrs",
+    "cost": 38,
+    "description": "Follow shaded trails to waterfalls and former quarry landscapes within the city.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "nairobi",
+    "durationHours": 3
+  },
+  {
+    "id": "nairobi-food",
+    "name": "Contemporary Kenyan table",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 92,
+    "description": "Taste regional staples and modern interpretations across two independent kitchens.",
+    "suggestedSlot": "Day 2 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nairobi",
+    "durationHours": 3
+  },
+  {
+    "id": "nairobi-kibera-art",
+    "name": "Community arts studio visit",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 64,
+    "description": "Meet artists working in print, music, and social enterprise through a hosted visit.",
+    "suggestedSlot": "Day 3 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nairobi",
+    "durationHours": 3
+  },
+  {
+    "id": "nairobi-giraffe",
+    "name": "Giraffe conservation center",
+    "category": "Nature",
+    "duration": "2.5 hrs",
+    "cost": 74,
+    "description": "Learn about Rothschild's giraffe breeding and habitat education programs.",
+    "suggestedSlot": "Day 3 · 3:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "nairobi",
+    "durationHours": 2.5
+  },
+  {
+    "id": "zanzibar-stone-town",
+    "name": "Stone Town architecture walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 58,
+    "description": "Read coral-stone houses, carved doors, courtyards, and the port's layered history.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "zanzibar",
+    "durationHours": 3
+  },
+  {
+    "id": "zanzibar-forodhani",
+    "name": "Forodhani evening tasting",
+    "category": "Food",
+    "duration": "2.5 hrs",
+    "cost": 56,
+    "description": "Try grilled seafood, Zanzibar pizza, and sugarcane juice along the waterfront.",
+    "suggestedSlot": "Day 1 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "zanzibar",
+    "durationHours": 2.5
+  },
+  {
+    "id": "zanzibar-spice",
+    "name": "Working spice farm visit",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 82,
+    "description": "See cloves, vanilla, cardamom, and tropical fruit in cultivation with a local farmer.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "zanzibar",
+    "durationHours": 4
+  },
+  {
+    "id": "zanzibar-jozani",
+    "name": "Jozani forest and mangroves",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 94,
+    "description": "Walk forest and boardwalk habitat while learning about endemic red colobus monkeys.",
+    "suggestedSlot": "Day 2 · 2:30 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "zanzibar",
+    "durationHours": 4
+  },
+  {
+    "id": "zanzibar-reef",
+    "name": "Menai Bay sailing and snorkel",
+    "category": "Adventure",
+    "duration": "6 hrs",
+    "cost": 176,
+    "description": "Sail a traditional dhow to sheltered reef water with a simple island lunch.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "zanzibar",
+    "durationHours": 6
+  },
+  {
+    "id": "zanzibar-coast",
+    "name": "East-coast village bicycle ride",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 68,
+    "description": "Cycle sandy lanes between seaweed farms, homes, and small community workshops.",
+    "suggestedSlot": "Day 3 · 4:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "zanzibar",
+    "durationHours": 3
+  },
+  {
+    "id": "dakar-art",
+    "name": "Dakar gallery circuit",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Visit independent spaces connecting contemporary painting, photography, and design.",
+    "suggestedSlot": "Day 1 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dakar",
+    "durationHours": 3
+  },
+  {
+    "id": "dakar-medina",
+    "name": "Medina music and street-art walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 44,
+    "description": "Explore murals, rehearsal spaces, and neighborhood histories with a local creative.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dakar",
+    "durationHours": 3
+  },
+  {
+    "id": "dakar-goree",
+    "name": "Gorée Island history visit",
+    "category": "Culture",
+    "duration": "5 hrs",
+    "cost": 72,
+    "description": "Cross by ferry for a careful, contextual visit to the island's architecture and memory sites.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "dakar",
+    "durationHours": 5
+  },
+  {
+    "id": "dakar-food",
+    "name": "Ceebu jën kitchen session",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 88,
+    "description": "Learn the layered preparation of Senegal's emblematic rice and fish dish.",
+    "suggestedSlot": "Day 2 · 4:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dakar",
+    "durationHours": 4
+  },
+  {
+    "id": "dakar-ngor",
+    "name": "Ngor coast and pirogue crossing",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 62,
+    "description": "Cross to a compact island community for lanes, coves, and Atlantic views.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "dakar",
+    "durationHours": 4
+  },
+  {
+    "id": "dakar-monument",
+    "name": "Ouakam architecture and coast",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 34,
+    "description": "Connect the African Renaissance Monument, mosque views, and nearby volcanic shoreline.",
+    "suggestedSlot": "Day 3 · 3:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "dakar",
+    "durationHours": 3
+  },
+  {
+    "id": "amman-citadel",
+    "name": "Citadel and Roman Theater",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 54,
+    "description": "Read Amman's long urban history from its hilltop archaeology to the restored theater.",
+    "suggestedSlot": "Day 1 · 8:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "amman",
+    "durationHours": 4
+  },
+  {
+    "id": "amman-downtown",
+    "name": "Downtown souq and sweets",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Move through produce lanes, spice shops, falafel counters, and a classic knafeh stop.",
+    "suggestedSlot": "Day 1 · 3:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "amman",
+    "durationHours": 3
+  },
+  {
+    "id": "amman-weibdeh",
+    "name": "Weibdeh galleries and stairs",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "Link independent galleries, stone villas, and pedestrian stairways across the hill.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "amman",
+    "durationHours": 3
+  },
+  {
+    "id": "amman-cooking",
+    "name": "Jordanian home-cooking table",
+    "category": "Food",
+    "duration": "4 hrs",
+    "cost": 104,
+    "description": "Prepare mezze and a seasonal main dish in a hosted neighborhood kitchen.",
+    "suggestedSlot": "Day 2 · 4:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "amman",
+    "durationHours": 4
+  },
+  {
+    "id": "amman-jerash",
+    "name": "Jerash colonnaded city",
+    "category": "Culture",
+    "duration": "6 hrs",
+    "cost": 134,
+    "description": "Walk an unusually complete Roman urban landscape north of the capital.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "amman",
+    "durationHours": 6
+  },
+  {
+    "id": "amman-sunset",
+    "name": "Citadel hills at sunset",
+    "category": "Romance",
+    "duration": "2 hrs",
+    "cost": 0,
+    "description": "Follow a self-guided hill route as limestone neighborhoods catch the evening light.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Romance"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "amman",
+    "durationHours": 2
+  },
+  {
+    "id": "doha-mia",
+    "name": "Museum of Islamic Art focus",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 0,
+    "description": "Explore a selective route through calligraphy, textiles, ceramics, and I. M. Pei's architecture.",
+    "suggestedSlot": "Day 1 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "doha",
+    "durationHours": 3
+  },
+  {
+    "id": "doha-souq",
+    "name": "Souq Waqif evening walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "Read restored market architecture between spice, textile, craft, and food lanes.",
+    "suggestedSlot": "Day 1 · 5:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "doha",
+    "durationHours": 3
+  },
+  {
+    "id": "doha-national",
+    "name": "National Museum story route",
+    "category": "Culture",
+    "duration": "3.5 hrs",
+    "cost": 54,
+    "description": "Follow Qatar's environmental and social history through Jean Nouvel's desert-rose building.",
+    "suggestedSlot": "Day 2 · 9:30 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "doha",
+    "durationHours": 3.5
+  },
+  {
+    "id": "doha-food",
+    "name": "Gulf flavors dinner",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 132,
+    "description": "Share rice, seafood, breads, and sweets with context on regional exchange.",
+    "suggestedSlot": "Day 2 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "doha",
+    "durationHours": 3
+  },
+  {
+    "id": "doha-desert",
+    "name": "Inland Sea desert journey",
+    "category": "Adventure",
+    "duration": "7 hrs",
+    "cost": 310,
+    "description": "Travel across dunes to the tidal khor with a licensed local driver.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "doha",
+    "durationHours": 7
+  },
+  {
+    "id": "doha-katara",
+    "name": "Katara design and waterfront",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 38,
+    "description": "Explore cultural buildings, public art, and a landscaped Gulf promenade.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "doha",
+    "durationHours": 3
+  },
+  {
+    "id": "alula-hegra",
+    "name": "Hegra archaeology circuit",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 142,
+    "description": "Visit monumental Nabataean tombs with interpretation of trade, craft, and landscape.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "alula",
+    "durationHours": 4
+  },
+  {
+    "id": "alula-oasis",
+    "name": "Oasis heritage trail",
+    "category": "Nature",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Walk beneath date palms between farms, mud-brick remains, and water channels.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "alula",
+    "durationHours": 3
+  },
+  {
+    "id": "alula-dadan",
+    "name": "Dadan and Jabal Ikmah",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 126,
+    "description": "Explore ancient kingdoms and an open-air library of inscriptions.",
+    "suggestedSlot": "Day 2 · 8:30 AM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "alula",
+    "durationHours": 4
+  },
+  {
+    "id": "alula-old-town",
+    "name": "Old Town lanes at dusk",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 44,
+    "description": "Trace tightly packed mud-brick lanes and the historic pilgrimage route.",
+    "suggestedSlot": "Day 2 · 5:00 PM",
+    "interests": [
+      "Culture",
+      "History"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "alula",
+    "durationHours": 2.5
+  },
+  {
+    "id": "alula-hike",
+    "name": "Hidden Valley desert hike",
+    "category": "Adventure",
+    "duration": "4 hrs",
+    "cost": 116,
+    "description": "Follow sandstone passages and open desert with a terrain-aware guide.",
+    "suggestedSlot": "Day 3 · 7:30 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "alula",
+    "durationHours": 4
+  },
+  {
+    "id": "alula-ashar",
+    "name": "Ashar Valley architecture",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 82,
+    "description": "Consider contemporary desert architecture and mirrored interventions in context.",
+    "suggestedSlot": "Day 3 · 4:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "alula",
+    "durationHours": 3
+  },
+  {
+    "id": "manama-museum",
+    "name": "Bahrain National Museum",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 34,
+    "description": "Follow the island's Dilmun, pearling, craft, and social history through focused galleries.",
+    "suggestedSlot": "Day 1 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "manama",
+    "durationHours": 3
+  },
+  {
+    "id": "manama-souq",
+    "name": "Manama souq tasting walk",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 58,
+    "description": "Explore spice, textile, halwa, tea, and street-food traditions around Bab Al Bahrain.",
+    "suggestedSlot": "Day 1 · 4:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "manama",
+    "durationHours": 3
+  },
+  {
+    "id": "manama-pearling",
+    "name": "Muharraq Pearling Path",
+    "category": "Culture",
+    "duration": "4 hrs",
+    "cost": 62,
+    "description": "Connect restored merchant houses and public spaces shaped by the pearl economy.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "manama",
+    "durationHours": 4
+  },
+  {
+    "id": "manama-adliya",
+    "name": "Adliya galleries and dinner",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 112,
+    "description": "Pair small art spaces with a contemporary Bahraini meal in a residential district.",
+    "suggestedSlot": "Day 2 · 5:00 PM",
+    "interests": [
+      "Food",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "manama",
+    "durationHours": 3
+  },
+  {
+    "id": "manama-qalat",
+    "name": "Qal'at al-Bahrain at dusk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 46,
+    "description": "Walk archaeological layers and the coastal fort as evening light reaches the bay.",
+    "suggestedSlot": "Day 3 · 3:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "manama",
+    "durationHours": 3
+  },
+  {
+    "id": "manama-boat",
+    "name": "Traditional dhow coast sail",
+    "category": "Romance",
+    "duration": "2.5 hrs",
+    "cost": 126,
+    "description": "See the island's changing waterfront from a small traditional-style boat.",
+    "suggestedSlot": "Day 3 · 6:00 PM",
+    "interests": [
+      "Romance",
+      "Nightlife"
+    ],
+    "suitability": [
+      "Couple",
+      "Friends"
+    ],
+    "destinationId": "manama",
+    "durationHours": 2.5
+  },
+  {
+    "id": "nadi-market",
+    "name": "Nadi market and temple walk",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 34,
+    "description": "Explore tropical produce, Indo-Fijian food traditions, and the town's colorful Hindu temple.",
+    "suggestedSlot": "Day 1 · 9:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nadi",
+    "durationHours": 3
+  },
+  {
+    "id": "nadi-garden",
+    "name": "Sleeping Giant orchid garden",
+    "category": "Nature",
+    "duration": "3 hrs",
+    "cost": 62,
+    "description": "Follow shaded paths through orchids, palms, and foothill forest.",
+    "suggestedSlot": "Day 1 · 2:30 PM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "nadi",
+    "durationHours": 3
+  },
+  {
+    "id": "nadi-islands",
+    "name": "Mamanuca sailing day",
+    "category": "Adventure",
+    "duration": "7 hrs",
+    "cost": 238,
+    "description": "Sail to a small island for reef swimming, beach time, and a simple lunch.",
+    "suggestedSlot": "Day 2 · 8:00 AM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Friends"
+    ],
+    "destinationId": "nadi",
+    "durationHours": 7
+  },
+  {
+    "id": "nadi-food",
+    "name": "Fijian and Indo-Fijian table",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 92,
+    "description": "Compare lovo, kokoda, curries, and breads with a local host.",
+    "suggestedSlot": "Day 2 · 6:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nadi",
+    "durationHours": 3
+  },
+  {
+    "id": "nadi-sabeto",
+    "name": "Sabeto mud pool and thermal soak",
+    "category": "Wellness",
+    "duration": "3 hrs",
+    "cost": 58,
+    "description": "Move between warm pools in a rural valley setting beneath the mountains.",
+    "suggestedSlot": "Day 3 · 9:00 AM",
+    "interests": [
+      "Wellness"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "nadi",
+    "durationHours": 3
+  },
+  {
+    "id": "nadi-village",
+    "name": "Hosted village craft visit",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 76,
+    "description": "Learn protocol, weaving, and community life through an arranged local visit.",
+    "suggestedSlot": "Day 3 · 2:30 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nadi",
+    "durationHours": 3
+  },
+  {
+    "id": "apia-market",
+    "name": "Apia market morning",
+    "category": "Food",
+    "duration": "2.5 hrs",
+    "cost": 38,
+    "description": "Browse produce, cooked foods, textiles, and everyday goods with local context.",
+    "suggestedSlot": "Day 1 · 8:30 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "apia",
+    "durationHours": 2.5
+  },
+  {
+    "id": "apia-vailima",
+    "name": "Vailima estate and gardens",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 48,
+    "description": "Visit Robert Louis Stevenson's former home while centering its Samoan setting and history.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "apia",
+    "durationHours": 3
+  },
+  {
+    "id": "apia-cultural",
+    "name": "Samoan cultural demonstration",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 64,
+    "description": "Learn about carving, cloth making, food preparation, and dance through a public program.",
+    "suggestedSlot": "Day 2 · 10:00 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "apia",
+    "durationHours": 3
+  },
+  {
+    "id": "apia-papaseea",
+    "name": "Papase'ea sliding rocks",
+    "category": "Adventure",
+    "duration": "3 hrs",
+    "cost": 42,
+    "description": "Swim in freshwater pools and navigate natural rock slides when conditions permit.",
+    "suggestedSlot": "Day 2 · 3:00 PM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "apia",
+    "durationHours": 3
+  },
+  {
+    "id": "apia-to-sua",
+    "name": "To Sua and south-coast route",
+    "category": "Nature",
+    "duration": "7 hrs",
+    "cost": 146,
+    "description": "Cross Upolu to a dramatic ocean trench, coastal gardens, and village scenery.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "apia",
+    "durationHours": 7
+  },
+  {
+    "id": "apia-umu",
+    "name": "Hosted umu meal",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 88,
+    "description": "Share dishes cooked in an earth oven while learning about preparation and hospitality.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "apia",
+    "durationHours": 3
+  },
+  {
+    "id": "vila-market",
+    "name": "Port Vila market and waterfront",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 36,
+    "description": "Explore produce from across the islands and the harbor's everyday trading rhythm.",
+    "suggestedSlot": "Day 1 · 8:00 AM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "port-vila",
+    "durationHours": 3
+  },
+  {
+    "id": "vila-museum",
+    "name": "Vanuatu Cultural Centre",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 42,
+    "description": "Engage with language, customary knowledge, archaeology, and contemporary identity.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "port-vila",
+    "durationHours": 2.5
+  },
+  {
+    "id": "vila-mele",
+    "name": "Mele Cascades walk",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 92,
+    "description": "Follow a tropical stream through gardens to limestone pools and falls.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "port-vila",
+    "durationHours": 4
+  },
+  {
+    "id": "vila-lagoon",
+    "name": "Erakor lagoon paddle",
+    "category": "Adventure",
+    "duration": "3 hrs",
+    "cost": 84,
+    "description": "Kayak sheltered water between mangroves, reef edges, and small beaches.",
+    "suggestedSlot": "Day 2 · 3:00 PM",
+    "interests": [
+      "Adventure"
+    ],
+    "suitability": [
+      "Solo",
+      "Friends"
+    ],
+    "destinationId": "port-vila",
+    "durationHours": 3
+  },
+  {
+    "id": "vila-efate",
+    "name": "Efate island road day",
+    "category": "Nature",
+    "duration": "7 hrs",
+    "cost": 176,
+    "description": "Circle the island through villages, viewpoints, and freshwater swimming stops.",
+    "suggestedSlot": "Day 3 · 8:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "port-vila",
+    "durationHours": 7
+  },
+  {
+    "id": "vila-kitchen",
+    "name": "Island produce cooking session",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 94,
+    "description": "Prepare root crops, greens, coconut, and fish with a local cook.",
+    "suggestedSlot": "Day 3 · 5:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "port-vila",
+    "durationHours": 3
+  },
+  {
+    "id": "tonga-market",
+    "name": "Talamahu Market morning",
+    "category": "Culture",
+    "duration": "2.5 hrs",
+    "cost": 32,
+    "description": "Browse woven goods, tapa, produce, and prepared foods in the capital's central market.",
+    "suggestedSlot": "Day 1 · 8:30 AM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nukualofa",
+    "durationHours": 2.5
+  },
+  {
+    "id": "tonga-history",
+    "name": "Capital heritage circuit",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 44,
+    "description": "Connect the waterfront, royal landmarks, churches, and modern Tongan civic history.",
+    "suggestedSlot": "Day 1 · 2:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nukualofa",
+    "durationHours": 3
+  },
+  {
+    "id": "tonga-blowholes",
+    "name": "Houma blowholes coast",
+    "category": "Nature",
+    "duration": "4 hrs",
+    "cost": 86,
+    "description": "Follow Tongatapu's rugged southern shore where swells force water through coral rock.",
+    "suggestedSlot": "Day 2 · 9:00 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple",
+      "Family"
+    ],
+    "destinationId": "nukualofa",
+    "durationHours": 4
+  },
+  {
+    "id": "tonga-umu",
+    "name": "Tongan earth-oven meal",
+    "category": "Food",
+    "duration": "3 hrs",
+    "cost": 82,
+    "description": "Share lu pulu, root crops, and coconut-based dishes with preparation context.",
+    "suggestedSlot": "Day 2 · 5:00 PM",
+    "interests": [
+      "Food"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nukualofa",
+    "durationHours": 3
+  },
+  {
+    "id": "tonga-island",
+    "name": "Pangaimotu lagoon day",
+    "category": "Nature",
+    "duration": "6 hrs",
+    "cost": 142,
+    "description": "Cross by boat for reef swimming, shoreline walks, and a relaxed island lunch.",
+    "suggestedSlot": "Day 3 · 8:30 AM",
+    "interests": [
+      "Nature"
+    ],
+    "suitability": [
+      "Couple"
+    ],
+    "destinationId": "nukualofa",
+    "durationHours": 6
+  },
+  {
+    "id": "tonga-crafts",
+    "name": "Tapa and weaving workshop",
+    "category": "Culture",
+    "duration": "3 hrs",
+    "cost": 68,
+    "description": "Learn how bark cloth and pandanus weaving carry family and ceremonial meaning.",
+    "suggestedSlot": "Day 3 · 4:00 PM",
+    "interests": [
+      "Culture"
+    ],
+    "suitability": [
+      "Solo",
+      "Couple",
+      "Family",
+      "Friends"
+    ],
+    "destinationId": "nukualofa",
+    "durationHours": 3
+  }
+]
