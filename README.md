@@ -10,6 +10,7 @@ voya/
 ├── frontend/
 │   ├── index.html             # Open this file to run the interactive demo
 │   ├── app.js
+│   ├── config.js              # Optional API URL; local API is enabled automatically
 │   └── styles.css
 ├── backend/
 │   ├── data/
@@ -53,9 +54,9 @@ voya/
 
 ### Run the frontend demo
 
-The frontend is a static, dependency-free demo and does not require MongoDB, npm, or a build step. Open `frontend/index.html` in a browser to use Discover, Itinerary, Budget, and Saved Trips. Preferences, favorites, itinerary edits, and saved trips are stored in that browser on the current device. Destination photography is loaded from Unsplash, so an internet connection is needed for those images.
+The frontend is static and requires no build step. Open `frontend/index.html` in a browser to use Discover, Itinerary, Budget, and Saved Trips. On `file://`, `localhost`, and `127.0.0.1`, it tries the API at `http://localhost:3000/api`; if the API is unavailable, the page displays the connection issue and continues with its local demo data. Preferences, favorites, itinerary edits, and saved trips stay in that browser on the current device. Destination photography is loaded from the internet.
 
-The demo uses seeded sample data and local browser storage; it does not call the backend API. Backend setup below is only needed when working on the API itself.
+The backend powers the live destination catalog, personalized recommendations, and generated itineraries when connected. Favorites and saved trips remain browser-local; the frontend does not call the shared `/api/trips` endpoints.
 
 ### Publish the website with Netlify
 
@@ -67,7 +68,9 @@ For the quickest public demo without using a terminal:
 
 This manual upload won't update automatically when the code changes; drag the folder again to redeploy. For automatic deploys, import the GitHub repository through Netlify's **Add new site → Import an existing project** flow. The [`netlify.toml`](./netlify.toml) file configures the `frontend/` directory as the publish folder, and Netlify can connect to a private GitHub repository without making its code public.
 
-This frontend stores each visitor's saved trips and preferences in that visitor's browser; it does not share data between visitors or devices.
+Netlify works as a standalone demo without any API configuration. To connect it to a separately hosted backend, set `apiBaseUrl` in [`frontend/config.js`](./frontend/config.js) to the backend's public HTTPS URL ending in `/api`, then redeploy. The backend must allow requests from the site's origin and have its database connected. A visitor's browser cannot reach your computer's `localhost`. The current backend has unauthenticated shared trip-management routes; do not expose those routes publicly without adding authentication and per-user access controls.
+
+Each visitor's preferences, favorites, itinerary edits, and saved trips are stored in that visitor's browser; they are not shared across visitors or devices.
 
 ### Prerequisites
 
@@ -314,7 +317,7 @@ const saved = await api('/trips', 'POST', {
 });
 ```
 
-Run the frontend through its own development server. Express currently enables CORS but does not serve frontend static files. Do not include MongoDB credentials in frontend code.
+The frontend can be opened directly as a static page; Express does not serve the frontend files. For local API mode, start the backend after configuring MongoDB, then open `frontend/index.html`. For Netlify API mode, configure the public API URL in `frontend/config.js` and redeploy. Do not include MongoDB credentials in frontend code.
 
 ## 6. Backend testing evidence — December 4, 2026
 

@@ -41,6 +41,19 @@ a { color: inherit; }
   backdrop-filter: blur(12px);
 }
 
+.backend-status {
+  padding: 5px 16px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  font-size: 10px;
+  text-align: center;
+}
+
+.backend-status.disconnected {
+  background: #f2e8df;
+  color: #704b3a;
+}
+
 .nav-inner {
   width: min(720px, calc(100% - 40px));
   height: 100%;

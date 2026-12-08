@@ -1,6 +1,6 @@
 const INTERESTS = ["Nature", "Culture", "Food", "Wellness", "Adventure", "Romance", "History", "Nightlife"];
 const COLORS = ["#52634e", "#8d9b84", "#ce775a", "#d9c8a5", "#292b28"];
-const DESTINATIONS = [
+const DEMO_DESTINATIONS = [
   { id: "kyoto", name: "Kyoto", country: "Japan", region: "Asia", budget: "Moderate", cost: 2010, image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85", interests: ["History", "Culture", "Food", "Nature"], bestFor: "Temple gardens, seasonal cuisine, and reflective walks", description: "Kyoto rewards a slower rhythm, moving between temple gardens, intimate food traditions, and quiet lanes at the city's edges." },
   { id: "singapore", name: "Singapore", country: "Singapore", region: "Asia", budget: "Premium", cost: 2156, image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=85", interests: ["Food", "Culture", "Nature", "Wellness"], bestFor: "Hawker culture, ambitious architecture, and tropical gardens", description: "Singapore pairs precise urban design with layered migrant food cultures, lush reserves, and bold contemporary architecture." },
   { id: "rio-de-janeiro", name: "Rio de Janeiro", country: "Brazil", region: "Americas", budget: "Moderate", cost: 1786, image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=85", interests: ["Nightlife", "Nature", "Adventure", "Culture"], bestFor: "Dramatic landscapes, music, and beach-to-mountain days", description: "Rio's beaches, granite peaks, forest, and music culture create days that feel both urban and deeply shaped by nature." },
@@ -15,6 +15,8 @@ const DESTINATIONS = [
   { id: "bali", name: "Bali", country: "Indonesia", region: "Asia", budget: "Value", cost: 1680, image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85", interests: ["Wellness", "Nature", "Adventure"], bestFor: "Restorative stays, rice landscapes, and warm-water adventure", description: "Bali combines forested highlands, village rituals, volcanic terrain, and coastal days with a deep wellness culture." },
   { id: "reykjavik", name: "Reykjavík", country: "Iceland", region: "Europe", budget: "Premium", cost: 2580, image: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1000&q=85", interests: ["Nature", "Adventure", "Wellness"], bestFor: "Geothermal bathing, elemental landscapes, and road trips", description: "A compact creative capital becomes the gateway to lava fields, waterfalls, black-sand coast, and geothermal water." }
 ];
+let DESTINATIONS = DEMO_DESTINATIONS;
+const API_BASE_URL = String(window.VOYA_CONFIG?.apiBaseUrl || "").trim().replace(/\/+$/, "");
 
 const ACTIVITY_TEMPLATES = [
   { name: "Fushimi Inari at sunrise", category: "Culture", time: "6:30 AM", duration: 2.5, cost: 0, description: "Walk the vermilion trail paths before the morning crowds arrive." },
@@ -50,6 +52,9 @@ const state = {
   savedTrips: stored.savedTrips || [],
   favorites: stored.favorites || ["kyoto", "singapore"],
   costOverrides: stored.costOverrides || {},
+  apiConnected: false,
+  apiMessage: API_BASE_URL ? "Checking backend connection…" : "",
+  apiRecommendations: null,
   savedTab: "trips",
   modalOpen: false,
   activityPickerOpen: false,
@@ -61,6 +66,129 @@ const state = {
   interestFiltersCustomized: false,
   toastTimer: null
 };
+
+function backendPreferences() {
+  return {
+    interests: state.preferences.interests,
+    travelGroup: state.preferences.travelGroup,
+    tripPace: state.preferences.pace,
+    budget: state.preferences.budget
+  };
+}
+
+async function apiRequest(path, { method = "GET", body } = {}) {
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    });
+  } catch (error) {
+    throw new Error(`Could not reach ${API_BASE_URL}: ${error.message}`);
+  }
+
+  const responseText = await response.text();
+  let data;
+  try {
+    data = responseText ? JSON.parse(responseText) : {};
+  } catch {
+    throw new Error(`The VOYA API returned an invalid response (${response.status}).`);
+  }
+
+  if (!response.ok) {
+    const error = new Error(data.message || `VOYA API request failed (${response.status}).`);
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
+
+  return data;
+}
+
+function normalizeDestination(destination) {
+  const fallback = DEMO_DESTINATIONS.find(item => item.id === destination.id) || DEMO_DESTINATIONS[0];
+  const estimatedBase = Number(destination.personalization?.estimatedBaseCost);
+  const costEstimate = Object.values(destination.estimatedCosts || {}).reduce((sum, value) => sum + Number(value || 0), 0);
+  const image = typeof destination.image === "string" && destination.image.startsWith("http")
+    ? destination.image
+    : fallback.image;
+  return {
+    ...fallback,
+    ...destination,
+    image,
+    alt: destination.alt || fallback.alt || destination.name,
+    interests: Array.isArray(destination.interests) ? destination.interests : fallback.interests,
+    bestFor: destination.bestFor || fallback.bestFor,
+    description: destination.description || fallback.description,
+    cost: Number.isFinite(estimatedBase) && estimatedBase > 0
+      ? estimatedBase
+      : costEstimate || fallback.cost
+  };
+}
+
+function normalizeItinerary(days) {
+  const times = ["8:00 AM", "1:00 PM", "5:00 PM"];
+  return days.map((day, dayIndex) => ({
+    day: day.day || dayIndex + 1,
+    activities: (day.activities || []).map((activity, activityIndex) => {
+      const duration = Number(activity.durationHours) || Number.parseFloat(activity.duration) || 1;
+      return {
+        ...activity,
+        time: activity.time || times[activityIndex % times.length],
+        duration,
+        durationLabel: activity.duration || `${duration} hrs`,
+        cost: Number(activity.cost) || 0
+      };
+    })
+  }));
+}
+
+async function refreshRecommendations() {
+  try {
+    const result = await apiRequest("/recommendations/destinations", {
+      method: "POST",
+      body: backendPreferences()
+    });
+    if (!Array.isArray(result.recommendations)) {
+      throw new Error("The recommendations endpoint returned no destination list.");
+    }
+    state.apiRecommendations = result.recommendations.map(normalizeDestination);
+    state.apiMessage = `Connected to backend · ${result.totalRecommendations} recommendations`;
+    render();
+  } catch (error) {
+    state.apiRecommendations = null;
+    state.apiMessage = `Backend connected, but recommendations are unavailable: ${error.message}`;
+    render();
+    notify("Using the local destination list because the recommendation request failed.");
+  }
+}
+
+async function connectBackend() {
+  render();
+  try {
+    const health = await apiRequest("/health");
+    if (health.database !== "connected") {
+      throw new Error("The API is running, but its database is not connected.");
+    }
+    const destinations = await apiRequest("/destinations");
+    if (!Array.isArray(destinations) || destinations.length === 0) {
+      throw new Error("The destinations endpoint returned an empty catalog.");
+    }
+    DESTINATIONS = destinations.map(normalizeDestination);
+    state.apiConnected = true;
+    state.apiMessage = `Connected to backend · ${DESTINATIONS.length} destinations`;
+    await refreshRecommendations();
+    render();
+  } catch (error) {
+    DESTINATIONS = DEMO_DESTINATIONS;
+    state.apiConnected = false;
+    state.apiRecommendations = null;
+    state.apiMessage = `Backend unavailable · local demo is active · ${error.message}`;
+    render();
+    notify("The backend is unavailable. VOYA is using its local demo data.");
+  }
+}
 
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -191,7 +319,8 @@ function summaryMarkup() {
 
 function filteredDestinations() {
   const query = state.query.trim().toLowerCase();
-  return DESTINATIONS.filter(destination => {
+  const destinations = state.apiRecommendations || DESTINATIONS;
+  return destinations.filter(destination => {
     const text = `${destination.name} ${destination.country} ${destination.region} ${destination.description}`.toLowerCase();
     const matchesQuery = !query || text.includes(query);
     const matchesRegion = state.preferences.region === "All regions" || destination.region === state.preferences.region;
@@ -206,7 +335,7 @@ function filteredDestinations() {
 function destinationCard(destination) {
   const isFavorite = state.favorites.includes(destination.id);
   const matched = state.preferences.interests.filter(interest => destination.interests.includes(interest));
-  const costText = destination.id === "kyoto" ? "$2,010" : `$${money(destination.cost)}`;
+  const costText = `$${money(destination.personalization?.estimatedBaseCost || destination.cost)}`;
   return `<article class="destination-card">
     <div class="card-image"><img src="${escapeHTML(destination.image)}" alt="${escapeHTML(destination.name)}" loading="lazy">
       <span class="budget-badge">${escapeHTML(destination.budget)} · Approx. ${costText}</span>
@@ -227,8 +356,11 @@ function destinationCard(destination) {
 function discoverMarkup() {
   const filtered = filteredDestinations();
   const visible = filtered.slice(0, state.visibleCount);
-  const regions = ["All regions", ...new Set(DESTINATIONS.map(destination => destination.region))];
-  const countries = ["All countries", ...new Set(DESTINATIONS.map(destination => destination.country))];
+  const destinations = state.apiRecommendations || DESTINATIONS;
+  const regions = ["All regions", ...new Set(destinations.map(destination => destination.region))];
+  const countries = ["All countries", ...new Set(destinations.map(destination => destination.country))];
+  const countryCount = state.apiConnected ? new Set(DESTINATIONS.map(destination => destination.country)).size : 36;
+  const destinationCount = state.apiConnected ? DESTINATIONS.length : 37;
   return `<section class="hero">
     <div class="hero-content"><div class="eyebrow">✣ &nbsp;Travel, shaped around you</div>
       <h1>What makes a trip<br>feel like <em>you?</em></h1>
@@ -246,7 +378,7 @@ function discoverMarkup() {
       <select class="field-select" aria-label="Filter by region" data-select="region">${regions.map(region => `<option ${region === state.preferences.region ? "selected" : ""}>${escapeHTML(region)}</option>`).join("")}</select>
       <select class="field-select" aria-label="Filter by country" data-select="country">${countries.map(country => `<option ${country === state.selectedCountry ? "selected" : ""}>${escapeHTML(country)}</option>`).join("")}</select>
       <select class="field-select" aria-label="Filter by budget" data-select="budget">${["Any", "Value", "Moderate", "Premium"].map(budget => `<option ${budget === state.preferences.budget ? "selected" : ""}>${budget === "Any" ? "Any budget" : budget}</option>`).join("")}</select>
-      <div class="filter-count">☷ &nbsp;36 countries · 37 destinations</div>
+      <div class="filter-count">☷ &nbsp;${countryCount} countries · ${destinationCount} destinations</div>
     </div>
     <p class="filter-note">Interest filters show destinations matching any selected interest. Card estimates are illustrative USD whole-trip totals for two travelers and three days, including accommodation, local transport, food, starter activities, and other costs. International flights are excluded.</p>
     <div class="interest-pills">${INTERESTS.map(interest => {
@@ -254,7 +386,7 @@ function discoverMarkup() {
       return `<button class="interest-pill ${selected ? "selected" : ""}" type="button" data-action="interest-filter" data-interest="${interest}">${interest}${selected ? '<span class="remove">×</span>' : ""}</button>`;
     }).join("")}<button class="clear-link" type="button" data-action="clear-filters">Clear filters</button></div>
     <div class="destination-grid">${visible.length ? visible.map(destinationCard).join("") : '<div class="empty-filter">No destinations match these filters. Try broadening your search.</div>'}</div>
-    <div class="load-more"><span class="muted small">Showing ${visible.length} of 37 destinations</span><button class="button button-small" type="button" data-action="load-more">Load more destinations <span aria-hidden="true">＋</span></button></div>
+    <div class="load-more"><span class="muted small">Showing ${visible.length} of ${destinationCount} destinations</span><button class="button button-small" type="button" data-action="load-more">Load more destinations <span aria-hidden="true">＋</span></button></div>
   </section>`;
 }
 
@@ -295,7 +427,7 @@ function itineraryMarkup() {
       </div>
     </div>
     <div class="save-status ${unsaved ? "" : "saved"}">${unsaved ? "Not saved" : "Saved"}</div>
-    <div class="explanation-box"><span aria-hidden="true">✣</span><div><strong>How this suggestion was shaped</strong><p>${escapeHTML(state.preferences.pace)} planning targets 2–3 activities and about 6 scheduled hours or fewer per day; this three-day suggestion includes 5 curated experiences after considering interests, general editorial suitability, duration, and estimated cost. Targets are flexible, and activity durations exclude travel time and breaks. Your edited itinerary stays unchanged until you confirm a replacement.</p></div></div>
+    <div class="explanation-box"><span aria-hidden="true">✣</span><div><strong>How this suggestion was shaped</strong><p>This three-day suggestion reflects your selected interests, travel group, and pace. Activity availability, timing, and costs are estimates; travel time and breaks are not included. Your edited itinerary stays unchanged until you confirm a replacement.</p></div></div>
     <div class="itinerary-stats">
       <div class="stat-cell"><span>Trip dates</span><strong>${tripDateRange()}</strong></div>
       <div class="stat-cell"><span>Activities</span><strong>${state.itinerary.reduce((sum, day) => sum + day.activities.length, 0)} planned</strong></div>
@@ -416,7 +548,7 @@ function render() {
     : state.page === "itinerary" ? itineraryMarkup()
       : state.page === "budget" ? budgetMarkup()
         : savedTripsMarkup();
-  document.getElementById("app").innerHTML = `${navMarkup()}${page}${footerMarkup()}`;
+  document.getElementById("app").innerHTML = `${navMarkup()}${backendStatusMarkup()}${page}${footerMarkup()}`;
   document.getElementById("modal-root").innerHTML = modalMarkup();
 }
 
@@ -426,6 +558,11 @@ function notify(message) {
   toast.classList.add("visible");
   clearTimeout(state.toastTimer);
   state.toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+}
+
+function backendStatusMarkup() {
+  if (!API_BASE_URL) return "";
+  return `<div class="backend-status ${state.apiConnected ? "connected" : "disconnected"}" role="status">${escapeHTML(state.apiMessage || "Connecting to backend…")}</div>`;
 }
 
 function navigate(page) {
@@ -455,6 +592,65 @@ function addTemplate(templateIndex, dayIndex = 0) {
   notify("Experience added to your itinerary.");
 }
 
+async function selectDestination(destinationId) {
+  const destination = DESTINATIONS.find(item => item.id === destinationId);
+  if (!destination) {
+    notify("That destination is no longer available.");
+    return;
+  }
+  state.destinationId = destinationId;
+  state.tripName = `${destination.name} in early spring`;
+  state.itinerary = buildItinerary(destinationId);
+  persist();
+  navigate("itinerary");
+
+  if (!state.apiConnected) return;
+  try {
+    const result = await apiRequest("/itineraries/generate", {
+      method: "POST",
+      body: { destinationId, ...backendPreferences() }
+    });
+    if (!Array.isArray(result.days)) {
+      throw new Error("The itinerary endpoint returned no day list.");
+    }
+    state.itinerary = normalizeItinerary(result.days);
+    state.apiMessage = `Connected to backend · itinerary generated for ${destination.name}`;
+    persist();
+    render();
+  } catch (error) {
+    state.apiMessage = `Connected to backend · using sample itinerary: ${error.message}`;
+    render();
+    notify("The API itinerary could not be generated; the sample itinerary is still available.");
+  }
+}
+
+async function generateNewSuggestion() {
+  if (!state.apiConnected) {
+    state.itinerary = buildItinerary(state.destinationId);
+    persist();
+    render();
+    notify("A fresh sample itinerary suggestion is ready.");
+    return;
+  }
+  try {
+    const result = await apiRequest("/itineraries/generate", {
+      method: "POST",
+      body: { destinationId: state.destinationId, ...backendPreferences() }
+    });
+    if (!Array.isArray(result.days)) {
+      throw new Error("The itinerary endpoint returned no day list.");
+    }
+    state.itinerary = normalizeItinerary(result.days);
+    state.apiMessage = `Connected to backend · new itinerary suggestion generated`;
+    persist();
+    render();
+  } catch (error) {
+    state.apiMessage = `Connected to backend · using sample itinerary: ${error.message}`;
+    render();
+    notify("The API suggestion failed; your current itinerary was kept.");
+  }
+}
+
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
@@ -475,13 +671,7 @@ document.addEventListener("click", event => {
       button.classList.toggle("selected", state.preferences.interests.includes(interest));
       break;
     case "favorite": toggleFavorite(id); break;
-    case "explore":
-      state.destinationId = id;
-      state.tripName = `${DESTINATIONS.find(destination => destination.id === id).name} in early spring`;
-      state.itinerary = buildItinerary(id);
-      persist();
-      navigate("itinerary");
-      break;
+    case "explore": void selectDestination(id); break;
     case "interest-filter":
       if (!state.interestFiltersCustomized) {
         state.selectedInterestFilters = [...state.preferences.interests];
@@ -507,10 +697,7 @@ document.addEventListener("click", event => {
     case "save-trip": saveCurrentTrip(); break;
     case "regenerate":
       if (confirm("Replace the activities in this itinerary with a fresh suggestion?")) {
-        state.itinerary = buildItinerary(state.destinationId);
-        persist();
-        render();
-        notify("A fresh itinerary suggestion is ready.");
+        void generateNewSuggestion();
       }
       break;
     case "open-activities": state.activityPickerOpen = true; render(); break;
@@ -559,7 +746,7 @@ document.addEventListener("click", event => {
         notify("Saved trip deleted.");
       }
       break;
-    case "help": notify("VOYA is a local demo. Your saved trips and preferences stay in this browser."); break;
+    case "help": notify("Recommendations can use the configured backend; saved trips and preferences stay in this browser."); break;
     default: break;
   }
 });
@@ -646,6 +833,7 @@ document.addEventListener("submit", event => {
     persist();
     render();
     document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" });
+    if (state.apiConnected) void refreshRecommendations();
     return;
   }
   if (form.dataset.form === "save-trip") {
@@ -682,3 +870,4 @@ window.addEventListener("hashchange", () => {
 });
 
 render();
+if (API_BASE_URL) void connectBackend();
