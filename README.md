@@ -7,6 +7,10 @@ VOYA is a course project supporting personalized destination discovery and a cus
 ```text
 voya/
 ├── README.md
+├── frontend/
+│   ├── index.html             # Open this file to run the interactive demo
+│   ├── app.js
+│   └── styles.css
 ├── backend/
 │   ├── data/
 │   │   ├── destinations.json
@@ -30,7 +34,6 @@ voya/
 │   ├── package-lock.json
 │   ├── seed.js
 │   └── server.js
-└── frontend/                 # UI implementation and media
 ```
 
 | Module | Responsibility |
@@ -47,6 +50,24 @@ voya/
 | `services/itinerary.js` | Activity ranking and itinerary scheduling |
 
 ## 2. Setup and execution
+
+### Run the frontend demo
+
+The frontend is a static, dependency-free demo and does not require MongoDB, npm, or a build step. Open `frontend/index.html` in a browser to use Discover, Itinerary, Budget, and Saved Trips. Preferences, favorites, itinerary edits, and saved trips are stored in that browser on the current device. Destination photography is loaded from Unsplash, so an internet connection is needed for those images.
+
+The demo uses seeded sample data and local browser storage; it does not call the backend API. Backend setup below is only needed when working on the API itself.
+
+### Publish the website with Netlify
+
+For the quickest public demo without using a terminal:
+
+1. Sign in to [Netlify Drop](https://app.netlify.com/drop).
+2. Drag the `frontend/` folder from Finder onto the page.
+3. Share the public URL Netlify creates.
+
+This manual upload won't update automatically when the code changes; drag the folder again to redeploy. For automatic deploys, import the GitHub repository through Netlify's **Add new site → Import an existing project** flow. The [`netlify.toml`](./netlify.toml) file configures the `frontend/` directory as the publish folder, and Netlify can connect to a private GitHub repository without making its code public.
+
+This frontend stores each visitor's saved trips and preferences in that visitor's browser; it does not share data between visitors or devices.
 
 ### Prerequisites
 

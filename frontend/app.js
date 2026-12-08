@@ -1,0 +1,684 @@
+const INTERESTS = ["Nature", "Culture", "Food", "Wellness", "Adventure", "Romance", "History", "Nightlife"];
+const COLORS = ["#52634e", "#8d9b84", "#ce775a", "#d9c8a5", "#292b28"];
+const DESTINATIONS = [
+  { id: "kyoto", name: "Kyoto", country: "Japan", region: "Asia", budget: "Moderate", cost: 2010, image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85", interests: ["History", "Culture", "Food", "Nature"], bestFor: "Temple gardens, seasonal cuisine, and reflective walks", description: "Kyoto rewards a slower rhythm, moving between temple gardens, intimate food traditions, and quiet lanes at the city's edges." },
+  { id: "singapore", name: "Singapore", country: "Singapore", region: "Asia", budget: "Premium", cost: 2156, image: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=85", interests: ["Food", "Culture", "Nature", "Wellness"], bestFor: "Hawker culture, ambitious architecture, and tropical gardens", description: "Singapore pairs precise urban design with layered migrant food cultures, lush reserves, and bold contemporary architecture." },
+  { id: "rio-de-janeiro", name: "Rio de Janeiro", country: "Brazil", region: "Americas", budget: "Moderate", cost: 1786, image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1000&q=85", interests: ["Nightlife", "Nature", "Adventure", "Culture"], bestFor: "Dramatic landscapes, music, and beach-to-mountain days", description: "Rio's beaches, granite peaks, forest, and music culture create days that feel both urban and deeply shaped by nature." },
+  { id: "cape-town", name: "Cape Town", country: "South Africa", region: "Africa", budget: "Moderate", cost: 2304, image: "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1000&q=85", interests: ["Nature", "Food", "Adventure"], bestFor: "Mountain-to-ocean adventure and an inventive food scene", description: "Cape Town's mountain, coast, creative neighborhoods, and nearby wine country make it unusually varied for a short city stay." },
+  { id: "paris", name: "Paris", country: "France", region: "Europe", budget: "Premium", cost: 2398, image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85", interests: ["Culture", "Food", "Romance", "History"], bestFor: "Major art, intimate streets, and long table lunches", description: "Paris rewards a neighborhood rhythm: landmark museums in the morning, market streets at lunch, and the Seine after dark." },
+  { id: "rome", name: "Rome", country: "Italy", region: "Europe", budget: "Moderate", cost: 2052, image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1000&q=85", interests: ["History", "Culture", "Food", "Romance"], bestFor: "Ancient history, piazza evenings, and classic Roman cooking", description: "Ancient ruins sit beside lively markets and residential lanes, creating a city where history and daily life remain inseparable." },
+  { id: "sydney", name: "Sydney", country: "Australia", region: "Oceania", budget: "Premium", cost: 2210, image: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1000&q=85", interests: ["Nature", "Food", "Adventure"], bestFor: "Harbour walks, coastal swims, and a lively dining scene", description: "Sydney's bright harbour, coastal paths, and distinct neighborhoods make it easy to pair city days with the outdoors." },
+  { id: "nairobi", name: "Nairobi", country: "Kenya", region: "Africa", budget: "Value", cost: 1985, image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85", interests: ["Nature", "Adventure", "Culture"], bestFor: "Wild landscapes, local craft, and a creative city energy", description: "A fast-moving capital with green escapes, generous food traditions, and a unique closeness to the natural world." },
+  { id: "muscat", name: "Muscat", country: "Oman", region: "Middle East", budget: "Moderate", cost: 1870, image: "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1000&q=85", interests: ["History", "Culture", "Nature"], bestFor: "Quiet coastlines, mountain roads, and generous hospitality", description: "Muscat follows the curve of the sea, with old souks, striking architecture, and rugged landscapes just beyond the city." },
+  { id: "barcelona", name: "Barcelona", country: "Spain", region: "Europe", budget: "Moderate", cost: 2125, image: "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1000&q=85", interests: ["Culture", "Food", "Romance", "Nightlife"], bestFor: "Modernist design, Mediterranean meals, and urban beaches", description: "Barcelona balances bold architecture with market culture, seafront energy, and compact neighborhoods made for wandering." },
+  { id: "istanbul", name: "Istanbul", country: "Turkey", region: "Europe", budget: "Value", cost: 1790, image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1000&q=85", interests: ["Culture", "Food", "History"], bestFor: "Layered history, ferry crossings, and generous street food", description: "Istanbul layers Byzantine monuments, Ottoman markets, ferry culture, and inventive modern dining." },
+  { id: "bali", name: "Bali", country: "Indonesia", region: "Asia", budget: "Value", cost: 1680, image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85", interests: ["Wellness", "Nature", "Adventure"], bestFor: "Restorative stays, rice landscapes, and warm-water adventure", description: "Bali combines forested highlands, village rituals, volcanic terrain, and coastal days with a deep wellness culture." },
+  { id: "reykjavik", name: "Reykjavík", country: "Iceland", region: "Europe", budget: "Premium", cost: 2580, image: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=1000&q=85", interests: ["Nature", "Adventure", "Wellness"], bestFor: "Geothermal bathing, elemental landscapes, and road trips", description: "A compact creative capital becomes the gateway to lava fields, waterfalls, black-sand coast, and geothermal water." }
+];
+
+const ACTIVITY_TEMPLATES = [
+  { name: "Fushimi Inari at sunrise", category: "Culture", time: "6:30 AM", duration: 2.5, cost: 0, description: "Walk the vermilion trail paths before the morning crowds arrive." },
+  { name: "Arashiyama and temple gardens", category: "Nature", time: "8:00 AM", duration: 4, cost: 32, description: "Pair the bamboo grove with the quieter landscape gardens of Tenryū-ji." },
+  { name: "Gion tea ceremony", category: "Food", time: "3:00 PM", duration: 1.5, cost: 86, description: "Learn the seasonal rituals of tea, sweets, and the tearoom." },
+  { name: "Nishiki Market tasting walk", category: "Food", time: "1:00 PM", duration: 2, cost: 74, description: "Taste pickles, tea, grilled seafood, and regional wagashi." },
+  { name: "Philosopher's Path stroll", category: "Wellness", time: "9:00 AM", duration: 2, cost: 0, description: "Follow a reflective canal-side path linking small neighborhood temples." },
+  { name: "Kinkaku-ji and northwest Kyoto", category: "Culture", time: "1:30 PM", duration: 3, cost: 28, description: "Visit the Golden Pavilion, then continue to a quieter Zen rock garden." },
+  { name: "Local neighborhood food tour", category: "Food", time: "5:00 PM", duration: 2, cost: 55, description: "Meet local makers and sample a few favorite neighborhood dishes." },
+  { name: "A quiet garden morning", category: "Nature", time: "9:30 AM", duration: 2, cost: 18, description: "Take a slow walk through a tucked-away garden and its seasonal paths." }
+];
+
+const DEFAULT_PREFS = {
+  interests: ["Nature", "Culture", "Food"],
+  region: "All regions",
+  budget: "Any",
+  travelers: 2,
+  totalBudget: 3000,
+  startDate: "2027-03-15",
+  endDate: "2027-03-17",
+  pace: "Balanced",
+  travelGroup: "None"
+};
+
+const STORAGE_KEY = "voya-demo-state-v1";
+const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+const state = {
+  page: location.hash.slice(1) || "discover",
+  preferences: { ...DEFAULT_PREFS, ...(stored.preferences || {}) },
+  destinationId: stored.destinationId || "kyoto",
+  itinerary: stored.itinerary || buildItinerary("kyoto"),
+  tripName: stored.tripName || "Kyoto in early spring",
+  savedTrips: stored.savedTrips || [],
+  favorites: stored.favorites || ["kyoto", "singapore"],
+  costOverrides: stored.costOverrides || {},
+  savedTab: "trips",
+  modalOpen: false,
+  activityPickerOpen: false,
+  editingTitle: false,
+  visibleCount: 9,
+  query: "",
+  selectedCountry: "All countries",
+  selectedInterestFilters: [],
+  interestFiltersCustomized: false,
+  toastTimer: null
+};
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    preferences: state.preferences,
+    destinationId: state.destinationId,
+    itinerary: state.itinerary,
+    tripName: state.tripName,
+    savedTrips: state.savedTrips,
+    favorites: state.favorites,
+    costOverrides: state.costOverrides
+  }));
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+}
+
+function money(value) {
+  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Number(value) || 0);
+}
+
+function selectedDestination() {
+  return DESTINATIONS.find(destination => destination.id === state.destinationId) || DESTINATIONS[0];
+}
+
+function buildItinerary(destinationId) {
+  const place = DESTINATIONS.find(destination => destination.id === destinationId) || DESTINATIONS[0];
+  return [1, 2, 3].map(day => ({
+    day,
+    activities: ACTIVITY_TEMPLATES.slice((day - 1) * 2, day * 2).map((activity, index) => {
+      const localized = place.id === "kyoto" ? activity : {
+        ...activity,
+        name: [
+          `${place.name} neighborhood walk`,
+          `A day among ${place.name}'s gardens`,
+          `A local ${activity.category.toLowerCase()} experience`,
+          `${place.name} market tasting`,
+          `A slow morning in ${place.name}`,
+          `${place.name} after the afternoon`,
+          `Meet the makers of ${place.name}`,
+          `A quiet corner of ${place.name}`
+        ][(day - 1) * 2 + index] || activity.name
+      };
+      return { ...localized, id: `${place.id}-activity-${(day - 1) * 2 + index + 1}`, durationLabel: `${localized.duration} hrs` };
+    })
+  }));
+}
+
+function currentDateLabel(offset = 0) {
+  const date = new Date(`${state.preferences.startDate}T12:00:00`);
+  date.setDate(date.getDate() + offset);
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+function tripDateRange() {
+  const start = new Date(`${state.preferences.startDate}T12:00:00`);
+  const end = new Date(`${state.preferences.endDate}T12:00:00`);
+  const sameMonth = start.getMonth() === end.getMonth();
+  const startText = start.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const endText = end.toLocaleDateString("en-US", { ...(sameMonth ? {} : { month: "short" }), day: "numeric" });
+  return `${startText}–${endText}`;
+}
+
+function totalActivityCost() {
+  return state.itinerary.flatMap(day => day.activities).reduce((total, activity) => total + Number(activity.cost || 0), 0);
+}
+
+function tripCosts() {
+  const place = selectedDestination();
+  const overrides = state.costOverrides[state.destinationId] || {};
+  if (place.id === "kyoto") {
+    return {
+      accommodation: overrides.accommodation ?? 980,
+      transport: overrides.transport ?? 210,
+      food: overrides.food ?? 450,
+      activities: totalActivityCost(),
+      other: overrides.other ?? 150
+    };
+  }
+  const total = place.cost;
+  return {
+    accommodation: overrides.accommodation ?? Math.round(total * .49),
+    transport: overrides.transport ?? Math.round(total * .105),
+    food: overrides.food ?? Math.round(total * .224),
+    activities: totalActivityCost(),
+    other: overrides.other ?? Math.round(total * .074)
+  };
+}
+
+function estimatedTotal() {
+  return Object.values(tripCosts()).reduce((sum, value) => sum + value, 0);
+}
+
+function navMarkup() {
+  const links = [
+    ["discover", "⌾", "Discover"],
+    ["itinerary", "☷", "Itinerary"],
+    ["budget", "▣", "Budget"],
+    ["saved-trips", "♧", "Saved trips"]
+  ];
+  return `<header class="site-header"><div class="nav-inner">
+    <a class="wordmark" href="#discover" aria-label="VOYA home">VOYA<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      ${links.map(([page, icon, label]) => `<a class="nav-link ${state.page === page ? "active" : ""}" href="#${page}"><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</a>`).join("")}
+    </nav>
+    <div class="current-trip"><span>Current trip</span><strong>${escapeHTML(selectedDestination().name)} · ${tripDateRange()}</strong></div>
+  </div></header>`;
+}
+
+function footerMarkup() {
+  return `<footer class="site-footer">
+    <div><div class="footer-brand">VOYA<span>.</span></div><p>Thoughtful trips, clearly planned.</p></div>
+    <a class="footer-link" href="#discover">Design case study ↗</a>
+    <div class="footer-note">Demo estimates in USD for the whole trip. No live prices or bookings.</div>
+  </footer>`;
+}
+
+function summaryMarkup() {
+  const prefs = state.preferences;
+  return `<div class="trip-summary">
+    <span class="eyebrow">Your trip</span>
+    <strong>${escapeHTML(prefs.interests.join(" · ") || "No interests selected")}</strong>
+    <span class="summary-detail">${escapeHTML(prefs.pace)} pace · ${escapeHTML(prefs.travelGroup === "None" ? "No preference" : prefs.travelGroup)} · ${escapeHTML(prefs.region)} · ${escapeHTML(prefs.travelers)} travelers · ${tripDateRange()} · $${money(prefs.totalBudget)} budget</span>
+  </div>`;
+}
+
+function filteredDestinations() {
+  const query = state.query.trim().toLowerCase();
+  return DESTINATIONS.filter(destination => {
+    const text = `${destination.name} ${destination.country} ${destination.region} ${destination.description}`.toLowerCase();
+    const matchesQuery = !query || text.includes(query);
+    const matchesRegion = state.preferences.region === "All regions" || destination.region === state.preferences.region;
+    const matchesCountry = state.selectedCountry === "All countries" || destination.country === state.selectedCountry;
+    const matchesBudget = state.preferences.budget === "Any" || destination.budget === state.preferences.budget;
+    const chosenInterests = state.interestFiltersCustomized ? state.selectedInterestFilters : state.preferences.interests;
+    const matchesInterests = !chosenInterests.length || chosenInterests.some(interest => destination.interests.includes(interest));
+    return matchesQuery && matchesRegion && matchesCountry && matchesBudget && matchesInterests;
+  });
+}
+
+function destinationCard(destination) {
+  const isFavorite = state.favorites.includes(destination.id);
+  const matched = state.preferences.interests.filter(interest => destination.interests.includes(interest));
+  const costText = destination.id === "kyoto" ? "$2,010" : `$${money(destination.cost)}`;
+  return `<article class="destination-card">
+    <div class="card-image"><img src="${escapeHTML(destination.image)}" alt="${escapeHTML(destination.name)}" loading="lazy">
+      <span class="budget-badge">${escapeHTML(destination.budget)} · Approx. ${costText}</span>
+      <button class="favorite-button ${isFavorite ? "is-favorite" : ""}" type="button" aria-label="${isFavorite ? "Remove" : "Add"} ${escapeHTML(destination.name)} ${isFavorite ? "from" : "to"} favorites" data-action="favorite" data-id="${destination.id}">${isFavorite ? "♥" : "♡"}</button>
+    </div>
+    <div class="card-body">
+      <div class="card-location">${escapeHTML(destination.country)} · ${escapeHTML(destination.region)}</div>
+      <h3>${escapeHTML(destination.name)}</h3>
+      <p class="card-description">${escapeHTML(destination.description)}</p>
+      <div class="best-for"><b>Best for</b> ${escapeHTML(destination.bestFor)}</div>
+      <div class="card-tags">${destination.interests.map(escapeHTML).join("　")}</div>
+      <div class="match-copy"><span>✣ &nbsp;Matches ${escapeHTML(matched.length ? matched.join(" + ") : "your travel style")}</span><span>Within your selected budget</span></div>
+      <button class="explore-link" type="button" data-action="explore" data-id="${destination.id}"><span>Explore ${escapeHTML(destination.name)}</span><span aria-hidden="true">→</span></button>
+    </div>
+  </article>`;
+}
+
+function discoverMarkup() {
+  const filtered = filteredDestinations();
+  const visible = filtered.slice(0, state.visibleCount);
+  const regions = ["All regions", ...new Set(DESTINATIONS.map(destination => destination.region))];
+  const countries = ["All countries", ...new Set(DESTINATIONS.map(destination => destination.country))];
+  return `<section class="hero">
+    <div class="hero-content"><div class="eyebrow">✣ &nbsp;Travel, shaped around you</div>
+      <h1>What makes a trip<br>feel like <em>you?</em></h1>
+      <p class="hero-copy">Tell us what draws you in. We'll help turn those preferences into a trip that feels considered from the first idea to the final day.</p>
+      <button class="button button-light" type="button" data-action="open-preferences">Start exploring <span aria-hidden="true">→</span></button>
+    </div><span class="hero-location">KYOTO, JAPAN · 35.0116° N</span>
+  </section>
+  <section class="discover-section page-width" id="destinations">
+    <div class="section-heading"><div><div class="eyebrow">Curated for your pace</div><h2>Find somewhere worth going</h2></div>
+      <button class="button button-text" type="button" data-action="open-preferences">✎ &nbsp;Edit preferences</button>
+    </div>
+    ${summaryMarkup()}
+    <div class="filter-row">
+      <label class="search-box"><span aria-hidden="true">⌕</span><input class="field-input" type="search" placeholder="Search destinations" value="${escapeHTML(state.query)}" aria-label="Search destinations" data-input="query"></label>
+      <select class="field-select" aria-label="Filter by region" data-select="region">${regions.map(region => `<option ${region === state.preferences.region ? "selected" : ""}>${escapeHTML(region)}</option>`).join("")}</select>
+      <select class="field-select" aria-label="Filter by country" data-select="country">${countries.map(country => `<option ${country === state.selectedCountry ? "selected" : ""}>${escapeHTML(country)}</option>`).join("")}</select>
+      <select class="field-select" aria-label="Filter by budget" data-select="budget">${["Any", "Value", "Moderate", "Premium"].map(budget => `<option ${budget === state.preferences.budget ? "selected" : ""}>${budget === "Any" ? "Any budget" : budget}</option>`).join("")}</select>
+      <div class="filter-count">☷ &nbsp;36 countries · 37 destinations</div>
+    </div>
+    <p class="filter-note">Interest filters show destinations matching any selected interest. Card estimates are illustrative USD whole-trip totals for two travelers and three days, including accommodation, local transport, food, starter activities, and other costs. International flights are excluded.</p>
+    <div class="interest-pills">${INTERESTS.map(interest => {
+      const selected = state.interestFiltersCustomized ? state.selectedInterestFilters.includes(interest) : state.preferences.interests.includes(interest);
+      return `<button class="interest-pill ${selected ? "selected" : ""}" type="button" data-action="interest-filter" data-interest="${interest}">${interest}${selected ? '<span class="remove">×</span>' : ""}</button>`;
+    }).join("")}<button class="clear-link" type="button" data-action="clear-filters">Clear filters</button></div>
+    <div class="destination-grid">${visible.length ? visible.map(destinationCard).join("") : '<div class="empty-filter">No destinations match these filters. Try broadening your search.</div>'}</div>
+    <div class="load-more"><span class="muted small">Showing ${visible.length} of 37 destinations</span><button class="button button-small" type="button" data-action="load-more">Load more destinations <span aria-hidden="true">＋</span></button></div>
+  </section>`;
+}
+
+function activityCard(activity, dayIndex, activityIndex) {
+  return `<article class="activity-card">
+    <div class="activity-meta"><time>${escapeHTML(activity.time)}</time><span>${escapeHTML(activity.category)} · ${escapeHTML(activity.durationLabel || `${activity.duration} hrs`)}</span></div>
+    <div class="activity-title-row"><h4>${escapeHTML(activity.name)}</h4></div>
+    <p class="activity-description">${escapeHTML(activity.description)}</p>
+    <div class="activity-detail"><strong>${activity.cost ? `$${money(activity.cost)} est.` : "Free admission"}</strong>
+      <div class="activity-controls">
+        <button class="icon-button" type="button" aria-label="Move activity up" data-action="move-activity" data-day="${dayIndex}" data-index="${activityIndex}" data-direction="-1">↑</button>
+        <button class="icon-button" type="button" aria-label="Move activity down" data-action="move-activity" data-day="${dayIndex}" data-index="${activityIndex}" data-direction="1">↓</button>
+        <button class="icon-button" type="button" aria-label="Remove activity" data-action="remove-activity" data-day="${dayIndex}" data-index="${activityIndex}">♧</button>
+      </div>
+    </div>
+    <select class="activity-day-select" aria-label="Move activity to another day" data-change="move-day" data-day="${dayIndex}" data-index="${activityIndex}">
+      ${state.itinerary.map((day, index) => `<option value="${index}" ${index === dayIndex ? "selected" : ""}>Day ${index + 1} · ${escapeHTML(currentDateLabel(index))}</option>`).join("")}
+    </select>
+  </article>`;
+}
+
+function itineraryMarkup() {
+  const destination = selectedDestination();
+  const dayNames = ["Monday", "Tuesday", "Wednesday"];
+  const dayHours = state.itinerary.map(day => day.activities.reduce((sum, activity) => sum + Number(activity.duration || 0), 0));
+  const unsaved = !state.savedTrips.some(trip => trip.destinationId === state.destinationId && trip.tripName === state.tripName);
+  return `<main class="page-main page-width">
+    <div class="itinerary-top">
+      <div class="page-intro"><div class="eyebrow">Your trip · ${tripDateRange()}, 2027</div>
+        <div class="trip-title-row">${state.editingTitle
+          ? `<form class="trip-title-form" data-form="rename-trip"><label class="sr-only" for="trip-title-input">Trip title</label><input id="trip-title-input" name="tripName" value="${escapeHTML(state.tripName)}" required><button class="button button-small button-primary" type="submit">Save</button><button class="button button-small" type="button" data-action="cancel-title">Cancel</button></form>`
+          : `<h1>${escapeHTML(state.tripName)}<button class="title-edit" type="button" aria-label="Rename trip" data-action="rename-trip">✎</button></h1>`}</div>
+        <p>3-day planning view in ${escapeHTML(destination.name)} · ${escapeHTML(state.preferences.travelers)} travelers · ${escapeHTML(state.preferences.pace)} pace · ${state.preferences.travelGroup === "None" ? "No preference" : escapeHTML(state.preferences.travelGroup)}</p>
+      </div>
+      <div class="itinerary-actions">
+        <button class="button button-small" type="button" data-action="regenerate">⟲ &nbsp;Generate a new suggestion</button>
+        <button class="button button-primary button-small" type="button" data-action="save-trip">♧ &nbsp;Save trip</button>
+      </div>
+    </div>
+    <div class="save-status ${unsaved ? "" : "saved"}">${unsaved ? "Not saved" : "Saved"}</div>
+    <div class="explanation-box"><span aria-hidden="true">✣</span><div><strong>How this suggestion was shaped</strong><p>${escapeHTML(state.preferences.pace)} planning targets 2–3 activities and about 6 scheduled hours or fewer per day; this three-day suggestion includes 5 curated experiences after considering interests, general editorial suitability, duration, and estimated cost. Targets are flexible, and activity durations exclude travel time and breaks. Your edited itinerary stays unchanged until you confirm a replacement.</p></div></div>
+    <div class="itinerary-stats">
+      <div class="stat-cell"><span>Trip dates</span><strong>${tripDateRange()}</strong></div>
+      <div class="stat-cell"><span>Activities</span><strong>${state.itinerary.reduce((sum, day) => sum + day.activities.length, 0)} planned</strong></div>
+      <div class="stat-cell"><span>Known activity estimate</span><strong>$${money(totalActivityCost())} USD</strong></div>
+      <button class="button button-primary" type="button" data-action="open-activities">＋ &nbsp;Add activities</button>
+    </div>
+    <div class="day-grid">${state.itinerary.map((day, dayIndex) => `<section class="day-column">
+      <header class="day-heading"><div class="day-heading-top"><span>Day ${day.day}</span><span>${dayHours[dayIndex]} hrs</span></div><h3>${dayNames[dayIndex]}</h3><p>${currentDateLabel(dayIndex)}, 2027</p></header>
+      <div class="activity-list">${day.activities.length ? day.activities.map((activity, activityIndex) => activityCard(activity, dayIndex, activityIndex)).join("") : '<div class="day-empty">A little room to wander.</div>'}</div>
+    </section>`).join("")}</div>
+    <section class="memorable-section"><div class="eyebrow">Add something memorable</div><h2>${escapeHTML(destination.name)} experiences</h2><p class="muted small">A few more ideas to make the days your own.</p>
+      <div class="mini-activity-grid">${ACTIVITY_TEMPLATES.slice(6, 8).map((activity, index) => `<div class="mini-activity"><div><strong>${escapeHTML(activity.name.replace("Local neighborhood", destination.name))}</strong><span>${escapeHTML(activity.duration)} hours · ${activity.cost ? `$${money(activity.cost)}` : "Free"}</span></div><button class="icon-button" type="button" aria-label="Add activity" data-action="add-template" data-template="${index + 6}">＋</button></div>`).join("")}</div>
+    </section>
+  </main>`;
+}
+
+function budgetMarkup() {
+  const costs = tripCosts();
+  const total = estimatedTotal();
+  const budget = Number(state.preferences.totalBudget);
+  const remaining = budget - total;
+  const categories = [
+    ["Accommodation", costs.accommodation],
+    ["Transport", costs.transport],
+    ["Food", costs.food],
+    ["Activities", costs.activities],
+    ["Other", costs.other]
+  ];
+  let position = 0;
+  const stops = categories.map(([, value], index) => {
+    const start = position;
+    position += total ? value / total * 100 : 0;
+    return `${COLORS[index]} ${start}% ${position}%`;
+  }).join(", ");
+  const dayCount = Math.max(1, Math.round((new Date(`${state.preferences.endDate}T12:00:00`) - new Date(`${state.preferences.startDate}T12:00:00`)) / 86400000) + 1);
+  return `<main class="page-main page-width">
+    <div class="page-intro"><div class="eyebrow">${escapeHTML(selectedDestination().name)} · ${escapeHTML(state.preferences.travelers)} travelers · USD</div>
+      <h1>Keep the big picture in view</h1>
+      <p>Illustrative whole-trip estimates are seeded for two travelers and three days; they do not automatically reprice for your party or dates. International flights are excluded.</p>
+    </div>
+    <section class="budget-overview">
+      <div class="budget-total"><label for="total-budget">Total trip budget</label><div class="budget-input-row"><span class="currency">$</span><input id="total-budget" aria-label="Total trip budget in dollars" type="number" min="0" value="${budget}"><small>USD</small></div><p>For ${escapeHTML(state.preferences.travelers)} travelers · ${tripDateRange()}, 2027</p></div>
+      <div class="budget-metric"><span>Estimated total</span><strong>$${money(total)}</strong><p>Accommodation, transport, food, itinerary &amp; other</p></div>
+      <div class="budget-metric"><span>Remaining</span><strong>$${money(remaining)}</strong><p>Available for flexibility</p></div>
+    </section>
+    <div class="budget-panels">
+      <section class="budget-panel"><div class="eyebrow">Estimated allocation</div><h2>Where the trip budget goes</h2>
+        <div class="donut-wrap"><div class="donut" style="background: conic-gradient(${stops})"><div class="donut-center"><span>Estimated</span><strong>$${money(total)}</strong></div></div>
+          <div class="legend">${categories.map(([name, value], index) => `<div class="legend-row"><span class="legend-dot" style="background:${COLORS[index]}"></span><span>${name}</span><strong>$${money(value)}</strong><small>${total ? Math.round(value / total * 100) : 0}%</small></div>`).join("")}</div>
+        </div>
+      </section>
+      <section class="budget-panel"><div class="eyebrow">Adjust estimates</div><h2>Trip cost details</h2><p class="muted small">Activity costs update automatically from your itinerary.</p>
+        <div class="cost-list">${categories.filter(([name]) => name !== "Activities").map(([name, value]) => `<div class="cost-row"><label><strong>${name}</strong><span>Illustrative whole-trip estimate</span></label><div class="cost-input"><span>$</span><input type="number" min="0" aria-label="${name} estimate" value="${money(value)}" data-cost="${name.toLowerCase()}"></div></div>`).join("")}</div>
+        <div class="activity-cost-box"><span><strong>Activities</strong><br><span class="muted">Known costs from ${state.itinerary.reduce((sum, day) => sum + day.activities.length, 0)} itinerary items</span></span><strong>$${money(costs.activities)}</strong></div>
+      </section>
+    </div>
+    <p class="muted small" style="margin-top:12px">Estimates are for ${dayCount} days and ${escapeHTML(state.preferences.travelers)} travelers. No live prices or bookings.</p>
+  </main>`;
+}
+
+function savedTripsMarkup() {
+  const favorites = DESTINATIONS.filter(destination => state.favorites.includes(destination.id));
+  const trips = state.savedTrips;
+  const content = state.savedTab === "trips"
+    ? (trips.length
+      ? `<div class="saved-trip-list">${trips.map(trip => `<article class="saved-trip-card"><div><div class="eyebrow">${escapeHTML(trip.destinationName)} · ${escapeHTML(trip.dateRange)}</div><h3>${escapeHTML(trip.tripName)}</h3><p>${trip.days.reduce((sum, day) => sum + day.activities.length, 0)} planned experiences · $${money(trip.activityCost)} known activity estimate</p></div><div class="saved-trip-actions"><button class="button button-small" type="button" data-action="open-saved-trip" data-id="${escapeHTML(trip.id)}">Open itinerary</button><button class="button button-small" type="button" data-action="delete-trip" data-id="${escapeHTML(trip.id)}">Delete</button></div></article>`).join("")}</div>`
+      : `<div class="saved-empty"><div class="saved-icon" aria-hidden="true">♧</div><h2>Your first saved trip starts here</h2><p>Your current 3-day ${escapeHTML(selectedDestination().name)} itinerary is ready to save and reopen later.</p><form class="save-trip-form" data-form="save-trip"><label for="saved-trip-name">Trip title</label><div class="save-trip-controls"><input id="saved-trip-name" name="tripName" value="${escapeHTML(state.tripName)}" required><button class="button button-primary button-small" type="submit">Save current trip</button></div></form><div style="display:flex;gap:6px;margin-top:3px"><button class="button button-small" type="button" data-action="go-itinerary">Go to itinerary</button></div></div>`)
+    : (favorites.length
+      ? `<div class="favorite-list">${favorites.map(destination => `<article class="favorite-card"><img src="${escapeHTML(destination.image)}" alt="${escapeHTML(destination.name)}"><div><h3>${escapeHTML(destination.name)}</h3><p>${escapeHTML(destination.country)} · ${escapeHTML(destination.region)}</p><button class="explore-link" type="button" data-action="explore" data-id="${destination.id}">Explore ${escapeHTML(destination.name)} <span>→</span></button></div></article>`).join("")}</div>`
+      : `<div class="saved-empty"><div class="saved-icon" aria-hidden="true">♡</div><h2>Places to come back to</h2><p>Tap the heart on any destination to keep it close.</p><button class="button button-primary button-small" type="button" data-action="go-discover">Discover destinations →</button></div>`);
+  return `<main class="page-main page-width">
+    <div class="page-intro"><div class="eyebrow">Your travel shelf</div><h1>Saved for later</h1><p>Plans and places stay on this device — no sign-up required for this demonstration.</p></div>
+    <div class="saved-tabs">
+      <button class="saved-tab ${state.savedTab === "trips" ? "active" : ""}" type="button" data-action="saved-tab" data-tab="trips">Trips <span class="count-bubble">${trips.length}</span></button>
+      <button class="saved-tab ${state.savedTab === "favorites" ? "active" : ""}" type="button" data-action="saved-tab" data-tab="favorites">Favorite destinations <span class="count-bubble">${favorites.length}</span></button>
+    </div>${content}
+  </main>`;
+}
+
+function modalMarkup() {
+  if (!state.modalOpen && !state.activityPickerOpen) return "";
+  if (state.activityPickerOpen) {
+    const usedIds = new Set(state.itinerary.flatMap(day => day.activities.map(activity => activity.id)));
+    const choices = ACTIVITY_TEMPLATES.filter((activity, index) => !usedIds.has(`${state.destinationId}-activity-${index + 1}`));
+    return `<div class="modal-backdrop" data-action="backdrop"><section class="preferences-modal activity-picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" style="min-height:320px;grid-template-columns:1fr">
+      <div class="modal-content"><button class="modal-close" type="button" aria-label="Close" data-action="close-activities">×</button><div class="eyebrow">Make the days your own</div><h2 id="picker-title">Add an experience</h2><p class="modal-subtitle">Choose where this activity belongs in your ${escapeHTML(selectedDestination().name)} itinerary.</p>
+        <label class="form-label" for="activity-day">Add to day</label><select class="field-select" id="activity-day">${state.itinerary.map((day, index) => `<option value="${index}">Day ${index + 1} · ${escapeHTML(currentDateLabel(index))}</option>`).join("")}</select>
+        <div class="saved-trip-list" style="margin-top:12px">${choices.slice(0, 6).map((activity, index) => `<article class="saved-trip-card"><div><div class="eyebrow">${escapeHTML(activity.category)} · ${escapeHTML(activity.duration)} hours</div><h3>${escapeHTML(activity.name)}</h3><p>${escapeHTML(activity.description)} · ${activity.cost ? `$${money(activity.cost)}` : "Free"}</p></div><button class="button button-primary button-small" type="button" data-action="add-picker-activity" data-template="${ACTIVITY_TEMPLATES.indexOf(activity)}">Add</button></article>`).join("")}</div>
+      </div>
+    </section></div>`;
+  }
+  return `<div class="modal-backdrop" data-action="backdrop"><section class="preferences-modal" role="dialog" aria-modal="true" aria-labelledby="preferences-title">
+    <aside class="modal-photo"><a href="#discover" class="wordmark">VOYA<span>.</span></a><div><h2>A good trip starts with what matters to you.</h2><p>Your interests. Your pace. Your next adventure.</p></div></aside>
+    <form class="modal-content" data-form="preferences">
+      <button class="modal-close" type="button" aria-label="Close preferences" data-action="close-preferences">×</button>
+      <div class="eyebrow">Travel, your way</div><h2 id="preferences-title">Make this trip yours</h2><p class="modal-subtitle">Choose your interests, dates, and budget.</p>
+      <span class="form-label">What draws you in?</span>
+      <div class="interest-select-grid">${INTERESTS.map((interest, index) => `<button class="modal-interest ${state.preferences.interests.includes(interest) ? "selected" : ""}" type="button" data-action="modal-interest" data-interest="${interest}"><span aria-hidden="true">${["♧", "◉", "⚒", "♡", "△", "♡", "▤", "◷"][index]}</span>${interest}<span class="check">✓</span></button>`).join("")}</div>
+      <div class="preference-fields">
+        <label><span class="form-label">Region</span><select class="field-select" name="region">${["All regions", "Africa", "Americas", "Asia", "Europe", "Middle East", "Oceania"].map(value => `<option ${state.preferences.region === value ? "selected" : ""}>${value}</option>`).join("")}</select></label>
+        <label><span class="form-label">Total trip budget (USD)</span><input class="field-input" type="number" name="totalBudget" min="0" value="${Number(state.preferences.totalBudget)}"></label>
+        <label><span class="form-label">Travelers</span><input class="field-input" type="number" name="travelers" min="1" max="20" value="${state.preferences.travelers}"></label>
+      </div>
+      <div class="date-fields">
+        <label><span class="form-label">Start date</span><input class="field-input" type="date" name="startDate" value="${escapeHTML(state.preferences.startDate)}"></label>
+        <label><span class="form-label">End date</span><input class="field-input" type="date" name="endDate" value="${escapeHTML(state.preferences.endDate)}"></label>
+      </div>
+      <div class="more-preferences"><label for="pace-select">More preferences</label><select name="pace" id="pace-select"><option ${state.preferences.pace === "Relaxed" ? "selected" : ""}>Relaxed</option><option ${state.preferences.pace === "Balanced" ? "selected" : ""}>Balanced</option><option ${state.preferences.pace === "Packed" ? "selected" : ""}>Packed</option></select><select name="travelGroup" aria-label="Travel group"><option value="None" ${state.preferences.travelGroup === "None" ? "selected" : ""}>No preference</option><option ${state.preferences.travelGroup === "Solo" ? "selected" : ""}>Solo</option><option ${state.preferences.travelGroup === "Couple" ? "selected" : ""}>Couple</option><option ${state.preferences.travelGroup === "Family" ? "selected" : ""}>Family</option><option ${state.preferences.travelGroup === "Friends" ? "selected" : ""}>Friends</option></select></div>
+      <p class="estimate-note"><span>ⓘ</span> Estimates use two travelers and three days; dates and party size do not reprice automatically. <u>More about estimates</u></p>
+      <div class="modal-bottom"><button class="button" type="button" data-action="close-preferences">Cancel</button><button class="button button-primary" type="submit">Show destinations <span aria-hidden="true">→</span></button></div>
+    </form>
+  </section></div>`;
+}
+
+function render() {
+  if (!["discover", "itinerary", "budget", "saved-trips"].includes(state.page)) state.page = "discover";
+  const page = state.page === "discover" ? discoverMarkup()
+    : state.page === "itinerary" ? itineraryMarkup()
+      : state.page === "budget" ? budgetMarkup()
+        : savedTripsMarkup();
+  document.getElementById("app").innerHTML = `${navMarkup()}${page}${footerMarkup()}`;
+  document.getElementById("modal-root").innerHTML = modalMarkup();
+}
+
+function notify(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("visible");
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => toast.classList.remove("visible"), 2600);
+}
+
+function navigate(page) {
+  state.page = page;
+  if (location.hash !== `#${page}`) location.hash = page;
+  else render();
+}
+
+function toggleFavorite(id) {
+  state.favorites = state.favorites.includes(id) ? state.favorites.filter(item => item !== id) : [...state.favorites, id];
+  persist();
+  render();
+}
+
+function addTemplate(templateIndex, dayIndex = 0) {
+  const template = ACTIVITY_TEMPLATES[templateIndex];
+  if (!template) return;
+  const activity = {
+    ...template,
+    id: `${state.destinationId}-activity-extra-${Date.now()}`,
+    durationLabel: `${template.duration} hrs`
+  };
+  state.itinerary[dayIndex].activities.push(activity);
+  state.activityPickerOpen = false;
+  persist();
+  render();
+  notify("Experience added to your itinerary.");
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  const { action, id, interest, tab } = button.dataset;
+  if (action === "backdrop" && event.target !== button) return;
+  switch (action) {
+    case "backdrop":
+      state.modalOpen = false;
+      state.activityPickerOpen = false;
+      render();
+      break;
+    case "open-preferences": state.modalOpen = true; render(); break;
+    case "close-preferences": state.modalOpen = false; render(); break;
+    case "modal-interest":
+      state.preferences.interests = state.preferences.interests.includes(interest)
+        ? state.preferences.interests.filter(value => value !== interest)
+        : [...state.preferences.interests, interest];
+      button.classList.toggle("selected", state.preferences.interests.includes(interest));
+      break;
+    case "favorite": toggleFavorite(id); break;
+    case "explore":
+      state.destinationId = id;
+      state.tripName = `${DESTINATIONS.find(destination => destination.id === id).name} in early spring`;
+      state.itinerary = buildItinerary(id);
+      persist();
+      navigate("itinerary");
+      break;
+    case "interest-filter":
+      if (!state.interestFiltersCustomized) {
+        state.selectedInterestFilters = [...state.preferences.interests];
+        state.interestFiltersCustomized = true;
+      }
+      state.selectedInterestFilters = state.selectedInterestFilters.includes(interest)
+        ? state.selectedInterestFilters.filter(value => value !== interest)
+        : [...state.selectedInterestFilters, interest];
+      render();
+      break;
+    case "clear-filters":
+      state.query = "";
+      state.preferences.region = "All regions";
+      state.preferences.budget = "Any";
+      state.selectedCountry = "All countries";
+      state.selectedInterestFilters = [];
+      state.interestFiltersCustomized = true;
+      render();
+      break;
+    case "load-more": state.visibleCount = Math.min(DESTINATIONS.length, state.visibleCount + 3); render(); break;
+    case "rename-trip": state.editingTitle = true; render(); break;
+    case "cancel-title": state.editingTitle = false; render(); break;
+    case "save-trip": saveCurrentTrip(); break;
+    case "regenerate":
+      if (confirm("Replace the activities in this itinerary with a fresh suggestion?")) {
+        state.itinerary = buildItinerary(state.destinationId);
+        persist();
+        render();
+        notify("A fresh itinerary suggestion is ready.");
+      }
+      break;
+    case "open-activities": state.activityPickerOpen = true; render(); break;
+    case "close-activities": state.activityPickerOpen = false; render(); break;
+    case "add-picker-activity": addTemplate(Number(button.dataset.template), Number(document.getElementById("activity-day").value)); break;
+    case "add-template": addTemplate(Number(button.dataset.template)); break;
+    case "move-activity": {
+      const dayIndex = Number(button.dataset.day);
+      const index = Number(button.dataset.index);
+      const direction = Number(button.dataset.direction);
+      const target = index + direction;
+      if (target >= 0 && target < state.itinerary[dayIndex].activities.length) {
+        const [activity] = state.itinerary[dayIndex].activities.splice(index, 1);
+        state.itinerary[dayIndex].activities.splice(target, 0, activity);
+        persist();
+        render();
+      }
+      break;
+    }
+    case "remove-activity": {
+      state.itinerary[Number(button.dataset.day)].activities.splice(Number(button.dataset.index), 1);
+      persist();
+      render();
+      break;
+    }
+    case "saved-tab": state.savedTab = tab; render(); break;
+    case "go-itinerary": navigate("itinerary"); break;
+    case "go-discover": navigate("discover"); break;
+    case "open-saved-trip": {
+      const trip = state.savedTrips.find(item => item.id === id);
+      if (trip) {
+        state.destinationId = trip.destinationId;
+        state.tripName = trip.tripName;
+        state.itinerary = trip.days;
+        state.preferences = { ...state.preferences, ...trip.preferences };
+        persist();
+        navigate("itinerary");
+      }
+      break;
+    }
+    case "delete-trip":
+      if (confirm("Delete this saved trip from this device?")) {
+        state.savedTrips = state.savedTrips.filter(trip => trip.id !== id);
+        persist();
+        render();
+        notify("Saved trip deleted.");
+      }
+      break;
+    case "help": notify("VOYA is a local demo. Your saved trips and preferences stay in this browser."); break;
+    default: break;
+  }
+});
+
+document.addEventListener("input", event => {
+  const target = event.target;
+  if (target.matches('[data-input="query"]')) {
+    state.query = target.value;
+    const selection = [target.selectionStart, target.selectionEnd];
+    render();
+    const input = document.querySelector('[data-input="query"]');
+    input.focus();
+    input.setSelectionRange(...selection);
+  }
+});
+
+document.addEventListener("change", event => {
+  const target = event.target;
+  if (target.dataset.select === "region") {
+    state.preferences.region = target.value;
+    state.selectedInterestFilters = [];
+    state.interestFiltersCustomized = false;
+    render();
+  } else if (target.dataset.select === "country") {
+    state.selectedCountry = target.value;
+    render();
+  } else if (target.dataset.select === "budget") {
+    state.preferences.budget = target.value === "Any budget" ? "Any" : target.value;
+    render();
+  } else if (target.dataset.cost) {
+    const key = target.dataset.cost;
+    state.costOverrides[state.destinationId] ||= {};
+    state.costOverrides[state.destinationId][key] = Math.max(0, Number(target.value) || 0);
+    persist();
+    render();
+  } else if (target.id === "total-budget") {
+    state.preferences.totalBudget = Math.max(0, Number(target.value) || 0);
+    persist();
+    render();
+  } else if (target.dataset.change === "move-day") {
+    const from = Number(target.dataset.day);
+    const to = Number(target.value);
+    const [activity] = state.itinerary[from].activities.splice(Number(target.dataset.index), 1);
+    state.itinerary[to].activities.push(activity);
+    persist();
+    render();
+  }
+});
+
+document.addEventListener("submit", event => {
+  const form = event.target;
+  if (form.dataset.form === "rename-trip") {
+    event.preventDefault();
+    const updatedName = new FormData(form).get("tripName").trim();
+    if (!updatedName) return;
+    state.tripName = updatedName;
+    state.editingTitle = false;
+    persist();
+    render();
+    return;
+  }
+  if (form.dataset.form === "preferences") {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const endDate = String(formData.get("endDate"));
+    const startDate = String(formData.get("startDate"));
+    if (endDate < startDate) {
+      notify("End date must be on or after the start date.");
+      return;
+    }
+    state.preferences = {
+      ...state.preferences,
+      region: String(formData.get("region")),
+      totalBudget: Math.max(0, Number(formData.get("totalBudget")) || 0),
+      travelers: Math.max(1, Number(formData.get("travelers")) || 1),
+      startDate,
+      endDate,
+      pace: String(formData.get("pace")),
+      travelGroup: String(formData.get("travelGroup"))
+    };
+    state.modalOpen = false;
+    state.selectedInterestFilters = [];
+    state.interestFiltersCustomized = false;
+    persist();
+    render();
+    document.getElementById("destinations")?.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  if (form.dataset.form === "save-trip") {
+    event.preventDefault();
+    const tripName = new FormData(form).get("tripName").trim();
+    if (!tripName) return;
+    state.tripName = tripName;
+    saveCurrentTrip();
+  }
+});
+
+function saveCurrentTrip() {
+  const existingIndex = state.savedTrips.findIndex(trip => trip.destinationId === state.destinationId && trip.tripName === state.tripName);
+  const trip = {
+    id: existingIndex >= 0 ? state.savedTrips[existingIndex].id : `trip-${Date.now()}`,
+    destinationId: state.destinationId,
+    destinationName: selectedDestination().name,
+    tripName: state.tripName,
+    dateRange: tripDateRange(),
+    preferences: { ...state.preferences },
+    days: JSON.parse(JSON.stringify(state.itinerary)),
+    activityCost: totalActivityCost()
+  };
+  if (existingIndex >= 0) state.savedTrips[existingIndex] = trip;
+  else state.savedTrips.unshift(trip);
+  persist();
+  render();
+  notify("Your trip is saved on this device.");
+}
+
+window.addEventListener("hashchange", () => {
+  state.page = location.hash.slice(1) || "discover";
+  render();
+});
+
+render();
