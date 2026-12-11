@@ -15,7 +15,12 @@ function createFingerprint(destinationId, preferences = {}) {
         )].sort(),
         travelGroup: preferences.travelGroup || 'None',
         tripPace: preferences.tripPace || 'Balanced',
-        budget: preferences.budget || 'Any'
+        budget: preferences.budget || 'Any',
+        region: preferences.region || 'All regions',
+        startDate: preferences.startDate || '',
+        endDate: preferences.endDate || '',
+        travelers: Number(preferences.travelers ?? 2),
+        totalBudget: Number(preferences.totalBudget ?? 3000)
     };
 
     return crypto
@@ -118,7 +123,7 @@ function validateItinerary(trip) {
 
         if (totalHours > dailyLimit) {
             throw new Error(
-                `Day ${day.day} exceeds the daily hours limit`
+                `Day ${day.day} exceeds the ${pace} pace limit of ${dailyLimit} hours. Choose another day or change your trip pace to accommodate more activities.`
             );
         }
 
@@ -170,6 +175,7 @@ router.post('/', async (req, res) => {
             destinationName,
             tripName,
             preferences,
+            costOverrides,
             summary,
             days,
             explanation,
@@ -184,6 +190,7 @@ router.post('/', async (req, res) => {
                 destinationName,
                 tripName,
                 preferences: preferences || {},
+                costOverrides: costOverrides || {},
                 summary,
                 days,
                 explanation,
@@ -272,7 +279,9 @@ router.put('/:id', async (req, res) => {
 
         const allowedFields = [
             'tripName',
-            'days'
+            'days',
+            'preferences',
+            'costOverrides'
         ];
 
         for (const field of allowedFields) {
@@ -294,6 +303,25 @@ router.put('/:id', async (req, res) => {
         trip.days = updatedData.days;
         trip.summary = updatedData.summary;
         trip.isCustomized = true;
+
+        const fingerprint = createFingerprint(
+            trip.destinationId,
+            trip.preferences
+        );
+
+        const duplicateTrip = await Trip.findOne({
+            _id: { $ne: trip._id },
+            preferenceFingerprint: fingerprint
+        });
+
+        if (duplicateTrip) {
+            return res.status(409).json({
+                message: 'Another saved trip already has these preferences',
+                existingTrip: duplicateTrip
+            });
+        }
+
+        trip.preferenceFingerprint = fingerprint;
 
         trip.markModified('days');
         trip.markModified('summary');

@@ -5,8 +5,8 @@
     "country": "Portugal",
     "region": "Europe",
     "budget": "Value",
-    "image": "/lisbon-tram.png",
-    "alt": "A yellow Lisbon tram climbing an Alfama street lined with blue azulejo tiled buildings",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Tram_through_Alfama_%2845633482212%29.jpg",
+    "alt": "A tram traveling through Alfama, Lisbon",
     "interests": [
       "Culture",
       "Food",
@@ -40,7 +40,9 @@
       "Príncipe Real",
       "Belém",
       "Graça"
-    ]
+    ],
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Tram_through_Alfama_%2845633482212%29.jpg",
+    "imageCredit": "Neil · CC BY 2.0"
   },
   {
     "id": "paris",
@@ -268,8 +270,8 @@
     "country": "Japan",
     "region": "Asia",
     "budget": "Moderate",
-    "image": "/voya-hero.png",
-    "alt": "A quiet traditional Kyoto lane leading toward a vermilion temple in spring",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/GIO_-_Yasaka_Pagoda_seen_from_Higashiyama_near_Gion%2C_Kyoto%2C_Japan%2C_2015.jpg",
+    "alt": "Yasaka Pagoda seen from a street in Higashiyama, Kyoto",
     "interests": [
       "Culture",
       "Food",
@@ -306,7 +308,9 @@
       "Arashiyama",
       "Higashiyama",
       "Nishijin"
-    ]
+    ],
+    "imageSource": "https://commons.wikimedia.org/wiki/File:GIO_-_Yasaka_Pagoda_seen_from_Higashiyama_near_Gion%2C_Kyoto%2C_Japan%2C_2015.jpg",
+    "imageCredit": "Josep M. Gracia · CC BY-SA 4.0"
   },
   {
     "id": "tokyo",
@@ -1068,8 +1072,8 @@
     "country": "Vietnam",
     "region": "Asia",
     "budget": "Value",
-    "image": "/hanoi-old-quarter.jpg",
-    "alt": "A quiet early-morning lane in Hanoi's Old Quarter with ochre shophouses and bicycles",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/Vietnam%2C_Hanoi%2C_Streets_of_central_Hanoi.jpg",
+    "alt": "Street life in Hanoi’s Old Quarter",
     "interests": [
       "Culture",
       "Food",
@@ -1104,7 +1108,9 @@
         "hanoi-west-lake",
         "hanoi-water-puppets"
       ]
-    ]
+    ],
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Vietnam%2C_Hanoi%2C_Streets_of_central_Hanoi.jpg",
+    "imageCredit": "Vyacheslav Argenberg · CC BY 4.0"
   },
   {
     "id": "cusco",
@@ -1156,7 +1162,7 @@
     "country": "Kenya",
     "region": "Africa",
     "budget": "Moderate",
-    "image": "/nairobi-park.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg",
     "alt": "A buffalo crossing Nairobi National Park with the city's skyline visible beyond the savannah",
     "imageCredit": "Timothy A. Gonsalves · CC BY-SA 4.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg",
@@ -1201,8 +1207,8 @@
     "country": "Tanzania",
     "region": "Africa",
     "budget": "Moderate",
-    "image": "/zanzibar-stone-town.jpg",
-    "alt": "Stone Town's coral-stone waterfront and a traditional dhow on calm Indian Ocean water",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Stone_town_-Zanzibar.jpg",
+    "alt": "Stone Town waterfront in Zanzibar",
     "interests": [
       "Culture",
       "Food",
@@ -1237,7 +1243,9 @@
         "zanzibar-reef",
         "zanzibar-coast"
       ]
-    ]
+    ],
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Stone_town_-Zanzibar.jpg",
+    "imageCredit": "Ally.Nachuli (Tx) · CC BY-SA 4.0"
   },
   {
     "id": "dakar",
@@ -1245,7 +1253,7 @@
     "country": "Senegal",
     "region": "Africa",
     "budget": "Value",
-    "image": "/dakar-mermoz.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Baie_de_Mermoz_a_Dakar%2C_Senegal.jpg",
     "alt": "A fishing boat and rocky Atlantic shoreline at Mermoz Bay in Dakar",
     "imageCredit": "Gromane · CC0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Baie_de_Mermoz_a_Dakar,_Senegal.jpg",
@@ -1290,8 +1298,8 @@
     "country": "Jordan",
     "region": "Middle East",
     "budget": "Moderate",
-    "image": "/amman-hills.jpg",
-    "alt": "Warm limestone buildings stepping across the hills of Amman, Jordan",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Amman_skyline.jpg",
+    "alt": "Amman skyline viewed from Al Ashrafiyeh",
     "interests": [
       "Culture",
       "Food",
@@ -1326,7 +1334,9 @@
         "amman-jerash",
         "amman-sunset"
       ]
-    ]
+    ],
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Amman_skyline.jpg",
+    "imageCredit": "Yucalyptus · CC0 1.0"
   },
   {
     "id": "doha",
@@ -1334,7 +1344,7 @@
     "country": "Qatar",
     "region": "Middle East",
     "budget": "Premium",
-    "image": "/doha-skyline.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Doha_Dhow_Harbour_Skyline_View_09.jpg",
     "alt": "Doha's modern waterfront skyline viewed across the dhow harbor",
     "imageCredit": "Zairon · CC BY 4.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Doha_Dhow_Harbour_Skyline_View_09.jpg",
@@ -1379,7 +1389,7 @@
     "country": "Saudi Arabia",
     "region": "Middle East",
     "budget": "Premium",
-    "image": "/alula-hegra.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Al-Farid_Palace%2C_AlUla%2C_Saudi_Arabia_%282024%29.jpg",
     "alt": "The carved Qasr al-Farid tomb standing in the sandstone landscape of Hegra in AlUla",
     "imageCredit": "Saudi Press Agency · CC BY-SA 4.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Al-Farid_Palace,_AlUla,_Saudi_Arabia_(2024).jpg",
@@ -1425,7 +1435,7 @@
     "country": "Bahrain",
     "region": "Middle East",
     "budget": "Moderate",
-    "image": "/manama-qalat.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Manama_Qal%27at_al-Bahrain_Courtyard_%26_Skyline_2.jpg",
     "alt": "Qal'at al-Bahrain's archaeological walls with Manama's skyline in the distance",
     "imageCredit": "Zairon · CC BY-SA 4.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Manama_Qal%27at_al-Bahrain_Courtyard_%26_Skyline_2.jpg",
@@ -1471,7 +1481,7 @@
     "country": "Fiji",
     "region": "Oceania",
     "budget": "Moderate",
-    "image": "/nadi-fiji.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Nadi.jpg",
     "alt": "An elevated view across Nadi's green landscape toward the mountains of Viti Levu, Fiji",
     "imageCredit": "Henning Blatt · CC BY-SA 3.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Nadi.jpg",
@@ -1516,7 +1526,7 @@
     "country": "Samoa",
     "region": "Oceania",
     "budget": "Moderate",
-    "image": "/apia-samoa.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Apia_Waterfront_%2830099185820%29.jpg",
     "alt": "Apia's waterfront framed by palms with the green mountains of Upolu beyond",
     "imageCredit": "Michael Coghlan · CC BY-SA 2.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Apia_Waterfront_(30099185820).jpg",
@@ -1561,7 +1571,7 @@
     "country": "Vanuatu",
     "region": "Oceania",
     "budget": "Moderate",
-    "image": "/port-vila-waterfront.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Port_Vila_waterfront%2C_Vanuatu%2C_2_June_2006_-_Flickr_-_PhillipC.jpg",
     "alt": "Boats moored along Port Vila's sheltered waterfront in Vanuatu",
     "imageCredit": "Phillip Capper · CC BY 2.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:Port_Vila_waterfront,_Vanuatu,_2_June_2006_-_Flickr_-_PhillipC.jpg",
@@ -1606,7 +1616,7 @@
     "country": "Tonga",
     "region": "Oceania",
     "budget": "Moderate",
-    "image": "/nukualofa-festival.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/79/T%C5%ABpakapakanava.jpg",
     "alt": "Traditional torchlight celebrations reflected on the waterfront near Nukuʻalofa, Tonga",
     "imageCredit": "Tauʻolunga · CC BY-SA 3.0",
     "imageSource": "https://commons.wikimedia.org/wiki/File:T%C5%ABpakapakanava.jpg",

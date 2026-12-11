@@ -54,9 +54,17 @@ voya/
 
 ### Run the frontend demo
 
-The frontend is static and requires no build step. Open `frontend/index.html` in a browser to use Discover, Itinerary, Budget, and Saved Trips. On `file://`, `localhost`, and `127.0.0.1`, it tries the API at `http://localhost:3000/api`; if the API is unavailable, the page displays the connection issue and continues with its local demo data. Preferences, favorites, itinerary edits, and saved trips stay in that browser on the current device. Destination photography is loaded from the internet.
+The frontend is static and requires no build step. Open `frontend/index.html` in a browser to use Discover, Itinerary, Budget, and Saved Trips. On `file://`, `localhost`, and `127.0.0.1`, it tries the API at `http://localhost:3000/api`; if the API is unavailable, the page displays the connection issue and continues with its local demo data. Draft preferences, itinerary edits and favorites use browser storage. In connected mode, explicitly saved trips are persisted in MongoDB; standalone demo mode uses browser-local saves. Destination photography is loaded from the internet.
 
-The backend powers the live destination catalog, personalized recommendations, and generated itineraries when connected. Favorites and saved trips remain browser-local; the frontend does not call the shared `/api/trips` endpoints.
+The backend powers the live destination catalog, personalized recommendations, and generated itineraries when connected. The frontend integrates with `/api/trips` to create, retrieve, update and delete saved trips. Favorites remain browser-local.
+
+For the integrated local test configuration, start the backend and, from the repository root in a separate terminal, run:
+
+```bash
+python3 -m http.server 8080 --directory frontend
+```
+
+Open `http://localhost:8080` in Chrome. A local MongoDB instance can use `MONGO_URI=mongodb://localhost:27017/voya` instead of Atlas.
 
 ### Publish the website with Netlify
 
@@ -70,7 +78,7 @@ This manual upload won't update automatically when the code changes; drag the fo
 
 Netlify works as a standalone demo without any API configuration. To connect it to a separately hosted backend, set `apiBaseUrl` in [`frontend/config.js`](./frontend/config.js) to the backend's public HTTPS URL ending in `/api`, then redeploy. The backend must allow requests from the site's origin and have its database connected. A visitor's browser cannot reach your computer's `localhost`. The current backend has unauthenticated shared trip-management routes; do not expose those routes publicly without adding authentication and per-user access controls.
 
-Each visitor's preferences, favorites, itinerary edits, and saved trips are stored in that visitor's browser; they are not shared across visitors or devices.
+Standalone demo data are browser-local. In connected mode, saved trips are shared through the configured database; favorites remain browser-local. Do not expose the unauthenticated API publicly.
 
 ### Prerequisites
 
@@ -225,7 +233,7 @@ Use the full returned object rather than reconstructing activities from display 
 
 ### POST /trips — save
 
-Send the generated itinerary with a user-selected `tripName`. Accepted fields: `destinationId`, `destinationName`, `tripName`, `preferences`, `summary`, `days`, `explanation`, `isCustomized` (defaults to false). The server calculates `preferenceFingerprint` and recalculates daily and trip totals. A successful response is the saved document, including `_id` and `preferenceFingerprint`.
+Send the generated itinerary with its `tripName` (the UI supplies a default name). Accepted fields: `destinationId`, `destinationName`, `tripName`, `preferences`, `summary`, `days`, `explanation`, `isCustomized` (defaults to false), and `costOverrides`. Saved preferences also include region, dates, traveler count and total budget. The server calculates `preferenceFingerprint` and recalculates daily and trip totals. A successful response is the saved document, including `_id` and `preferenceFingerprint`.
 
 A duplicate returns HTTP 409:
 
@@ -237,11 +245,11 @@ Use `existingTrip._id` to reopen the existing trip; do not retry the same POST i
 
 ### GET /trips and GET /trips/:id — reopen
 
-The list returns `{totalTrips, trips}`. Use the selected trip's `_id` to retrieve its full saved document. Restore preferences, days and customization state from that document rather than generating a replacement itinerary.
+The list returns `{totalTrips, trips}`. Use the selected trip's `_id` to retrieve its full saved document. Restore preferences, days, cost overrides and customization state from that document rather than generating a replacement itinerary.
 
 ### PUT /trips/:id — customize
 
-Only `tripName` and `days` are accepted for modification. Send the complete three-day array when editing activities, including empty days. Other fields are ignored. The server recalculates totals, sets `isCustomized` to true, and returns the updated document. Preferences and the fingerprint remain unchanged. The existing explanation is retained, so the UI should identify it as the original recommendation explanation if activities have changed.
+The updated route accepts `tripName`, `days`, `preferences` and `costOverrides`. Send the complete three-day array when editing activities, including empty days. Other fields are ignored. The server recalculates totals, sets `isCustomized` to true, and returns the updated document. The preference fingerprint is recalculated and checked for conflicts with other saved trips. The existing explanation is retained, so the UI should identify it as the original recommendation explanation if activities have changed.
 
 ### DELETE /trips/:id
 
@@ -271,7 +279,7 @@ Destination ranking is lexicographic, not a weighted score: (1) number of distin
 
 The itinerary generator prioritizes interest alignment and uses compatible activity inventory and pace constraints. Targets are not guarantees. Budget is not a hard spending cap. Costs are activity estimates, not a complete trip price. The save/update validator requires three sequential days, unique activity IDs, positive finite durations, nonnegative finite costs and daily hours within the pace limit. Empty days are allowed. Totals and `targetMet` are recomputed.
 
-The SHA-256 fingerprint combines destination ID, deduplicated/sorted/lowercased/trimmed interests, travel group, trip pace and budget. Generation and persistence are separate operations, protecting saved edits from ordinary regeneration.
+The SHA-256 fingerprint combines destination ID, deduplicated/sorted/lowercased/trimmed interests, travel group, trip pace, budget category, region, start/end dates, traveler count and total budget. Generation and persistence are separate operations, protecting saved edits from ordinary regeneration.
 
 ## 5. Frontend integration guide
 
@@ -281,7 +289,7 @@ The SHA-256 fingerprint combines destination ID, deduplicated/sorted/lowercased/
 4. Display days, activity details, estimated costs, hours and target status.
 5. Save the returned itinerary with a trip name; handle 409 by offering to reopen the existing trip.
 6. Restore saved trips from GET endpoints. For edits, send the full updated days array using PUT and render the server response.
-7. Ask for confirmation before replacing a customized itinerary or deleting a saved trip. A confirmed replacement of activities for the same saved trip can use PUT; it will still be marked customized. A new preference set requires a new generated itinerary and save operation.
+7. Ask for confirmation before replacing a customized itinerary or deleting a saved trip. A confirmed replacement of activities for the same saved trip can use PUT; it will still be marked customized. Preference changes can be persisted through the updated save/update contract, subject to validation and duplicate checks.
 8. Maintain loading, success, empty and error states. Keep frontend assets and responsive styling aligned with Figma.
 
 Example browser helper:
@@ -341,9 +349,65 @@ Trip validation cases: empty payload (400), invalid destination ID structure (40
 
 Lisbon relaxed itinerary before customization: Day 1 Belém monuments by the Tagus (3 hours, cost 42); Day 2 Alfama storytelling walk (3 hours, cost 48); Day 3 Mercado da Ribeira tasting (2 hours, cost 76). Total: 8 activity hours and estimated activity cost 166. Removing Day 1 produced 5 hours and cost 124, confirming server-side recalculation.
 
-Earlier pace comparison recorded in project testing: Relaxed 3 activities / 8 hours; Balanced 4 / 10.5 hours; Packed 5 / 17.5 hours. Targets were 3, 5 and 7 respectively. The higher pace options did not meet their activity-count targets in that test; the UI should display actual counts and avoid promising targets. No overall pass percentage is claimed because the test groups overlap. Frontend end-to-end testing remains pending.
+Earlier pace comparison recorded in project testing: Relaxed 3 activities / 8 hours; Balanced 4 / 10.5 hours; Packed 5 / 17.5 hours. Targets were 3, 5 and 7 respectively. The higher pace options did not meet their activity-count targets in that test; the UI should display actual counts and avoid promising targets. No overall pass percentage is claimed because the test groups overlap. Subsequent frontend integration and regression evidence is documented in Section 7.
 
-## 7. Scope and limitations
+## 7. Integrated functional testing and regression — December 10–11, 2026
+
+### 7.1 Test strategy and environment
+
+Manual end-to-end testing exercised Discover, Itinerary, Budget and Saved Trips. The workflow was to reproduce defects, implement targeted corrections, retest the original failure, and check related functionality for regressions. Frontend fixes were consolidated in `frontend/app.js` where appropriate; trip persistence also required backend model and route changes. Evidence consists of browser screenshots, tester observations and MongoDB Compass document inspection. These are recorded manual tests, not an automated browser suite or a new execution of the December 4 API tests.
+
+| Component | Test configuration |
+|---|---|
+| Browser | Google Chrome on macOS, including Incognito and hard refresh |
+| Frontend | `http://localhost:8080` |
+| REST API | `http://localhost:3000/api` |
+| Database | Local MongoDB, `voya.trips`, inspected in MongoDB Compass |
+| Data | Seeded destination and activity catalog; illustrative USD estimates |
+
+### 7.2 Functional and regression evidence
+
+| Area | Test and observed result | Status |
+|---|---|---|
+| Destination discovery | Europe displayed six countries and six destinations; selecting France narrowed results to Paris; switching to Asia reset the country filter and displayed seven destinations across six countries. | Pass |
+| Activity catalog (DEF-04) | Port Vila and Sydney displayed remaining catalog activities; adding an activity updated the itinerary and cost, and removing it made it available again. | Pass |
+| Activity controls (DEF-08) | Redundant arrows removed; trash-can control replaced the airplane icon and successfully removed an activity. | Pass |
+| Suggested times | Itinerary explains that activity times are suggestions, not confirmed bookings or a conflict-checked schedule. | Pass (copy) |
+| Balanced generation | Sydney generated five activities, $448, with 4.5/5.5/4 hours across the three days. | Pass |
+| Add activity — negative | Four-hour Bondi to Coogee walk could not fit on any Sydney day under the six-hour Balanced limit; immediate explanatory alert appeared. | Pass |
+| Move/remove activities | Sydney edited itinerary displayed four activities, $416, with 4.5/3/2.5 hours; Marrakech move tests also confirmed valid moves and blocked over-limit moves. | Pass |
+| Relaxed pace | Marrakech generated three activities, $212, with 4/3/3 hours; an addition exceeding four hours was blocked. | Pass |
+| Balanced pace | Marrakech generated five activities, $384, with 4/6/5 hours; an addition exceeding six hours was blocked. | Pass |
+| Packed pace | Marrakech additions and moves exceeding eight hours were blocked; an addition reaching exactly eight hours was accepted. Singapore generated six activities, $480, with 8/6/5 hours. | Pass |
+| Budget input | Four-digit budget entry remained visible after the numeric input formatting fix. | Pass |
+| Budget overrun | Sydney budget $500 against $2,193 estimated costs displayed $1,693 over budget. | Pass |
+| Budget remaining | Changing Sydney budget to $4,000 displayed $1,807 remaining, with estimated costs unchanged at $2,193. | Pass |
+| Budget activity synchronization | Sydney budget displayed four itinerary items costing $416, consistent with the edited itinerary. | Pass |
+| Save/reopen | Marrakech saved to MongoDB and reopened with its saved itinerary. | Pass |
+| Update saved itinerary | Removing an activity and saving updated the MongoDB document to five activities, 20 hours and $442, with customization recorded. | Pass |
+| Delete saved trip | Deleting a saved trip removed its database document; browser favorites remained intact. | Pass |
+| Budget persistence (TC-08E) | MongoDB stored total budget $4,000, accommodation override $1,500 and transport override $1,200; five activities cost $384. Estimated total $3,397 and remaining $603. | Pass |
+| Session isolation | After opening a fresh Incognito session, the saved Marrakech trip remained available while favorites reset from two to zero. | Pass |
+| Regeneration confirmation | Repeated clicks on Generate a new suggestion displayed a confirmation prompt each time. | Pass (confirmation) |
+| Trip naming cleanup | Editable trip name removed from the itinerary UI following a duplicate-save conflict during rename testing. | Pass (UI removal) |
+| Storage disclosure | Saved Trips explicitly distinguishes database-backed trips from browser-local favorites. | Pass |
+| Estimate disclosure | Discover and Budget explain the three-day/two-traveler estimate baseline and exclusion of international flights. | Pass |
+
+### 7.3 Defect remediation and closure
+
+The remediation campaign addressed activity catalog availability, database-backed trip management and pace validation (DEF-14), numeric budget entry, activity action icons, discovery filtering, itinerary and budget consistency, regeneration safeguards, and explanatory UI copy. The remaining frontend changes were grouped into a consolidated `app.js` update and retested in the browser rather than repeatedly replacing the file for each defect.
+
+The targeted worklist included DEF-01, DEF-02, DEF-03, DEF-04, DEF-07, DEF-08, DEF-12, DEF-13, DEF-14, DEF-15, DEF-16 and DEF-17, plus cleanup work. The final evidence table records observed behavior rather than assigning unverified one-to-one defect IDs or an aggregate pass rate. Earlier failed observations (including the rename conflict) are distinguished from the final intended behavior. No new application changes are implied by this documentation update.
+
+### 7.4 Acceptance boundaries
+
+- Daily pace limits are hard activity-hour constraints; activity-count targets are best-effort, not guaranteed. The Singapore Packed result of six activities is acceptable when the available catalog cannot support the seven-activity target under the constraints.
+- Regeneration uses the current preferences and may produce the same result because recommendations are rule-based; a different result on every click is not guaranteed.
+- The budget is advisory, not a hard cap. Estimates use a three-day/two-traveler baseline even when selected trip dates span a longer period; manually adjusted estimates are supported.
+- Saved trips require an explicit save action. Favorites intentionally remain local to the browser session/profile, and are not expected to survive closing all Incognito windows.
+- Image quality/coverage improvements are deferred; no exhaustive visual, accessibility, cross-browser, performance or security test coverage is claimed.
+
+## 8. Scope and limitations
 
 - Academic prototype using synthetic catalog data; no live availability, booking, weather or hotel-specific API in the reviewed backend.
 - Fixed three-day itinerary; no traveler-count pricing or hard budget cap.
@@ -352,6 +416,6 @@ Earlier pace comparison recorded in project testing: Relaxed 3 activities / 8 ho
 - Save/update validation checks submitted activity IDs, durations and costs structurally but does not independently verify every activity against the destination catalog or canonical prices. Travel group and budget enum validation is explicit in generation/recommendation routes; persistence enforcement also depends on the model schema.
 - Exact Mongoose schema constraints and generator-specific response fields require verification against the final model and itinerary service files. This documentation uses the reviewed routes, catalog data and recorded tests.
 
-## 8. Team handoff and final submission
+## 9. Team handoff and final submission
 
-Use a private GitHub repository for collaboration. Commit source code, datasets, lockfile, README, `.env.example` and frontend media. Exclude `.env`, `node_modules`, logs and local OS files. Verify staged files before pushing. Share database access separately through Atlas, not through the repository. After integration, update this README with the frontend setup command, actual UI file structure and end-to-end test results. Submit a ZIP of the integrated implementation and media to Canvas, excluding credentials and installed dependencies.
+Use a private GitHub repository for collaboration. Commit source code, datasets, lockfile, README, `.env.example` and frontend media. Exclude `.env`, `node_modules`, logs and local OS files. Verify staged files before pushing. Share database access separately through Atlas, not through the repository. The integrated local setup and recorded end-to-end test results are documented above. Submit a ZIP of the integrated implementation and media to Canvas, excluding credentials and installed dependencies.

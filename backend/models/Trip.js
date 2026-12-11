@@ -55,9 +55,57 @@ const tripSchema = new mongoose.Schema(
                     'Premium'
                 ],
                 default: 'Any'
+            },
+
+            region: {
+                type: String,
+                default: 'All regions'
+            },
+
+            startDate: {
+                type: String
+            },
+
+            endDate: {
+                type: String
+            },
+
+            travelers: {
+                type: Number,
+                min: 1,
+                max: 20,
+                default: 2
+            },
+
+            totalBudget: {
+                type: Number,
+                min: 0,
+                default: 3000
             }
         },
 
+        costOverrides: {
+            accommodation: {
+                type: Number,
+                min: 0
+            },
+
+            transport: {
+                type: Number,
+                min: 0
+            },
+
+            food: {
+                type: Number,
+                min: 0
+            },
+
+            other: {
+                type: Number,
+                min: 0
+            }
+        },
+       
         summary: {
             type: mongoose.Schema.Types.Mixed,
             required: true
