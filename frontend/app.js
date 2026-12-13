@@ -41,8 +41,8 @@ const DEFAULT_PREFS = {
   travelGroup: "None"
 };
 
-const STORAGE_KEY = "voya-demo-state-v1";
-const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+const STORAGE_KEY = "voya-static-preview-v2";
+const stored = API_BASE_URL ? {} : JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 const state = {
   page: location.hash.slice(1) || "discover",
   preferences: { ...DEFAULT_PREFS, ...(stored.preferences || {}) },
@@ -86,7 +86,12 @@ async function apiRequest(path, { method = "GET", body } = {}) {
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      credentials: "include",
+      headers: {
+        "X-Voya-Request": "1",
+        ...(account ? { "X-Voya-Account": account.id } : {}),
+        ...(body !== undefined ? { "Content-Type": "application/json" } : {})
+      },
       body: body === undefined ? undefined : JSON.stringify(body)
     });
   } catch (error) {
@@ -101,6 +106,7 @@ async function apiRequest(path, { method = "GET", body } = {}) {
     throw new Error(`The VOYA API returned an invalid response (${response.status}).`);
   }
 
+  if (response.status === 401 && account) resetPage();
   if (!response.ok) {
     const error = new Error(data.message || `VOYA API request failed (${response.status}).`);
     error.status = response.status;
@@ -183,7 +189,6 @@ async function refreshRecommendations() {
 }
 
 async function connectBackend() {
-  render();
   try {
     const health = await apiRequest("/health");
     if (health.database !== "connected") {
@@ -200,16 +205,14 @@ async function connectBackend() {
     try { await refreshSavedTrips(); } catch (error) { notify(`Saved trips could not be loaded: ${error.message}`); }
     render();
   } catch (error) {
-    DESTINATIONS = DEMO_DESTINATIONS;
+    accountScreen = "offline";
     state.apiConnected = false;
-    state.apiRecommendations = null;
-    state.apiMessage = `Backend unavailable · local demo is active · ${error.message}`;
     render();
-    notify("The backend is unavailable. VOYA is using its local demo data.");
   }
 }
 
 function persist() {
+  if (API_BASE_URL) return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     preferences: state.preferences,
     destinationId: state.destinationId,
@@ -315,7 +318,8 @@ function navMarkup() {
     <nav class="main-nav" aria-label="Main navigation">
       ${links.map(([page, icon, label]) => `<a class="nav-link ${state.page === page ? "active" : ""}" href="#${page}"><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</a>`).join("")}
     </nav>
-    <div class="current-trip"><span>Current trip</span><strong>${escapeHTML(selectedDestination().name)} · ${tripDateRange()}</strong></div>
+    ${account ? `<div class="account-nav"><span title="${escapeHTML(account.email)}">${escapeHTML(account.email)}</span><button type="button" class="button button-small" data-action="logout">Sign out</button></div>`
+      : '<div class="current-trip"><strong>Local preview</strong></div>'}
   </div></header>`;
 }
 
@@ -564,7 +568,7 @@ function savedTripsMarkup() {
       ? `<div class="favorite-list">${favorites.map(destination => `<article class="favorite-card"><img src="${escapeHTML(destination.image)}" alt="${escapeHTML(destination.name)}"><div><h3>${escapeHTML(destination.name)}</h3><p>${escapeHTML(destination.country)} · ${escapeHTML(destination.region)}</p><button class="explore-link" type="button" data-action="explore" data-id="${destination.id}">Explore ${escapeHTML(destination.name)} <span>→</span></button></div></article>`).join("")}</div>`
       : `<div class="saved-empty"><div class="saved-icon" aria-hidden="true">♡</div><h2>Places to come back to</h2><p>Tap the heart on any destination to keep it close.</p><button class="button button-primary button-small" type="button" data-action="go-discover">Discover destinations →</button></div>`);
   return `<main class="page-main page-width">
-    <div class="page-intro"><div class="eyebrow">Your travel shelf</div><h1>Saved for later</h1><p>${state.apiConnected ? "Trips are saved to the database; favorite destinations stay in this browser." : "Offline trips and favorite destinations stay in this browser."} No sign-up required for this demonstration.</p></div>
+    <div class="page-intro"><div class="eyebrow">Your travel shelf</div><h1>Saved for later</h1><p>${state.apiConnected ? "Your trips and favorites are private to your account." : "Offline trips and favorite destinations stay in this browser."}</p></div>
     <div class="saved-tabs">
       <button class="saved-tab ${state.savedTab === "trips" ? "active" : ""}" type="button" data-action="saved-tab" data-tab="trips">Trips <span class="count-bubble">${trips.length}</span></button>
       <button class="saved-tab ${state.savedTab === "favorites" ? "active" : ""}" type="button" data-action="saved-tab" data-tab="favorites">Favorite destinations <span class="count-bubble">${favorites.length}</span></button>
@@ -596,8 +600,8 @@ function modalMarkup() {
         <label><span class="form-label">Travelers</span><input class="field-input" type="number" name="travelers" min="1" max="20" value="${state.preferences.travelers}"></label>
       </div>
       <div class="date-fields">
-        <label><span class="form-label">Start date</span><input class="field-input" type="date" name="startDate" value="${escapeHTML(state.preferences.startDate)}"></label>
-        <label><span class="form-label">End date</span><input class="field-input" type="date" name="endDate" value="${escapeHTML(state.preferences.endDate)}"></label>
+        <label><span class="form-label">Start date</span><input class="field-input" type="date" required name="startDate" value="${escapeHTML(state.preferences.startDate)}"></label>
+        <label><span class="form-label">End date</span><input class="field-input" type="date" required name="endDate" value="${escapeHTML(state.preferences.endDate)}"></label>
       </div>
       <div class="more-preferences"><label for="pace-select">More preferences</label><select name="pace" id="pace-select"><option ${state.preferences.pace === "Relaxed" ? "selected" : ""}>Relaxed</option><option ${state.preferences.pace === "Balanced" ? "selected" : ""}>Balanced</option><option ${state.preferences.pace === "Packed" ? "selected" : ""}>Packed</option></select><select name="travelGroup" aria-label="Travel group"><option value="None" ${state.preferences.travelGroup === "None" ? "selected" : ""}>No preference</option><option ${state.preferences.travelGroup === "Solo" ? "selected" : ""}>Solo</option><option ${state.preferences.travelGroup === "Couple" ? "selected" : ""}>Couple</option><option ${state.preferences.travelGroup === "Family" ? "selected" : ""}>Family</option><option ${state.preferences.travelGroup === "Friends" ? "selected" : ""}>Friends</option></select></div>
       <p class="estimate-note"><span>ⓘ</span> Estimates use two travelers and three days; dates and party size do not reprice automatically. <u>More about estimates</u></p>
@@ -607,6 +611,13 @@ function modalMarkup() {
 }
 
 function render() {
+  const locked = API_BASE_URL && (!account || !state.apiConnected);
+  document.querySelector(".help-button").hidden = Boolean(locked);
+  if (locked) {
+    document.getElementById("app").innerHTML = accountMarkup();
+    document.getElementById("modal-root").replaceChildren();
+    return;
+  }
   if (state.page === "itinerary" || state.activityPickerOpen) loadActivityCatalog();
   if (!["discover", "itinerary", "budget", "saved-trips"].includes(state.page)) state.page = "discover";
   const page = state.page === "discover" ? discoverMarkup()
@@ -626,7 +637,7 @@ function notify(message) {
 }
 
 function backendStatusMarkup() {
-  if (!API_BASE_URL) return "";
+  if (!API_BASE_URL) return `<div class="backend-status">Local preview only. Open the running VOYA server to sign in and save private trips.</div>`;
   if (state.apiConnected && !state.apiMessage.includes("unavailable") && !state.apiMessage.includes("using sample")) return "";
   return `<div class="backend-status ${state.apiConnected ? "connected" : "disconnected"}" role="status">${escapeHTML(state.apiMessage || "Connecting to backend…")}</div>`;
 }
@@ -639,6 +650,7 @@ function navigate(page) {
 
 function toggleFavorite(id) {
   state.favorites = state.favorites.includes(id) ? state.favorites.filter(item => item !== id) : [...state.favorites, id];
+  saveProfile({ favorites: state.favorites });
   persist();
   render();
 }
@@ -734,6 +746,13 @@ document.addEventListener("click", async event => {
   const { action, id, interest, tab } = button.dataset;
   if (action === "backdrop" && event.target !== button) return;
   switch (action) {
+    case "switch-account":
+      accountScreen = accountScreen === "register" ? "login" : "register";
+      render();
+      document.querySelector('[name="email"]').focus();
+      break;
+    case "retry-account": resetPage(); break;
+    case "logout": await signOut(); break;
     case "backdrop":
       state.modalOpen = false;
       state.activityPickerOpen = false;
@@ -824,7 +843,7 @@ document.addEventListener("click", async event => {
         notify("Saved trip deleted.");
       }
       break;
-    case "help": notify("When connected, trips are saved to the database. Preferences and offline trips stay in this browser."); break;
+    case "help": notify(account ? "Preferences and favorites sync automatically. Use Save trip to keep your itinerary." : "Local preview only. Changes stay in this browser."); break;
     default: break;
   }
 });
@@ -865,6 +884,7 @@ document.addEventListener("change", event => {
     render();
   } else if (target.id === "total-budget") {
     state.preferences.totalBudget = Math.max(0, Number(target.value) || 0);
+    saveProfile({ preferences: backendPreferences() });
     persist();
     render();
   } else if (target.dataset.change === "move-day") {
@@ -883,6 +903,11 @@ document.addEventListener("change", event => {
 
 document.addEventListener("submit", event => {
   const form = event.target;
+  if (form.dataset.form === "account") {
+    event.preventDefault();
+    void submitAccount(form);
+    return;
+  }
   if (form.dataset.form === "preferences") {
     event.preventDefault();
     const formData = new FormData(form);
@@ -902,6 +927,7 @@ document.addEventListener("submit", event => {
       pace: String(formData.get("pace")),
       travelGroup: String(formData.get("travelGroup"))
     };
+    saveProfile({ preferences: backendPreferences() });
     state.modalOpen = false;
     state.selectedInterestFilters = [];
     state.discoveryRegion = state.preferences.region;
@@ -940,7 +966,7 @@ async function saveCurrentTrip() {
       if (existing) await apiRequest(`/trips/${existing._id}`, { method: "PUT", body });
       else await apiRequest("/trips", { method: "POST", body });
       await refreshSavedTrips();
-      render(); notify("Your trip is saved to the database.");
+      render(); notify("Your trip is saved to your account.");
     } catch (error) { alert(error.message); }
     return;
   }
@@ -968,4 +994,4 @@ window.addEventListener("hashchange", () => {
 });
 
 render();
-if (API_BASE_URL) void connectBackend();
+if (API_BASE_URL) void restoreAccount();
