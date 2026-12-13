@@ -2,13 +2,17 @@
 
 VOYA is a course project supporting personalized destination discovery and a customizable three-day itinerary builder. The backend uses Node.js, Express and MongoDB Atlas with Mongoose. Recommendations are rule-based and explainable; no external LLM is required by the current backend.
 
+**[Start here](START_HERE.md)** for private accounts, setup, the two-traveler demo and test instructions.
+
 ## 1. Project structure
 
 ```text
 voya/
 ├── README.md
 ├── frontend/
-│   ├── index.html             # Open this file to run the interactive demo
+│   ├── index.html             # Static preview entry point
+│   ├── account.js             # Sign-in, registration, logout and profile sync
+│   ├── kyoto.png              # Original AI-generated Kyoto artwork from the VOYA slides
 │   ├── app.js
 │   ├── config.js              # Optional API URL; local API is enabled automatically
 │   └── styles.css
@@ -19,12 +23,16 @@ voya/
 │   ├── models/
 │   │   ├── Destination.js
 │   │   ├── Activity.js
+│   │   ├── Session.js
+│   │   ├── User.js
+│   │   ├── preferences.js
 │   │   └── Trip.js
 │   ├── routes/
 │   │   ├── destinations.js
 │   │   ├── activities.js
 │   │   ├── recommendations.js
 │   │   ├── itineraries.js
+│   │   ├── auth.js
 │   │   └── trips.js
 │   ├── services/
 │   │   ├── personalization.js
@@ -52,33 +60,11 @@ voya/
 
 ## 2. Setup and execution
 
-### Run the frontend demo
+### Run the integrated website
 
-The frontend is static and requires no build step. Open `frontend/index.html` in a browser to use Discover, Itinerary, Budget, and Saved Trips. On `file://`, `localhost`, and `127.0.0.1`, it tries the API at `http://localhost:3000/api`; if the API is unavailable, the page displays the connection issue and continues with its local demo data. Draft preferences, itinerary edits and favorites use browser storage. In connected mode, explicitly saved trips are persisted in MongoDB; standalone demo mode uses browser-local saves. Destination photography is loaded from the internet.
+After seeding and starting the backend, open http://localhost:3000. Express serves the frontend directly. Create an account to begin. An optional local server on localhost:8080 can also serve the frontend. Use the same hostname for both services.
 
-The backend powers the live destination catalog, personalized recommendations, and generated itineraries when connected. The frontend integrates with `/api/trips` to create, retrieve, update and delete saved trips. Favorites remain browser-local.
-
-For the integrated local test configuration, start the backend and, from the repository root in a separate terminal, run:
-
-```bash
-python3 -m http.server 8080 --directory frontend
-```
-
-Open `http://localhost:8080` in Chrome. A local MongoDB instance can use `MONGO_URI=mongodb://localhost:27017/voya` instead of Atlas.
-
-### Publish the website with Netlify
-
-For the quickest public demo without using a terminal:
-
-1. Sign in to [Netlify Drop](https://app.netlify.com/drop).
-2. Drag the `frontend/` folder from Finder onto the page.
-3. Share the public URL Netlify creates.
-
-This manual upload won't update automatically when the code changes; drag the folder again to redeploy. For automatic deploys, import the GitHub repository through Netlify's **Add new site → Import an existing project** flow. The [`netlify.toml`](./netlify.toml) file configures the `frontend/` directory as the publish folder, and Netlify can connect to a private GitHub repository without making its code public.
-
-Netlify works as a standalone demo without any API configuration. To connect it to a separately hosted backend, set `apiBaseUrl` in [`frontend/config.js`](./frontend/config.js) to the backend's public HTTPS URL ending in `/api`, then redeploy. The backend must allow requests from the site's origin and have its database connected. A visitor's browser cannot reach your computer's `localhost`. The current backend has unauthenticated shared trip-management routes; do not expose those routes publicly without adding authentication and per-user access controls.
-
-Standalone demo data are browser-local. In connected mode, saved trips are shared through the configured database; favorites remain browser-local. Do not expose the unauthenticated API publicly.
+Direct file access and static Netlify previews only support local demo storage. Host the complete Express app for account access. Keep the frontend and backend on one origin, use HTTPS and set NODE_ENV=production when deployed. See [the setup guide](START_HERE.md) for instructions and limitations.
 
 ### Prerequisites
 
@@ -145,7 +131,7 @@ Expected HTTP 200 response:
 {"application":"VOYA","server":"running","database":"connected"}
 ```
 
-A running server with a disconnected database returns 503. If the initial database connection fails, the process exits. Check the URI, database credentials and Atlas network access. The current package does not define a start or seed npm script; use the direct Node commands above. `npm test` is a placeholder, not the functional test suite.
+A running server with a disconnected database returns 503. If the initial database connection fails, the process exits. Check the URI, database credentials and Atlas network access. Use npm run seed, npm start and npm test as documented in START_HERE.md.
 
 ## 3. API reference
 
@@ -153,6 +139,11 @@ Base URL: `http://localhost:3000/api`. Send JSON request bodies with `Content-Ty
 
 | Method | Path (relative to base URL) | Success | Response |
 |---|---|---|---|
+| POST | `/auth/register` | 201 | Create a user and start a session |
+| POST | `/auth/login` | 200 | Verify email and password and start a session |
+| GET | `/auth/me` | 200 | Current profile or a null user |
+| PUT | `/auth/profile` | 200 | Save preferences or favorite destination IDs |
+| POST | `/auth/logout` | 204 | Revoke the current session |
 | GET | `/health` | 200 | Application/server/database status |
 | GET | `/destinations` | 200 | Array of destination documents, sorted by name |
 | GET | `/destinations/:id` | 200 | Destination document |
@@ -167,7 +158,9 @@ Base URL: `http://localhost:3000/api`. Send JSON request bodies with `Content-Ty
 | PUT | `/trips/:id` | 200 | Updated trip document |
 | DELETE | `/trips/:id` | 200 | `{message: "Trip deleted successfully"}` |
 
-There are 12 distinct method/path operations, counting the activity query filter as part of the list operation.
+Registration and login accept email and password. Use credentials set to include and the X-Voya-Request header set to 1 on writes. The server hashes passwords with a random salt and scrypt. An HttpOnly, SameSite=Strict cookie holds a random session token. MongoDB holds only its digest, the user ID and a seven-day expiry. Logout revokes that session.
+
+Profile edits and all trip operations require a session. The server derives the owner from the session. A client-supplied userId cannot change ownership. The optional X-Voya-Account header allows the app to reject writes from stale tabs. Anonymous access returns 401. Unowned or other users’ trips are excluded from lists and return 404 by ID. The preferences schema is shared between profiles and saved trip snapshots.
 
 ### Catalog responses
 
@@ -241,7 +234,7 @@ A duplicate returns HTTP 409:
 { message: "A trip with these preferences already exists", existingTrip: <saved trip document> }
 ```
 
-Use `existingTrip._id` to reopen the existing trip; do not retry the same POST indefinitely. The duplicate check is based on destination and preferences, not trip name or selected activities.
+Use `existingTrip._id` to reopen the existing trip; do not retry the same POST indefinitely. The duplicate check compares destination and preferences within the current account.
 
 ### GET /trips and GET /trips/:id — reopen
 
@@ -283,7 +276,7 @@ The SHA-256 fingerprint combines destination ID, deduplicated/sorted/lowercased/
 
 ## 5. Frontend integration guide
 
-1. Load destinations or submit preferences to the recommendation endpoint.
+1. Sign in and load destinations or submit preferences to the recommendation endpoint.
 2. Render ranked results and personalization explanations.
 3. Generate an itinerary for the selected destination with the same preferences.
 4. Display days, activity details, estimated costs, hours and target status.
@@ -298,9 +291,9 @@ Example browser helper:
 const API = 'http://localhost:3000/api';
 async function api(path, method = 'GET', body) {
   const response = await fetch(`${API}${path}`, {
-    method,
+    method, credentials: 'include',
+    headers: { 'X-Voya-Request': '1', 'Content-Type': 'application/json' },
     ...(body !== undefined ? {
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     } : {})
   });
@@ -325,7 +318,7 @@ const saved = await api('/trips', 'POST', {
 });
 ```
 
-The frontend can be opened directly as a static page; Express does not serve the frontend files. For local API mode, start the backend after configuring MongoDB, then open `frontend/index.html`. For Netlify API mode, configure the public API URL in `frontend/config.js` and redeploy. Do not include MongoDB credentials in frontend code.
+Run the example in a signed-in localhost session. Sections 6 and 7 record historical test results for the version before private accounts. For the current behavior see START_HERE.md and backend/test/accounts.test.js.
 
 ## 6. Backend testing evidence — December 4, 2026
 
@@ -411,8 +404,8 @@ The targeted worklist included DEF-01, DEF-02, DEF-03, DEF-04, DEF-07, DEF-08, D
 
 - Academic prototype using synthetic catalog data; no live availability, booking, weather or hotel-specific API in the reviewed backend.
 - Fixed three-day itinerary; no traveler-count pricing or hard budget cap.
-- No authentication or per-user trip isolation. All users of the same backend/database can access the same saved trips. Use only trusted development environments; do not deploy publicly as-is.
-- Duplicate prevention is an application-level lookup before insert; concurrent requests may require a unique database index and duplicate-key handling (schema not reviewed).
+- The connected app supports email and password accounts. Recovery, email verification and single sign-on remain future work. Use a separate database from any older, shared server.
+- MongoDB enforces uniqueness for each owner and preference fingerprint. Older ownerless records remain hidden.
 - Save/update validation checks submitted activity IDs, durations and costs structurally but does not independently verify every activity against the destination catalog or canonical prices. Travel group and budget enum validation is explicit in generation/recommendation routes; persistence enforcement also depends on the model schema.
 - Exact Mongoose schema constraints and generator-specific response fields require verification against the final model and itinerary service files. This documentation uses the reviewed routes, catalog data and recorded tests.
 

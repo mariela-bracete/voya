@@ -150,6 +150,9 @@ function validateItinerary(trip) {
 
 // Handle API errors
 function handleError(res, error) {
+    if (error.code === 11000) {
+        return res.status(409).json({ message: 'This trip is already saved.' });
+    }
     if (
         error.name === 'ValidationError' ||
         error.name === 'CastError'
@@ -186,6 +189,7 @@ router.post('/', async (req, res) => {
 
         try {
             tripData = validateItinerary({
+                userId: req.user._id,
                 destinationId,
                 destinationName,
                 tripName,
@@ -208,6 +212,7 @@ router.post('/', async (req, res) => {
         );
 
         const existingTrip = await Trip.findOne({
+            userId: req.user._id,
             preferenceFingerprint:
                 tripData.preferenceFingerprint
         }).sort({ updatedAt: -1 });
@@ -230,10 +235,10 @@ router.post('/', async (req, res) => {
 });
 
 // GET /api/trips
-// Retrieve all saved trips
+// Retrieve only the signed-in traveler's trips
 router.get('/', async (req, res) => {
     try {
-        const trips = await Trip.find()
+        const trips = await Trip.find({ userId: req.user._id })
             .sort({ updatedAt: -1 });
 
         res.json({
@@ -250,7 +255,7 @@ router.get('/', async (req, res) => {
 // Retrieve a specific saved trip
 router.get('/:id', async (req, res) => {
     try {
-        const trip = await Trip.findById(req.params.id);
+        const trip = await Trip.findOne({ _id: req.params.id, userId: req.user._id });
 
         if (!trip) {
             return res.status(404).json({
@@ -269,7 +274,7 @@ router.get('/:id', async (req, res) => {
 // Save user modifications to an existing itinerary
 router.put('/:id', async (req, res) => {
     try {
-        const trip = await Trip.findById(req.params.id);
+        const trip = await Trip.findOne({ _id: req.params.id, userId: req.user._id });
 
         if (!trip) {
             return res.status(404).json({
@@ -310,6 +315,7 @@ router.put('/:id', async (req, res) => {
         );
 
         const duplicateTrip = await Trip.findOne({
+            userId: req.user._id,
             _id: { $ne: trip._id },
             preferenceFingerprint: fingerprint
         });
@@ -339,9 +345,7 @@ router.put('/:id', async (req, res) => {
 // Delete a saved itinerary
 router.delete('/:id', async (req, res) => {
     try {
-        const trip = await Trip.findByIdAndDelete(
-            req.params.id
-        );
+        const trip = await Trip.findOneAndDelete({ _id: req.params.id, userId: req.user._id });
 
         if (!trip) {
             return res.status(404).json({
