@@ -2,6 +2,13 @@ const mongoose = require('mongoose');
 
 const tripSchema = new mongoose.Schema(
     {
+        userId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            immutable: true,
+            required: true
+        },
+
         destinationId: {
             type: String,
             required: true,
@@ -18,71 +25,7 @@ const tripSchema = new mongoose.Schema(
             trim: true
         },
 
-        preferences: {
-            interests: {
-                type: [String],
-                default: []
-            },
-
-            travelGroup: {
-                type: String,
-                enum: [
-                    'None',
-                    'Solo',
-                    'Couple',
-                    'Family',
-                    'Friends'
-                ],
-                default: 'None'
-            },
-
-            tripPace: {
-                type: String,
-                enum: [
-                    'Relaxed',
-                    'Balanced',
-                    'Packed'
-                ],
-                default: 'Balanced'
-            },
-
-            budget: {
-                type: String,
-                enum: [
-                    'Any',
-                    'Value',
-                    'Moderate',
-                    'Premium'
-                ],
-                default: 'Any'
-            },
-
-            region: {
-                type: String,
-                default: 'All regions'
-            },
-
-            startDate: {
-                type: String
-            },
-
-            endDate: {
-                type: String
-            },
-
-            travelers: {
-                type: Number,
-                min: 1,
-                max: 20,
-                default: 2
-            },
-
-            totalBudget: {
-                type: Number,
-                min: 0,
-                default: 3000
-            }
-        },
+        preferences: require('./preferences'),
 
         costOverrides: {
             accommodation: {
@@ -140,5 +83,11 @@ const tripSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+
+// Legacy trips have no verified owner. Leave them out of the unique index.
+tripSchema.index({ userId: 1, preferenceFingerprint: 1 }, {
+    unique: true,
+    partialFilterExpression: { userId: { $type: 'objectId' } }
+});
 
 module.exports = mongoose.model('Trip', tripSchema);
